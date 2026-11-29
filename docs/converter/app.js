@@ -40,6 +40,7 @@ function render() {
   setState(state);
   const target = release ? release.version + " · " + release.region :
     releases.map(item => item.region + " " + item.version).join(" / ");
+  const sharedCard = releases.length === 2 && releases[0].version === releases[1].version;
   for (const [index, id] of ["digital-card", "digital-card-other"].entries()) {
     const item = index === 0 && release ? release : releases[index];
     if (!item) continue;
@@ -47,8 +48,8 @@ function render() {
     const zip = "IC-705-Digital-Decode-" + item.version + ".zip";
     link.href = "converter/" + zip;
     link.download = zip;
-    link.textContent = item.region + " · " + zip;
-    link.hidden = index === 1 && Boolean(release);
+    link.textContent = (sharedCard && !release ? "J140 / E140" : item.region) + " · " + zip;
+    link.hidden = index === 1 && (sharedCard || Boolean(release));
   }
   el("version").textContent = failed ? (lang === "en" ? "Unavailable" : "不可用") :
     target || (lang === "en" ? "Select a file" : "请选择底包");

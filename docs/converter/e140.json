@@ -1,10 +1,10 @@
 {
-  "version": "v1.6.1",
+  "version": "v1.7.0",
   "size": 12279020,
   "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-  "target": "e9f8a0e24e4c0b2df322be976102ffb79ce2647d7a746a3226f37ba5ffe901d1",
-  "patch": "2d53cc21f8847d746442a4c3bb1d79257eb80e76d2565c4877746b9c4c56c1d1.xor.gz",
-  "patchHash": "2d53cc21f8847d746442a4c3bb1d79257eb80e76d2565c4877746b9c4c56c1d1",
+  "target": "6dff5b60a9d4c2f8b7b55c77924016b8bfbac5371e8df50c3030a70285cd43d7",
+  "patch": "d55191d4423060cda65f816c71b74f46207cf6182cfc902495ff57f45e5c2d6f.xor.gz",
+  "patchHash": "d55191d4423060cda65f816c71b74f46207cf6182cfc902495ff57f45e5c2d6f",
   "notes": {
     "features": {
       "zh": [
@@ -14,7 +14,8 @@
         "FT8／FT4：守听与通联同屏，支持手动、半自动、全自动和同隙多人来叫点选，日志落盘。",
         "FT8／FT4 通联：主动呼叫 CQ、点选电台应答，或启用自动选台与自动通联。完成的通联追加到 SD 卡 IC-705/FTLOG.ADI。",
         "APRS：普通 FM 下支持 1200 波特收发、台站和接收记录、双向短消息、手动及自动信标。通过 GPS → GPS TX Mode → APRS 选择仅接收或收发。",
-        "数字语音接收：支持明文 DMR、YSF（C4FM） 和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需在 SD 卡 IC-705 目录保留 DMRRX.BIN。"
+        "数字语音接收：支持明文 DMR、YSF（C4FM） 和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需在 SD 卡 IC-705 目录保留 DMRRX.BIN。",
+        "日版 J140 和欧／美版 E140 的 v1.7.0 均支持航空波段 AM 的 ACARS 接收、长按 POWER 切换有效启动槽，以及 FT8／FT4 中英文切换。"
       ],
       "en": [
         "CW decoding: read decoded text, speed and waveform on the radio.",
@@ -23,10 +24,21 @@
         "FT8/FT4 keeps the receive list visible during contacts, with manual, semi-auto and full-auto operation, caller selection and ADIF logging.",
         "FT8/FT4 contacts: call CQ, tap a station to reply, or enable automatic caller selection and sequencing. Completed contacts are appended to IC-705/FTLOG.ADI on the SD card.",
         "APRS: in FM, use 1200-baud APRS RX/TX, station and packet lists, two-way messages and manual or automatic beacons. Select RX Only or RX & TX under GPS → GPS TX Mode → APRS.",
-        "Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep DMRRX.BIN in the IC-705 folder on the SD card."
+        "Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep DMRRX.BIN in the IC-705 folder on the SD card.",
+        "On J140 and E140, v1.7.0 adds airband AM ACARS reception, slot switching by holding POWER at startup, and Chinese or English FT8/FT4 screens."
       ]
     },
     "history": [
+      {
+        "version": "v1.7.0",
+        "date": "2026-11-29",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "新增｜日版 J140 和欧／美版 E140 均支持 AB17 引导和 A/B 启动。升级写入另一槽，从原厂 1.40 或公开 v1.6.1 直升时会更新共用引导。关机后长按 POWER 开机可切换到另一有效槽，普通开机沿用上次选择。日版从带航司图标的私测版升级后，旧槽仍可启动并进入原厂更新页。该私测版 ACARS 依赖的共享资源已更换，收报请使用 v1.7.0 槽。\n\n新增｜航空波段 AM 下，从 FUNCTION 第 2 页或 QUICK 开启 ACARS 接收。QUICK → ACARS RX List 可看雷达和航班列表，DETAIL 可翻阅近期报文。列表显示航司代码和接收时间。可识别部分标签 11、QQ 和 ADS-C 位置报文，结合本机位置显示距离和方位。退出列表恢复原频谱，音量、MULTI 和 TWIN PBT 浮层仍可操作。ACARS 接收期间暂停共用资源的 APRS／信标，停用后恢复。\n\n调整｜FT8／FT4 设置首行「语言 / LANGUAGE」可切换中英文，两模式共用设置，有可写 SD 卡时跨重启保留。英文 QTH 优先显示全名，超宽时显示三字母缩写。修正标签、报文及呼号字距、中文标题底色和 A/B 倒计时叠字。右下齿轮进入设置，守听时保留十行报文。\n\n修复｜从 NTP 校时返回后恢复 FT 守听，全自动通联需重新启动。全自动找台先观察一个接收时隙，有目标就应答，否则在下一可用发射时隙发 CQ。收到对台应答优先处理。双方报告齐全并互发普通 73 后，通联写入 FTLOG.ADI，重复收报不会重复记账。减少 LDPC 译码末轮的无效计算。\n\n修复｜SSTV 保存后显示实际槽号。空槽、坏图和 SD 读写错误各有提示。保存失败会保留画布，可在原槽重试。新收图时清除旧提示。\n\n调整｜提高 DMR、YSF、P25 接收播放音量，P25 提升最多。数字语音卡文件仍为 IC-705/DMRRX.BIN。转换后的 DAT 和配套 ZIP 下载名称带各自整包版本。欧／美版 E140 于 2026-11-29 补发，支持同版 ACARS 接收及上述更新。",
+        "en": "Added — The AB17 bootloader and A/B startup on Japan J140 and Europe/US E140. Updates write to the other slot. A direct upgrade from factory 1.40 or the public v1.6.1 release also updates the shared bootloader. With the radio off, hold POWER at startup to switch to the other valid slot. A normal start uses the last selection. On J140, if upgrading from the private build with airline logos, its slot still boots and can open Firmware Update. Its ACARS module depends on the replaced shared data. Use the v1.7.0 slot for ACARS reception.\n\nAdded — Enable ACARS in airband AM from FUNCTION page 2 or QUICK. Open QUICK → ACARS RX List for the radar and flight list, then DETAIL for recent messages. Rows show carrier codes and reception times. Supported label 11, QQ and ADS-C position reports can show range and bearing from your station. Leaving the list restores the scope. Volume, MULTI and TWIN PBT overlays remain accessible. APRS and beacons that share resources pause during ACARS reception and resume when it is disabled.\n\nChanged — Choose Chinese or English under 语言 / LANGUAGE in FT settings. FT8 and FT4 share the selection, which persists on a writable SD card. English QTH shows the full name when it fits and a three-letter abbreviation otherwise. Corrected callsign and message spacing, Chinese title backgrounds and overlapping A/B countdowns. The bottom-right gear opens settings from the ten-row receive screen.\n\nFixed — Returning from NTP time adjustment restores FT reception. Restart full auto to resume automatic contacts. Station search listens for one receive slot, answers a target if found or calls CQ in the next available transmit slot. Decoded replies take priority over repeat CQ. Exchanging plain 73 after both reports now logs the contact in FTLOG.ADI once. The decoder also skips redundant work in the final LDPC iteration.\n\nFixed — SSTV shows the saved slot number and distinguishes an empty slot, a bad image and an SD error. A failed save keeps the image on the canvas for a retry in the same slot. Receiving a new image clears old notices.\n\nChanged — Increased DMR, YSF and P25 playback levels, with the largest increase for P25. The card file remains IC-705/DMRRX.BIN. Downloaded firmware and decoder ZIP names include their bundle version. The Europe/US E140 build was released on 2026-11-29, with ACARS reception and the changes listed above."
+      },
       {
         "version": "v1.6.1",
         "date": "2026-11-26",
@@ -84,8 +96,8 @@
           "J140",
           "E140"
         ],
-        "zh": "FT8／FT4 操作页。通联时保留十行守听报文。右侧显示操作模式、通联状态、对台、待发报文、发射时隙、音频频率及发送次数。制式名与 A/B 时隙对齐，进度条显示当前时隙进度。每行显示 22 个报文字符，超长报文用省略号提示。QTH、dB、Hz、km 的表头与内容左对齐，四字地名和五位公里数可完整显示。\n\nFT8／FT4 发射与日志。手动逐报确认，半自动由操作者发起并自动编序，同一时隙有多个来叫时可点选对台。全自动由操作者启动 CQ 或找台，可设发送次数上限，无应答时可停止、换台或回到 CQ，并给未应答台留出冷却时间。支持输入指定呼号、点选刚发出 73／RR73 的对台、查看历史后返回守听，以及用停止键或实体 EXIT 中止发射。完成的通联写入 SD 卡 IC-705/FTLOG.ADI，使用机内时钟时按原厂时区换算成 UTC。\n\n数字语音。新增明文 DMR、C4FM 和常规 P25 Phase 1 接收，从 MODE 菜单的 DV 键循环切换。DMR 支持通话中途接入、来电信息与提示音，播放响度随 AF 调节，接收绿灯按当前频点的有效语音点亮。三个新增模式均用于接收。日版与欧／美版共用卡文件 IC-705/DMRRX.BIN。\n\nAPRS。最近 64 条接收记录可保存到 SD 卡，重启后恢复，支持旧记录及不完整写入后的恢复。有本机位置时，列表可查看收包时的距离与方位。接收弹窗及详情采用统一表头。双向消息、手动与自动信标沿用 v1.4.0。\n\nSSTV 与 CW。保留 23 种 SSTV 模式收发、SD 卡选图、长文件名 JPEG 重发、半屏发射扫描线，以及 CW 译码、速度和波形显示。\n\n转换页与安装。使用对应地区的 Icom 原厂 1.40 DAT 生成 v1.5.0 固件。页面提供数字语音 SD 文件包、配套源码、中英文安装说明及更新日志。将生成的地区 DAT 与解压后的 DMRRX.BIN 放入 SD 卡 IC-705 目录，从电台的 Firmware Update 菜单选择该 DAT。页面可点击三角播放按钮预览新版 FT8／FT4、数字语音和 APRS。",
-        "en": "FT8/FT4 operating screen. The ten-row receive list stays visible during a contact. The sidebar shows the operating mode, contact state, station, pending message, transmit slot, audio frequency and attempt count. The A/B label aligns with the mode name beside a single slot progress bar. Each row fits 22 message characters and marks longer messages with an ellipsis. The QTH, dB, Hz and km columns are left-aligned with their headings and fit four Chinese characters or a five-digit distance.\n\nFT8/FT4 transmission and logging. Manual mode confirms each message. Semi-auto sequences an operator-started contact and lets the operator select among simultaneous callers. Full auto explicitly starts CQ or station search, limits attempts and can stop, move on or return to CQ after no reply, with a cooldown for unanswered stations. Enter a callsign, call a station that just sent 73 or RR73, return from history to live reception, or stop with the on-screen key or physical EXIT. Completed contacts are saved to IC-705/FTLOG.ADI on the SD card. Logs made with the internal clock use the radio's UTC offset.\n\nDigital voice. Cycle the DV key in the MODE menu to receive clear DMR, C4FM or conventional P25 Phase 1. DMR can join calls in progress, display caller information and play call alerts. The AF control sets playback volume. Valid voice on the tuned frequency drives the receive LED. All three modes are receive-only and use the same IC-705/DMRRX.BIN card file in both regions.\n\nAPRS. Save the latest 64 received packets to SD and restore them on restart, including older records and recovery after an incomplete write. The list shows distance and bearing at reception when a local position is available. Receive popups and detail screens share a consistent header. Two-way messaging and manual and automatic beaconing carry forward from v1.4.0.\n\nSSTV and CW. The bundle retains all 23 SSTV receive and transmit modes, SD image selection, long-filename JPEG retransmission, the half-screen transmit scan line, and CW decoding with speed and waveform displays.\n\nConverter and installation. Generate v1.5.0 from the matching regional Icom 1.40 DAT. The page includes a digital voice SD download, accompanying source, bilingual installation instructions and release notes. Put the generated regional DAT and the extracted DMRRX.BIN in the SD card's IC-705 folder, then select the DAT in the radio's Firmware Update menu. Use the triangular play buttons to preview FT8/FT4, digital voice and APRS."
+        "zh": "新增功能\n• 数字语音支持接收明文 DMR、C4FM 和常规 P25 Phase 1。\n• FT8／FT4 支持指定呼号呼叫。同一时隙有多人应答时，可点选对台。\n• APRS 可保存最近 64 条接收记录，重启后可继续查看。\n• 转换页新增数字语音卡文件下载、安装说明和可点击播放的功能演示。\n\n功能调整\n• FT8／FT4 通联时仍可看十行报文，每行最多 22 个字符。QTH、dB、Hz 和 km 的表头与内容左对齐。\n• FT8／FT4 可选手动、半自动或全自动。全自动可设发送次数上限，并选择无应答时停止、换台或回到 CQ。\n• APRS 列表在有本机位置时显示收包方位，接收弹窗和详情页统一了表头。\n\n问题修复\n• 修复 FT8／FT4 使用机内时钟时，通联日志可能把本地时间记作 UTC 的问题。",
+        "en": "Added\n• Digital voice reception for clear DMR, C4FM and conventional P25 Phase 1.\n• FT8/FT4 can call a specific callsign and lets you choose a station when several reply in the same slot.\n• APRS can save the last 64 received packets and restore them after a restart.\n• The converter page adds a digital voice SD download, installation instructions and click-to-play demos.\n\nChanged\n• The ten-row FT8/FT4 list stays visible during contacts. Each row fits 22 characters, and the QTH, dB, Hz and km headings line up with their values.\n• FT8/FT4 offers manual, semi-auto and full-auto operation. In full auto, set an attempt limit and choose whether to stop, try another station or call CQ again after no reply.\n• The APRS list shows packet bearings when the radio has a position. Receive popups and detail screens use the same header.\n\nFixed\n• Corrected the UTC time recorded in FT8/FT4 contact logs when using the radio’s internal clock and a local time-zone offset."
       },
       {
         "version": "v1.4.0",
