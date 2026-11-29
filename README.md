@@ -1,8 +1,8 @@
 # IC-705 固件 · IC-705 Firmware
 
-BI1BIF 的非官方 IC-705 固件研究项目。转换页支持 Icom 1.40 日版（J140）与欧／美版（E140），当前整包补丁 **v1.6.1** 包含 CW、SSTV、FT8／FT4、APRS 和数字语音接收。选择对应电台的原厂 DAT，浏览器会识别地区并在本地生成固件。
+BI1BIF 的非官方 IC-705 固件项目。原厂底包为 Icom 1.40。日版 J140 当前为 **v1.7.0**，欧／美版 E140 为 **v1.6.1**。选择对应地区的原厂 DAT 后，浏览器会在本地生成固件。
 
-BI1BIF’s independent firmware research for the Icom IC-705. Patch **v1.6.1** includes CW, SSTV, FT8/FT4, APRS and digital voice reception for Japanese (J140) and European/US (E140) Icom 1.40 firmware. Select the original DAT for your radio to detect its region and build the firmware locally in your browser.
+BI1BIF’s independent firmware project for the IC-705. Select the original regional Icom 1.40 DAT to build the firmware in your browser. Japan J140 is on **v1.7.0**. Europe/US E140 is on **v1.6.1**.
 
 **[打开固件转换页 · Open firmware converter](https://bi1bif.github.io/IC-705-Firmware/)**
 
@@ -16,6 +16,7 @@ This project’s IC-705 patches are available free of charge on the project webs
 
 | 功能 / Feature | 中文 | English |
 | --- | --- | --- |
+| ACARS · J140 | 航空波段 AM 下，从 FUNCTION 第 2 页开启接收，再从 QUICK → ACARS RX List 查看航班和报文。 | In airband AM, enable reception on FUNCTION page 2 and open QUICK → ACARS RX List to browse flights and messages. |
 | CW DECODE | 在 CW 模式下查看译文、速度和波形；点 HOLD/CLR 可冻结译文，长按清屏。 | Read decoded Morse text, speed and waveform in CW mode. Tap HOLD/CLR to freeze the text, or hold it to clear. |
 | SSTV RX | 在 PICTURE → SSTV 自动识别模式，使用 SAVE/HIST 保存、回看图片。Robot 36 收到帧头后可在短暂衰落中保留行号。 | Open PICTURE → SSTV for automatic mode detection. SAVE/HIST saves and recalls images. After a valid header, Robot 36 retains the scan position through short fades. |
 | SSTV TX | 从 SD 卡选图并确认，点 MODE 选模式，返回后点 SEND 发射。 | Select and confirm a photo from the SD card, choose a mode under MODE, then return and tap SEND. |
@@ -23,7 +24,7 @@ This project’s IC-705 patches are available free of charge on the project webs
 | APRS | 普通 FM 下支持 1200 波特收发、台站和接收记录、双向短消息、手动及自动信标。通过 GPS → GPS TX Mode → APRS 选择仅接收或收发。 | In FM, use 1200-baud APRS RX/TX, station and packet lists, two-way messages and manual or automatic beacons. Select RX Only or RX & TX under GPS → GPS TX Mode → APRS. |
 | 数字语音接收 / Digital voice RX | 数字语音接收：支持明文 DMR、YSF（C4FM）和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需在 SD 卡 IC-705 目录保留 DMRRX.BIN。 | Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep DMRRX.BIN in the IC-705 folder on the SD card. |
 
-[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#install) · [数字语音 SD 卡文件 · Digital voice SD files](docs/converter/digital-voice-sd.zip) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
+[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#install) · [J140 · Digital Decode v1.7.0](docs/converter/IC-705-Digital-Decode-v1.7.0.zip) · [E140 · Digital Decode v1.6.1](docs/converter/IC-705-Digital-Decode-v1.6.1.zip) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
 
 **23 种收发模式 / 23 RX and TX modes**
 
@@ -38,6 +39,32 @@ Operators have tested CW and SSTV on hardware with TX3. All 23 TX4 modes passed 
 补丁统一使用 **v主版本.功能版本.修订号**。重大升级递增第一位，新增功能递增第二位，修复递增第三位。日版 J140 和欧／美版 E140 的同一次更新共用一个版本号。
 
 Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixes increment the first, second and third numbers respectively. Regional builds of the same release share a version.
+
+**2026-11-29 · v1.7.0 · J140**
+
+新增｜J140 支持 A/B 启动。升级写入另一槽，首次从 v1.6.1 升级会更新共用引导。关机后长按 POWER 开机可切换到另一有效槽，普通开机沿用上次选择。从带航司图标的私测版升级后，旧槽仍可启动并进入原厂更新页。该私测版 ACARS 依赖的共享资源已更换，收报请使用 v1.7.0 槽。
+
+新增｜航空波段 AM 下，从 FUNCTION 第 2 页或 QUICK 开启 ACARS 接收。QUICK → ACARS RX List 可看雷达和航班列表，DETAIL 可翻阅近期报文。列表显示航司代码和接收时间。可识别部分标签 11、QQ 和 ADS-C 位置报文，结合本机位置显示距离和方位。退出列表恢复原频谱，音量、MULTI 和 TWIN PBT 浮层仍可操作。ACARS 接收期间暂停共用资源的 APRS／信标，停用后恢复。
+
+调整｜FT8／FT4 设置首行「语言 / LANGUAGE」可切换中英文，两模式共用设置，有可写 SD 卡时跨重启保留。英文 QTH 优先显示全名，超宽时显示三字母缩写。修正标签、报文及呼号字距、中文标题底色和 A/B 倒计时叠字。右下齿轮进入设置，守听时保留十行报文。
+
+修复｜从 NTP 校时返回后恢复 FT 守听，全自动通联需重新启动。全自动找台先观察一个接收时隙，有目标就应答，否则在下一可用发射时隙发 CQ。收到对台应答优先处理。双方报告齐全并互发普通 73 后，通联写入 FTLOG.ADI，重复收报不会重复记账。减少 LDPC 译码末轮的无效计算。
+
+修复｜SSTV 保存后显示实际槽号。空槽、坏图和 SD 读写错误各有提示。保存失败会保留画布，可在原槽重试。新收图时清除旧提示。
+
+调整｜提高 DMR、YSF、P25 接收播放音量，P25 提升最多。数字语音卡文件仍为 IC-705/DMRRX.BIN。转换后的 DAT 和配套 ZIP 下载名称带各自整包版本。欧／美版 E140 继续提供 v1.6.1。
+
+Added — A/B startup on J140. Updates write to the other slot. The first upgrade from v1.6.1 also updates the shared bootloader. With the radio off, hold POWER at startup to switch to the other valid slot. A normal start uses the last selection. If upgrading from the private build with airline logos, its slot still boots and can open Firmware Update. Its ACARS module depends on the replaced shared data. Use the v1.7.0 slot for ACARS reception.
+
+Added — Enable ACARS in airband AM from FUNCTION page 2 or QUICK. Open QUICK → ACARS RX List for the radar and flight list, then DETAIL for recent messages. Rows show carrier codes and reception times. Supported label 11, QQ and ADS-C position reports can show range and bearing from your station. Leaving the list restores the scope. Volume, MULTI and TWIN PBT overlays remain accessible. APRS and beacons that share resources pause during ACARS reception and resume when it is disabled.
+
+Changed — Choose Chinese or English under 语言 / LANGUAGE in FT settings. FT8 and FT4 share the selection, which persists on a writable SD card. English QTH shows the full name when it fits and a three-letter abbreviation otherwise. Corrected callsign and message spacing, Chinese title backgrounds and overlapping A/B countdowns. The bottom-right gear opens settings from the ten-row receive screen.
+
+Fixed — Returning from NTP time adjustment restores FT reception. Restart full auto to resume automatic contacts. Station search listens for one receive slot, answers a target if found or calls CQ in the next available transmit slot. Decoded replies take priority over repeat CQ. Exchanging plain 73 after both reports now logs the contact in FTLOG.ADI once. The decoder also skips redundant work in the final LDPC iteration.
+
+Fixed — SSTV shows the saved slot number and distinguishes an empty slot, a bad image and an SD error. A failed save keeps the image on the canvas for a retry in the same slot. Receiving a new image clears old notices.
+
+Changed — Increased DMR, YSF and P25 playback levels, with the largest increase for P25. The card file remains IC-705/DMRRX.BIN. Downloaded firmware and decoder ZIP names include their bundle version. The European/US E140 release remains v1.6.1.
 
 **2026-11-26 · v1.6.1 · J140 / E140**
 
@@ -203,7 +230,7 @@ First public release of on-radio FT8 (15 s) and FT4 (7.5 s) RX/TX. Select GPS or
 
 </details>
 
-[操作与验证记录 · Operation and test notes](docs/FTX-TX2j.md) · [FT8／FT4 操作 GIF](docs/images/ftx-v161.gif) · [数字语音 / Digital voice GIF](docs/images/digital-voice-v160.gif) · [APRS 操作 GIF](docs/images/aprs-v160.gif) · [CW／SSTV 操作 GIF](docs/images/radio-v160.gif) · [第三方许可 · Third-party notices](docs/converter/ftx-notices.txt)
+[操作与验证记录 · Operation and test notes](docs/FTX-TX2j.md) · [J140 · FT8／FT4 GIF](docs/images/ftx-v170.gif) · [J140 · ACARS GIF](docs/images/acars-v170.gif) · [J140 · SSTV GIF](docs/images/sstv-v170.gif) · [E140 · FT8／FT4 GIF](docs/images/ftx-v161.gif) · [数字语音 / Digital voice GIF](docs/images/digital-voice-v160.gif) · [APRS 操作 GIF](docs/images/aprs-v160.gif) · [CW／SSTV 操作 GIF](docs/images/radio-v160.gif) · [FT8/FT4 notices](docs/converter/ftx-notices.txt) · [J140 A/B bootloader · SQ6EMM · MIT](docs/converter/SQ6EMM-LICENSE.txt)
 
 ## 微信交流群 · WeChat test group
 

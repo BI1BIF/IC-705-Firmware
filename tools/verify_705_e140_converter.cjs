@@ -30,7 +30,7 @@ async function main() {
     const url = process.argv[3] || "http://127.0.0.1:" + server.address().port;
     await page.goto(url);
     const input = page.locator("#source");
-    await page.waitForFunction(() => !document.querySelector("#source").disabled);
+    await page.locator("#source:enabled").waitFor();
     const manifest = name => JSON.parse(fs.readFileSync(path.join(site, "converter", name), "utf8"));
     const {history, features} = manifest("release-notes.json");
     const digest = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -40,7 +40,9 @@ async function main() {
     if (preview) fs.mkdirSync(preview, {recursive: true});
     const demoAssets = {};
     let cardHash;
-    assert.equal(await page.locator("#version").innerText(), history[0].version);
+    const jp = manifest("latest.json").version;
+    const eu = manifest("e140.json").version;
+    assert.equal(await page.locator("#version").innerText(), `J140 ${jp} / E140 ${eu}`);
     for (const language of ["en", "zh"]) {
       await page.locator("#" + language).click();
       const dates = await page.locator("#history h3 time").evaluateAll(nodes =>
@@ -61,7 +63,7 @@ async function main() {
         assert.equal(await page.locator("#install ol > li").count(), 4);
         assert.deepEqual(await page.locator("#install .install-paths code").allTextContents(),
           ["IC-705/705J140.dat", "IC-705/705E140.dat", "IC-705/DMRRX.BIN"]);
-        assert((await page.locator("#install").innerText()).includes("MENU → SD CARD → Firmware Update"));
+        assert((await page.locator("#install").innerText()).includes("MENU → SET → SD Card → Firmware Update"));
         assert((await page.locator("#install ol > li").last().innerText()).includes("DMR"));
       }
     }
@@ -70,18 +72,20 @@ async function main() {
       const screen = page.locator("#demo-screen");
       const play = page.getByRole("button", {name: "播放预览"});
       const stop = page.getByRole("button", {name: "停止预览"});
-      assert.equal(await picker.inputValue(), "digital");
+      assert.equal(await picker.inputValue(), "ftx");
       for (const [kind, asset] of Object.entries({
-        digital: "digital-voice-v160", ftx: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160",
+        digital: "digital-voice-v160", ftx: "ftx-v170", ftxLegacy: "ftx-v161",
+        acars: "acars-v170", sstv: "sstv-v170", aprs: "aprs-v160", radio: "radio-v160",
       })) {
         await picker.selectOption(kind);
         const cover = "images/" + asset + "-cover.png";
         const gif = "images/" + asset + ".gif";
         assert.equal(await screen.getAttribute("src"), cover);
         assert(await page.locator("#" + kind + "-steps").isVisible());
-        await page.waitForFunction(() => document.querySelector("#demo-screen").complete
-          && document.querySelector("#demo-screen").naturalWidth === 480
-          && document.querySelector("#demo-screen").naturalHeight === 272);
+        assert.deepEqual(await screen.evaluate(async image => {
+          await image.decode();
+          return [image.naturalWidth, image.naturalHeight];
+        }), [480, 272]);
         if (kind === "digital" && preview) {
           await page.locator(".walkthrough").screenshot({path: path.join(preview, "demo-preview.png")});
         }
@@ -91,9 +95,10 @@ async function main() {
         await play.press("Enter");
         await stop.waitFor();
         assert.equal(await screen.getAttribute("src"), gif);
-        await page.waitForFunction(() => document.querySelector("#demo-screen").complete
-          && document.querySelector("#demo-screen").naturalWidth === 480
-          && document.querySelector("#demo-screen").naturalHeight === 272);
+        assert.deepEqual(await screen.evaluate(async image => {
+          await image.decode();
+          return [image.naturalWidth, image.naturalHeight];
+        }), [480, 272]);
         demoAssets[kind] = gif;
         await stop.click();
         assert.equal(await screen.getAttribute("src"), cover);
@@ -107,7 +112,7 @@ async function main() {
       const [cardDownload] = await Promise.all([
         page.waitForEvent("download"), page.locator("#digital-card").click(),
       ]);
-      assert.equal(cardDownload.suggestedFilename(), "digital-voice-sd.zip");
+      assert.equal(cardDownload.suggestedFilename(), `IC-705-Digital-Decode-${jp}.zip`);
       const downloadedCard = fs.readFileSync(await cardDownload.path());
       assert(downloadedCard.equals(digitalCard));
       cardHash = digest(downloadedCard);
@@ -143,7 +148,7 @@ async function main() {
     await rejected("705J140.dat",damagedJ);
     await set("705E140.dat",japanese);
     const [japanOutput] = await Promise.all([page.waitForEvent("download"),page.locator("#build").click()]);
-    assert.equal(japanOutput.suggestedFilename(),"705J140.dat");
+    assert.equal(japanOutput.suggestedFilename(),`705J140-${jp}.dat`);
     const downloadedJ = fs.readFileSync(await japanOutput.path());
     assert(downloadedJ.equals(fs.readFileSync(path.join(trial,"705J140.dat"))));
     assert.equal(await page.locator("#version").innerText(), `${manifest("latest.json").version} · J140`);
@@ -152,9 +157,9 @@ async function main() {
     await rejected("705E140.dat",damaged);
     await set("renamed.dat",stock);
     const [download] = await Promise.all([page.waitForEvent("download"),page.locator("#build").click()]);
-    assert.equal(download.suggestedFilename(),"705E140.dat");
+    assert.equal(download.suggestedFilename(),`705E140-${eu}.dat`);
     await page.locator("#en").click();
-    assert.equal(await page.locator("#save").getAttribute("download"),"705E140.dat");
+    assert.equal(await page.locator("#save").getAttribute("download"),`705E140-${eu}.dat`);
     assert.equal(await page.locator("#output-path").innerText(),"IC-705/705E140.dat");
     assert.equal(await page.locator("#version").innerText(), `${manifest("e140.json").version} · E140`);
     await page.locator("#zh").click();

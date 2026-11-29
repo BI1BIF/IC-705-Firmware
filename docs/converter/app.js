@@ -38,8 +38,18 @@ function render() {
   for (const code of ["zh","en"]) el(code).setAttribute("aria-pressed", String(code === lang));
   filename();
   setState(state);
-  const sharedVersion = releases.length === 2 && releases[0].version === releases[1].version ? releases[0].version : "";
-  const target = release ? release.version + " · " + release.region : sharedVersion;
+  const target = release ? release.version + " · " + release.region :
+    releases.map(item => item.region + " " + item.version).join(" / ");
+  for (const [index, id] of ["digital-card", "digital-card-other"].entries()) {
+    const item = index === 0 && release ? release : releases[index];
+    if (!item) continue;
+    const link = el(id);
+    const zip = "IC-705-Digital-Decode-" + item.version + ".zip";
+    link.href = "converter/" + zip;
+    link.download = zip;
+    link.textContent = item.region + " · " + zip;
+    link.hidden = index === 1 && Boolean(release);
+  }
   el("version").textContent = failed ? (lang === "en" ? "Unavailable" : "不可用") :
     target || (lang === "en" ? "Select a file" : "请选择底包");
   const name = release?.filename;
@@ -47,7 +57,7 @@ function render() {
   if (name) {
     el("save").download = name;
     el("save").textContent = lang === "en" ? "Save " + name + " ↓" : "手动保存 " + name + " ↓";
-    el("output-path").textContent = "IC-705/" + name;
+    el("output-path").textContent = "IC-705/705" + release.region + ".dat";
   }
   if (!notes) return;
   el("features").replaceChildren(...notes.features[lang].map(line => node("li", line)));
@@ -75,7 +85,7 @@ for (const code of ["zh","en"]) el(code).onclick = () => {
 };
 render();
 
-const demos = {digital: "digital-voice-v160", ftx: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160"};
+const demos = {digital: "digital-voice-v160", ftx: "ftx-v170", acars: "acars-v170", sstv: "sstv-v170", ftxLegacy: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160"};
 const demoToggle = el("demo-toggle");
 function showDemo(play) {
   const kind = el("demo-kind").value;
@@ -204,8 +214,8 @@ try {
     const item = await (await get("converter/" + manifest)).json();
     if (![item.stock, item.target, item.patchHash].every(s => /^[0-9a-f]{64}$/.test(s)) ||
         item.patch !== item.patchHash + ".xor.gz" || !Number.isSafeInteger(item.size) ||
-        item.size <= 0 || !item.version) throw new Error("loadError");
-    releases.push({...item, region, filename: "705" + region + ".dat"});
+        item.size <= 0 || !/^v\d+\.\d+\.\d+$/.test(item.version)) throw new Error("loadError");
+    releases.push({...item, region, filename: "705" + region + "-" + item.version + ".dat"});
   }
   notes = await (await get("converter/release-notes.json")).json();
   render();
