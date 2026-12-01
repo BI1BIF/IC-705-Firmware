@@ -58,7 +58,7 @@ function render() {
   if (name) {
     el("save").download = name;
     el("save").textContent = lang === "en" ? "Save " + name + " ↓" : "手动保存 " + name + " ↓";
-    el("output-path").textContent = "IC-705/705" + release.region + ".dat";
+    el("output-path").textContent = "IC-705/" + name;
   }
   if (!notes) return;
   el("features").replaceChildren(...notes.features[lang].map(line => node("li", line)));
@@ -86,7 +86,7 @@ for (const code of ["zh","en"]) el(code).onclick = () => {
 };
 render();
 
-const demos = {digital: "digital-voice-v160", ftx: "ftx-v170", acars: "acars-v170", sstv: "sstv-v170", ftxLegacy: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160"};
+const demos = {digital: "digital-voice-v160", ftx: "ftx-v180", acars: "acars-v170", sstv: "sstv-v170", ftxLegacy: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160"};
 const demoToggle = el("demo-toggle");
 function showDemo(play) {
   const kind = el("demo-kind").value;
@@ -216,7 +216,7 @@ try {
     if (![item.stock, item.target, item.patchHash].every(s => /^[0-9a-f]{64}$/.test(s)) ||
         item.patch !== item.patchHash + ".xor.gz" || !Number.isSafeInteger(item.size) ||
         item.size <= 0 || !/^v\d+\.\d+\.\d+$/.test(item.version)) throw new Error("loadError");
-    releases.push({...item, region, filename: "705" + region + "-" + item.version + ".dat"});
+    releases.push({...item, region, filename: "705" + region + "V" + item.version.slice(1).replaceAll(".", "-") + ".dat"});
   }
   notes = await (await get("converter/release-notes.json")).json();
   render();

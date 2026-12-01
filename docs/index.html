@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>IC-705 固件转换器</title>
-<link rel="stylesheet" href="converter/style.css?v=9"><script type="module" src="converter/app.js?v=18"></script></head>
+<link rel="stylesheet" href="converter/style.css?v=9"><script type="module" src="converter/app.js?v=19"></script></head>
 <body><header><div class="bar"><b>BI1BIF <span>/ IC-705</span></b><nav><a href="https://github.com/BI1BIF/IC-705-Firmware">GitHub ↗</a>
 <div class="switch" role="group" aria-label="中文 / English"><button type="button" lang="zh-CN" id="zh" aria-pressed="true">中文</button><button type="button" lang="en" id="en" aria-pressed="false">English</button></div></nav></div></header>
 <main><h1 data-en="IC-705 firmware converter">IC-705 固件转换器</h1>
@@ -11,10 +11,10 @@
 <div><h2 id="demo-heading" data-en="Radio simulator walkthrough">电台模拟操作演示</h2>
 <p><a href="ftx-v2-sim.html" data-en="FT8 / FT4 simulator">FT8／FT4 模拟操作</a></p>
 <p><a href="aprs-sim.html" data-en="APRS simulator">APRS 模拟操作</a></p>
-<p class="hint" data-en="The v1.7.0 controls apply to J140 and E140. The walkthroughs were recorded from J140.">v1.7.0 操作适用于日版和欧／美版。以下新版动图录自 J140。</p>
+<p class="hint" data-en="The walkthroughs show J140 controls. The same controls are available on E140.">以下动图录自 J140，E140 的操作相同。</p>
 <label for="demo-kind" data-en="Walkthrough">演示内容</label>
 <select id="demo-kind">
-  <option value="ftx" data-en="v1.7.0 · FT8 / FT4">v1.7.0 · FT8／FT4</option>
+  <option value="ftx" data-en="v1.8.0 · FT8 / FT4">v1.8.0 · FT8／FT4</option>
   <option value="acars">v1.7.0 · ACARS</option>
   <option value="sstv" data-en="v1.7.0 · SSTV album">v1.7.0 · SSTV 相册</option>
   <option value="ftxLegacy" data-en="v1.6.1 · FT8 / FT4">v1.6.1 · FT8／FT4</option>
@@ -23,7 +23,7 @@
   <option value="radio">CW / SSTV</option>
 </select>
 <p id="digital-steps" hidden data-en="In MODE, tap DV to cycle through DMR, YSF and P25. The demo shows call information during reception.">在 MODE 里点按 DV 切换 DMR、YSF 和 P25，查看接收时显示的来话信息。</p>
-<p id="ftx-steps" data-en="v1.7.0 · Tap the gear and choose 语言 / LANGUAGE to change the FT8 and FT4 display language.">v1.7.0 · 点右下齿轮，选择「语言 / LANGUAGE」切换 FT8／FT4 显示语言。</p>
+<p id="ftx-steps" data-en="Open the FT settings and select Operating Mode. Turn on DX MARKER on page 2 to highlight distances of 3,000 km or more.">点右下齿轮进入操作模式，在第 2 页开启「DX标记」，3,000 公里及以上的距离将显示为淡紫色。</p>
 <p id="acars-steps" hidden data-en="v1.7.0 · In airband AM, enable ACARS on FUNCTION page 2. Open QUICK → ACARS RX List and choose a flight to read its messages.">v1.7.0 · 在航空波段 AM 下，从 FUNCTION 第 2 页开启 ACARS。通过 QUICK → ACARS RX List 选择航班，查看近期报文。</p>
 <p id="sstv-steps" hidden data-en="v1.7.0 · In PICTURE → SSTV, use SAVE to store the received image and HIST to browse slots. Check the slot number or status shown on screen.">v1.7.0 · 进入 PICTURE → SSTV，用 SAVE 保存收图，用 HIST 浏览相册，查看屏幕提示的槽号或读写状态。</p>
 <div id="ftxLegacy-steps" hidden>
@@ -35,7 +35,7 @@
 <p data-en="From the home screen, press MENU → page 2 → PICTURE → SSTV. Tap RX to see a Robot 36 image fill in. To send, tap TX, choose a JPEG on the SD card, tap SET, then return to PICTURE and tap SEND.">从主界面按 MENU → 第 2 页 → PICTURE → SSTV。点 RX 观看 Robot 36 图像逐行接收。发图时点 TX，从 SD 卡选 JPEG，点 SET 确认，返回 PICTURE 后点 SEND。</p></div>
 </div>
 <button id="demo-toggle" type="button" aria-describedby="ftx-steps">
-  <img id="demo-screen" src="images/ftx-v170-cover.png" width="480" height="272" alt="">
+  <img id="demo-screen" src="images/ftx-v180-cover.png" width="480" height="272" alt="">
   <span class="demo-control">
     <span class="demo-icon" aria-hidden="true"></span>
     <span id="demo-play" data-en="Play preview">播放预览</span>
@@ -50,33 +50,33 @@
 <section aria-labelledby="distribution-heading"><h2 id="distribution-heading" data-en="Patch use and distribution">补丁使用与分发</h2>
 <p data-en="This project’s IC-705 patches are available free of charge on the project website. We welcome their use and discussion. Please credit this project and its upstream authors. You need permission to copy this project’s original code, patches or documentation for sale, paid downloads or sale as part of a bundle. This also applies if you rename or repackage the material, or include it in another version you sell. Third-party code, fonts, icons and data are subject to their respective licenses.">本项目的 IC-705 补丁在项目页面免费提供。欢迎大家交流使用，也请尊重本项目和上游作者的署名。未经授权，请勿复制本项目的原创代码、补丁或文档用于销售、付费下载或捆绑销售。改名、换包装，或将这些内容并入其他版本后出售，同样需要取得授权。项目使用的第三方代码、字体、图标和数据，按各自原许可使用。</p></section>
 <section><dl><div><dt data-en="Required input">原厂底包</dt><dd data-en="IC-705 1.40 · Japan (J140) / Europe and US (E140)">IC-705 1.40 · 日版 J140／欧美版 E140</dd></div><div><dt data-en="Patch version">补丁版本</dt><dd id="version">…</dd></div></dl>
-<p class="hint" data-en="J140 and E140 both support ACARS and AB17 in v1.7.0. Japan: use 705J140.dat. Europe and US: both use 705E140.dat. The converter detects the region from the file contents.">v1.7.0 两区均支持 ACARS 和 AB17。日版请选择 705J140.dat。欧版、美版共用 705E140.dat，网页按文件内容自动匹配对应补丁。</p>
+<p class="hint" data-en="J140 and E140 both support ACARS and AB17 in v1.8.0. Japan: use 705J140.dat. Europe and US: both use 705E140.dat. The converter detects the region from the file contents.">v1.8.0 两区均支持 ACARS 和 AB17。日版请选择 705J140.dat。欧版、美版共用 705E140.dat，网页按文件内容自动匹配对应补丁。</p>
 <label for="source" data-en="Choose the original firmware">选择原厂固件</label>
 <div class="file"><input id="source" type="file" accept=".dat" disabled><label for="source" data-en="Choose DAT file">选择 DAT 文件</label><span id="filename"></span></div>
 <a href="https://www.icom.co.jp/support/drivers/8603/" data-en="Get Japanese firmware 1.40 from Icom ↗">下载 Icom 日版 1.40 原厂固件 ↗</a> · <a href="https://www.icomjapan.com/support/firmware_driver/4422/" data-en="Get European/US firmware 1.40 from Icom ↗">下载 Icom 欧／美版 1.40 原厂固件 ↗</a>
 <p><button id="build" disabled data-en="Build and download">转换并下载</button></p><p id="status" role="status" aria-live="polite"></p>
 <a id="save" hidden download>手动保存</a>
-<p class="hint" id="sd-path" hidden><span data-en="Before updating, rename the downloaded DAT on the SD card to">上机前，请将下载的 DAT 在 SD 卡上改名为</span> <code id="output-path"></code></p>
+<p class="hint" id="sd-path" hidden><span data-en="Copy the downloaded DAT to">将下载的 DAT 放在</span> <code id="output-path"></code></p>
 <p class="hint"><a href="#install" data-en="Installation and SD files">安装说明与 SD 卡文件</a> · <a href="#release-history" data-en="Release notes">查看更新日志</a></p></section>
 <section class="details install" id="install" aria-labelledby="install-title">
 <h2 id="install-title" data-en="Install on your IC-705">在 IC-705 上安装</h2>
-<p data-en="A radio running the original Icom 1.40 can go straight to v1.7.0, skipping v1.6.1. Earlier installed Icom versions have not been tested for direct upgrade. Use the original regional 1.40 DAT as the converter input, then copy the generated firmware to the card as shown below.">仍在使用 Icom 原厂 1.40 的电台可跳过 v1.6.1，直接升级到 v1.7.0。更早原厂版本的直升路径待验证。请在转换页选择对应地区的原厂 1.40 DAT，再按下方步骤把生成的固件复制到卡上。</p>
+<p data-en="A radio running the original Icom 1.40 can go straight to v1.8.0, skipping v1.6.1. Earlier installed Icom versions have not been tested for direct upgrade. Use the original regional 1.40 DAT as the converter input, then copy the generated firmware to the card as shown below.">仍在使用 Icom 原厂 1.40 的电台可跳过 v1.6.1，直接升级到 v1.8.0。更早原厂版本的直升路径待验证。请在转换页选择对应地区的原厂 1.40 DAT，再按下方步骤把生成的固件复制到卡上。</p>
 <ol>
   <li>
     <strong data-en="Copy the generated firmware to the microSD card">把转换好的固件复制到 microSD 卡</strong>
-    <p data-en="Use the DAT downloaded by the converter. Copy the file for your radio to the IC-705 folder at the root of the card, renaming it to the regional filename below.">使用转换页生成的 DAT，按电台地区复制到卡根目录下的 IC-705 文件夹，并改为下列对应的原厂文件名。</p>
+    <p data-en="Use the DAT downloaded by the converter. Copy the file for your radio to the IC-705 folder at the root of the card, keeping the downloaded filename.">使用转换页生成的 DAT，按电台地区复制到卡根目录下的 IC-705 文件夹，保留下列下载文件名。</p>
     <ul class="install-paths">
-      <li><span data-en="Japan (J140)">日版 J140</span> <code>IC-705/705J140.dat</code></li>
-      <li><span data-en="Europe / US (E140)">欧／美版 E140</span> <code>IC-705/705E140.dat</code></li>
+      <li><span data-en="Japan (J140)">日版 J140</span> <code>IC-705/705J140V1-8-0.dat</code></li>
+      <li><span data-en="Europe / US (E140)">欧／美版 E140</span> <code>IC-705/705E140V1-8-0.dat</code></li>
     </ul>
   </li>
   <li>
     <strong id="digital-card-heading" data-en="Digital voice SD files">数字语音 SD 卡文件</strong>
-    <p data-en="For DMR, YSF or P25 reception, use the ZIP below. Both regions use the same file. Extract the ZIP and copy the BIN to the same IC-705 folder. Replace any older BIN with the same name.">要使用 DMR、YSF 或 P25 接收，请下载下方 ZIP，日版和欧／美版通用。解压后把 BIN 复制到同一个 IC-705 文件夹。如有同名旧文件，请用这一版覆盖。</p>
+    <p data-en="For DMR, YSF or P25 reception, use the ZIP below. Both regions use the same file. Extract the ZIP and copy the BIN to the same IC-705 folder. The v1.7.0 BIN is identical and can be kept.">要使用 DMR、YSF 或 P25 接收，请下载下方 ZIP，日版和欧／美版通用。解压后把 BIN 复制到同一个 IC-705 文件夹。已安装 v1.7.0 语音包的用户可沿用原文件。</p>
     <ul class="install-paths">
       <li><span data-en="Both regions">两区通用</span> <code>IC-705/DMRRX.BIN</code></li>
     </ul>
-    <p><a id="digital-card" href="converter/IC-705-Digital-Decode-v1.7.0.zip" download>J140 / E140 · IC-705-Digital-Decode-v1.7.0.zip</a> <a id="digital-card-other" hidden></a> · <a href="converter/digital-voice-source.zip?v=v1.6.1" data-en="Digital voice sources and licenses">数字语音源码与许可</a></p>
+    <p><a id="digital-card" href="converter/IC-705-Digital-Decode-v1.8.0.zip" download>J140 / E140 · IC-705-Digital-Decode-v1.8.0.zip</a> <a id="digital-card-other" hidden></a> · <a href="converter/digital-voice-source.zip?v=v1.8.0" data-en="Digital voice sources and licenses">数字语音源码与许可</a></p>
   </li>
   <li>
     <strong data-en="Run the firmware update">在电台上更新固件</strong>

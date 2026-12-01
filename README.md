@@ -1,8 +1,8 @@
 # IC-705 固件 · IC-705 Firmware
 
-BI1BIF 的非官方 IC-705 固件项目。原厂底包为 Icom 1.40。日版 J140 和欧／美版 E140 当前均为 **v1.7.0**，支持 ACARS 接收及 AB17 长按 POWER 切槽。仍在使用 Icom 原厂 1.40 的电台可跳过 v1.6.1，直接升级到 v1.7.0。更早原厂版本的直升路径待验证。用对应地区的原厂 1.40 DAT 转换，生成的文件在 SD 卡上使用 `IC-705/705J140.dat` 或 `IC-705/705E140.dat`。
+BI1BIF 的非官方 IC-705 固件项目。原厂底包为 Icom 1.40。日版 J140 和欧／美版 E140 当前均为 **v1.8.0**，支持 ACARS 接收及 AB17 长按 POWER 切槽。仍在使用 Icom 原厂 1.40 的电台可跳过 v1.6.1，直接升级到 v1.8.0。更早原厂版本的直升路径待验证。用对应地区的原厂 1.40 DAT 转换，生成的文件在 SD 卡上使用 `IC-705/705J140V1-8-0.dat` 或 `IC-705/705E140V1-8-0.dat`。
 
-BI1BIF’s independent firmware project for the IC-705. Select the original regional Icom 1.40 DAT to build the firmware in your browser. Radios running the original Icom 1.40 can go straight to v1.7.0, skipping v1.6.1. Direct upgrade from earlier installed Icom versions has not been tested. Save the generated firmware on the card as `IC-705/705J140.dat` or `IC-705/705E140.dat`. Both Japan J140 and Europe/US E140 run **v1.7.0** with ACARS reception and AB17 slot switching by holding POWER at startup.
+BI1BIF’s independent firmware project for the IC-705. Select the original regional Icom 1.40 DAT to build the firmware in your browser. Radios running the original Icom 1.40 can go straight to v1.8.0, skipping v1.6.1. Direct upgrade from earlier installed Icom versions has not been tested. Save the generated firmware on the card as `IC-705/705J140V1-8-0.dat` or `IC-705/705E140V1-8-0.dat`. Both Japan J140 and Europe/US E140 run **v1.8.0** with ACARS reception and AB17 slot switching by holding POWER at startup.
 
 **[打开固件转换页 · Open firmware converter](https://bi1bif.github.io/IC-705-Firmware/)**
 
@@ -24,7 +24,7 @@ This project’s IC-705 patches are available free of charge on the project webs
 | APRS | 普通 FM 下支持 1200 波特收发、台站和接收记录、双向短消息、手动及自动信标。通过 GPS → GPS TX Mode → APRS 选择仅接收或收发。 | In FM, use 1200-baud APRS RX/TX, station and packet lists, two-way messages and manual or automatic beacons. Select RX Only or RX & TX under GPS → GPS TX Mode → APRS. |
 | 数字语音接收 / Digital voice RX | 数字语音接收：支持明文 DMR、YSF（C4FM）和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需在 SD 卡 IC-705 目录保留 DMRRX.BIN。 | Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep DMRRX.BIN in the IC-705 folder on the SD card. |
 
-[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#install) · [J140 / E140 · Digital Decode v1.7.0](docs/converter/IC-705-Digital-Decode-v1.7.0.zip) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
+[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#install) · [J140 / E140 · Digital Decode v1.8.0](docs/converter/IC-705-Digital-Decode-v1.8.0.zip) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
 
 **23 种收发模式 / 23 RX and TX modes**
 
@@ -39,6 +39,20 @@ Operators have tested CW and SSTV on hardware with TX3. All 23 TX4 modes passed 
 补丁统一使用 **v主版本.功能版本.修订号**。重大升级递增第一位，新增功能递增第二位，修复递增第三位。日版 J140 和欧／美版 E140 的同一次更新共用一个版本号。
 
 Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixes increment the first, second and third numbers respectively. Regional builds of the same release share a version.
+
+**2026-12-01 · v1.8.0 · J140 / E140**
+
+修复｜DMR、YSF 和 P25 接收。原厂录音任务延迟时可能整圈漏掉采样，导致没有来话信息和声音。现已在音频块到达时保存采样。原 v1.7.0 的 DMRRX.BIN 可继续使用。
+
+新增｜FT8／FT4 的「DX标记」默认关闭。在操作模式第 2 页开启后，3,000 公里及以上的距离显示为淡紫色。开机和 Version 页显示当前槽位和整包版本。
+
+调整｜FT8／FT4 的未通联 CQ 整条淡黄显示，已通联台站显示白色小勾。呼号和网格使用原厂键盘。全自动通联完成或达到尝试上限后优先寻找下一台，次数可设为 1–15。修正公里列头、页码和两位数次数的显示。
+
+Fixed — DMR, YSF and P25 reception could lose complete turns of the audio buffer when the recorder task was delayed, leaving the call display and speaker silent. The receiver now saves each incoming audio block. The v1.7.0 DMRRX.BIN remains compatible.
+
+Added — Enable DX MARKER on the second FT8/FT4 operating settings page to show distances of 3,000 km or more in light purple. It is off by default. Startup and Version now show the active slot and package version.
+
+Changed — Unworked CQ messages are pale yellow. Worked stations have a white check mark. Callsign and grid entry use the stock keyboard. Full Auto searches for the next station after a completed contact or the attempt limit, adjustable from 1 to 15. Fixed the KM heading, page numbers and two-digit attempt counts.
 
 **2026-11-29 · v1.7.0 · J140 / E140**
 
@@ -230,7 +244,7 @@ First public release of on-radio FT8 (15 s) and FT4 (7.5 s) RX/TX. Select GPS or
 
 </details>
 
-[操作与验证记录 · Operation and test notes](docs/FTX-TX2j.md) · [v1.7.0 · FT8／FT4 GIF](docs/images/ftx-v170.gif) · [v1.7.0 · ACARS GIF](docs/images/acars-v170.gif) · [v1.7.0 · SSTV GIF](docs/images/sstv-v170.gif) · [v1.6.1 · FT8／FT4 GIF](docs/images/ftx-v161.gif) · [数字语音 / Digital voice GIF](docs/images/digital-voice-v160.gif) · [APRS 操作 GIF](docs/images/aprs-v160.gif) · [CW／SSTV 操作 GIF](docs/images/radio-v160.gif) · [FT8/FT4 notices](docs/converter/ftx-notices.txt) · [J140 / E140 AB17 bootloader · SQ6EMM · MIT](docs/converter/SQ6EMM-LICENSE.txt)
+[FT8／FT4 v1.8.0 两区源码 · FT module source](docs/converter/ft-v180-source.zip) · [操作与验证记录 · Operation and test notes](docs/FTX-TX2j.md) · [v1.8.0 · FT8／FT4 GIF](docs/images/ftx-v180.gif) · [v1.7.0 · ACARS GIF](docs/images/acars-v170.gif) · [v1.7.0 · SSTV GIF](docs/images/sstv-v170.gif) · [v1.6.1 · FT8／FT4 GIF](docs/images/ftx-v161.gif) · [数字语音 / Digital voice GIF](docs/images/digital-voice-v160.gif) · [APRS 操作 GIF](docs/images/aprs-v160.gif) · [CW／SSTV 操作 GIF](docs/images/radio-v160.gif) · [FT8/FT4 notices](docs/converter/ftx-notices.txt) · [J140 / E140 AB17 bootloader · SQ6EMM · MIT](docs/converter/SQ6EMM-LICENSE.txt)
 
 ## 微信交流群 · WeChat test group
 

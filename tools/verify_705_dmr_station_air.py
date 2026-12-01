@@ -50,7 +50,7 @@ def chime_note(length, hz):
 def tail_chime():
     return np.asarray(chime_note(192,960)+[0]*48+chime_note(240,720),dtype="<i2").tobytes()
 
-def bench(region, samples, reference, *, highpass=0, field=False, field_repeats=1, package_dir=OUT, digital=None, retune=False):
+def bench(region, samples, reference, *, highpass=0, field=False, field_repeats=1, package_dir=OUT, digital=None, retune=False, recorder_every=1, expected_pcm_sha256=None):
     folder=package_dir/region
     dat=(folder/f"705{region}140.dat").read_bytes()
     card=(folder/"DMRRX.BIN").read_bytes()
@@ -260,7 +260,8 @@ def bench(region, samples, reference, *, highpass=0, field=False, field_repeats=
                 assert lamp(1)==0
         completed(cpu,dma["rec_dma"]+offset,DMAC+0xe4,dma["rec_bank"],block,
                   rx.tolist(),(0,)*FRAMES,timeout_us=0)
-        invoke(step)
+        if (block+1)%recorder_every==0 or i+FRAMES>=len(samples):
+            invoke(step)
         if block%4==0:
             pump()
             phases.add(stat()[1])
@@ -330,6 +331,15 @@ def bench(region, samples, reference, *, highpass=0, field=False, field_repeats=
                         alternating_carrier_transitions=raw_changes,preference_off_and_tx_red=True,
                         stalled_worker_timeout_ms=240,stock_carrier_independent=True)
     assert core_word("written")==len(samples)//36, (core_word("written"),len(samples)//36)
+    if expected_pcm_sha256 is not None:
+        assert sha256(captured).hexdigest()==expected_pcm_sha256 and native_priority_checked
+        assert core_word("consumed")==core_word("produced")==len(captured)//2
+        assert core_word("read_count")==core_word("written")==word(sy["status"]+20)
+        assert 2 in phases
+        result=dict(dat=meta["sha256"], blocks=core_word("written"), samples=len(captured)//2,
+                    recorder_every=recorder_every, pcm_sha256=expected_pcm_sha256, status=stat())
+        assert not invoke(sy["dmr_rx_set_enabled"],0) and pump()==STOP and not live
+        return result
     if retune:
         assert first is not None and first<leave and resumed is not None and resumed-back<1500,(first,resumed,back)
         assert mode!=3 or p25_address_recovered

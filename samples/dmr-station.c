@@ -15,9 +15,9 @@ extern void native_playback_read(int16_t *), aprs_slot_copy(int16_t *), aprs_slo
 extern unsigned stock_playback_page(unsigned page);
 
 volatile uint8_t dmr_guard_active, dmr_owns_fm;
-static unsigned thread_id, seq, tags[8], tune_tags[8];
+static unsigned thread_id, seq;
 static volatile unsigned tune_anchor, tune_generation;
-static volatile unsigned users, starting, switching;
+static volatile unsigned starting, switching;
 static uint8_t *image;
 static void *allocation;
 static volatile struct dmr_ui_status status;
@@ -79,7 +79,7 @@ static void worker(void) {
     for (;;) {
         wait_signal(1,2);
         if (!dmr_guard_active) {
-            if (!users && !starting) break;
+            if (!starting) break;
             continue;
         }
         if (switching) {
@@ -177,33 +177,25 @@ fail:
 
 void dmr_note(void) {
     aprs_slot_note();
-    if (dmr_guard_active) {
-        unsigned i=(BYTE(0x204016e2)-1u)&7;
-        unsigned hz=WORD(0x20380714);
-        if (!tune_generation || !same_channel(hz)) {
-            tune_anchor=hz;
-            ++tune_generation;
-        }
-        tags[i]=++seq;
-        tune_tags[i]=tune_generation;
+    if (!dmr_guard_active) return;
+    unsigned tag=++seq;
+    unsigned hz=WORD(0x20380714);
+    if (!tune_generation || !same_channel(hz)) {
+        tune_anchor=hz;
+        ++tune_generation;
     }
-}
-void dmr_input(int16_t *pcm) {
-    if (!dmr_guard_active) { aprs_slot_copy(pcm); return; }
-    unsigned slot=BYTE(0x204016e3)&7, tag=tags[slot], tune=tune_tags[slot];
-    aprs_slot_copy(pcm);
-    unsigned flags=lock();
-    if (!dmr_guard_active || slot==BYTE(0x204016e3) || tags[slot]!=tag ||
-        !tune || tune!=tune_generation || !same_channel(WORD(0x20380714)) ||
-        transmitting()) { unlock(flags); return; }
-    ++users;
-    uint8_t *base=image;
-    unlock(flags);
-    ((void(*)(const int16_t *,unsigned,unsigned))(base+CORE_INPUT))(pcm,tune,tag);
+    if (switching || transmitting()) return;
+    /* The SSI0 completion owns this slot until it returns. The foreground
+       recorder can be delayed by an entire revolution of its eight slots. */
+    unsigned slot=(BYTE(0x204016e2)-1u)&7;
+    const int16_t *pcm=(const int16_t *)0x204014a2+36*slot;
+    ((void(*)(const int16_t *,unsigned,unsigned))(image+CORE_INPUT))(pcm,tune_generation,tag);
     ++status.sample_blocks;
     for (unsigned i=1;i<36;++i)
         if (pcm[i]!=pcm[0]) { ++status.varying_blocks; break; }
-    flags=lock(); --users; unlock(flags);
+}
+void dmr_input(int16_t *pcm) {
+    aprs_slot_copy(pcm);
 }
 void dmr_play(int16_t *pcm) {
     if (!dmr_guard_active) { native_playback_read(pcm); return; }
