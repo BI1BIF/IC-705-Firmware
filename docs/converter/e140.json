@@ -1,10 +1,10 @@
 {
-  "version": "v1.8.0",
+  "version": "v1.8.1",
   "size": 12279020,
   "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-  "target": "9ecfe8766ef90b833e41c16ebb7639ebe7a4f976323c227937795417770f6016",
-  "patch": "ded21957ff4a2657bd62a60e5a99d577755e26d179800810e9bc3b879721f5e3.xor.gz",
-  "patchHash": "ded21957ff4a2657bd62a60e5a99d577755e26d179800810e9bc3b879721f5e3",
+  "target": "f40c951550adc90c8600681595bdfc1136e81417bc5a89734e50ce209e9c3b91",
+  "patch": "ab2ffde42e9b3cdac10b797607f37de21afe17e6047cd57db227df49b4fc7de7.xor.gz",
+  "patchHash": "ab2ffde42e9b3cdac10b797607f37de21afe17e6047cd57db227df49b4fc7de7",
   "notes": {
     "features": {
       "zh": [
@@ -15,7 +15,7 @@
         "FT8／FT4 通联：主动呼叫 CQ、点选电台应答，或启用自动选台与自动通联。完成的通联追加到 SD 卡 IC-705/FTLOG.ADI。",
         "APRS：普通 FM 下支持 1200 波特收发、台站和接收记录、双向短消息、手动及自动信标。通过 GPS → GPS TX Mode → APRS 选择仅接收或收发。",
         "数字语音接收：支持明文 DMR、YSF（C4FM） 和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需在 SD 卡 IC-705 目录保留 DMRRX.BIN。",
-        "日版 J140 和欧／美版 E140 的 v1.7.0 均支持航空波段 AM 的 ACARS 接收、长按 POWER 切换有效启动槽，以及 FT8／FT4 中英文切换。",
+        "日版 J140 和欧／美版 E140 均支持航空波段 AM 的 ACARS 接收、长按 POWER 切换有效启动槽，以及 FT8／FT4 中英文切换。",
         "FT8／FT4 可在操作模式第 2 页开启 DX 标记，突出显示 3,000 公里及以上的距离。"
       ],
       "en": [
@@ -26,11 +26,21 @@
         "FT8/FT4 contacts: call CQ, tap a station to reply, or enable automatic caller selection and sequencing. Completed contacts are appended to IC-705/FTLOG.ADI on the SD card.",
         "APRS: in FM, use 1200-baud APRS RX/TX, station and packet lists, two-way messages and manual or automatic beacons. Select RX Only or RX & TX under GPS → GPS TX Mode → APRS.",
         "Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep DMRRX.BIN in the IC-705 folder on the SD card.",
-        "On J140 and E140, v1.7.0 adds airband AM ACARS reception, slot switching by holding POWER at startup, and Chinese or English FT8/FT4 screens.",
+        "J140 and E140 support airband AM ACARS reception, slot switching by holding POWER at startup, and Chinese or English FT8/FT4 screens.",
         "FT8/FT4 can highlight distances of 3,000 km or more. Enable DX MARKER on operating settings page 2."
       ]
     },
     "history": [
+      {
+        "version": "v1.8.1",
+        "date": "2026-12-03",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "修复｜FT8／FT4 重发报告期间收到当前对台的 RR73，会在下一个可用发射时隙发送 73。完整送出 73 后写入一条 ADIF 通联记录，中途取消不记。\n\n调整｜未应答台站在冷却期内重新呼叫 CQ 时显示白字，到期恢复淡黄。\n\n调整｜确定本机发射时隙后，只采样、解码并实时显示对侧时隙。普通守听仍显示 A、B 两侧，历史保留已收报文。",
+        "en": "Fixed — When RR73 from the current station arrives during a report retry, FT8/FT4 schedules 73 in the next available transmit slot. One ADIF contact is logged after 73 finishes. Cancelling the transmission leaves the log unchanged.\n\nChanged — CQ from an unanswered station appears in white during its cooldown and returns to pale yellow when the cooldown expires.\n\nChanged — Once the local transmit slot is set, FT8/FT4 samples, decodes and displays live messages from the opposite slot only. Listening mode shows both slots. History retains previously received messages."
+      },
       {
         "version": "v1.8.0",
         "date": "2026-12-01",

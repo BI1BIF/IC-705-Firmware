@@ -86,7 +86,7 @@ for (const code of ["zh","en"]) el(code).onclick = () => {
 };
 render();
 
-const demos = {digital: "digital-voice-v160", ftx: "ftx-v180", acars: "acars-v170", sstv: "sstv-v170", ftxLegacy: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160"};
+const demos = {digital: "digital-voice-v160", ftx: "ftx-v181", acars: "acars-v170", sstv: "sstv-v170", ftxLegacy: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160"};
 const demoToggle = el("demo-toggle");
 function showDemo(play) {
   const kind = el("demo-kind").value;
