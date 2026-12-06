@@ -1,5 +1,29 @@
 # IC-705 项目接续记录
 
+## 2026-12-06 · Native SAT draft proposal (E140 / J140)
+
+Proposal branch: `proposal/native-sat-tracker`, based on public v1.8.1 /
+`4855f7f0e35e0a34e552bc27798616457b81ada7`. See
+[NATIVE_SAT_REVIEW](NATIVE_SAT_REVIEW.md) for the architecture, reproduction
+commands, evidence boundaries and blockers. The external computer tracker is
+excluded. QUICK/RTX/GPS/SD/native panel and the existing SGP4/Doppler core are
+integrated without an ICAP app loader. Failed or timed-out restoration now
+propagates `RESTORE INCOMPLETE` to the native wrapper; startup tests cover both.
+
+Source-only evidence is under `docs/native-sat-review/{E,J}`; local artifacts
+remain ignored in `.analysis/native-sat-pr/{E,J}`. The upstream AB17 bootstrap,
+existing bounded fonts and previous resource bytes are preserved. SAT uses
+reserved heap memory and two bounded shared-flash padding spans. RF setters
+and board/UI services in the dispatcher test, and the OpenVG driver boundary,
+are explicitly modeled; no physical radio validation is claimed.
+
+This proposal is for maintainer discussion, not registered as release-ready.
+Next acceptance is agreement on memory/shared-resource placement, real hardware
+installation and both slots, heap/stack headroom, real tracking/restoration,
+long-running behavior, and regression of CW/SSTV/FT/APRS/digital voice/ACARS.
+Native WLAN updates remain disconnected; a PC updater prepares `IC-705/SAT`.
+No firmware binary or public converter/release changes are included.
+
 ## 待发布清单
 
 当前尚无已登记的待发布项。功能会话就绪后在此登记。

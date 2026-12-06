@@ -1,0 +1,147 @@
+{
+  "tracker_commit": "04ec6a47889a248d1944194a5d3f718c6724f589",
+  "tracker_repository": "https://github.com/Podly27/sat-tracker-for-icom",
+  "sgp4_commit": "552cb1489a52c3023ae70cb6c7e239e84c5950fe",
+  "sources": [
+    {
+      "path": "core/gps.h",
+      "original_sha256": "0317c048add45d00a9bfd91927e108d154cb70b1af8bd842828d732481dee76f",
+      "local_sha256": "0317c048add45d00a9bfd91927e108d154cb70b1af8bd842828d732481dee76f"
+    },
+    {
+      "path": "core/profile.h",
+      "original_sha256": "0f3744bf9203dbf8abddf27d1d38faab8c567943ed5c7e20cb65f55731f69ae0",
+      "local_sha256": "0f3744bf9203dbf8abddf27d1d38faab8c567943ed5c7e20cb65f55731f69ae0"
+    },
+    {
+      "path": "core/tuner.h",
+      "original_sha256": "9e705776f669c3da7b5b56ce3c94bf4edec90859cf9e2803221e78b65fa55c95",
+      "local_sha256": "9e705776f669c3da7b5b56ce3c94bf4edec90859cf9e2803221e78b65fa55c95"
+    },
+    {
+      "path": "core/sat_control.c",
+      "original_sha256": "afb2474bd8f15f94e1fe6ffe4e75e344426ed39aa6506fc50b5f9ec18ebfbadf",
+      "local_sha256": "afb2474bd8f15f94e1fe6ffe4e75e344426ed39aa6506fc50b5f9ec18ebfbadf"
+    },
+    {
+      "path": "core/orbit.c",
+      "original_sha256": "31c506aca1c263eea30a329c3014be1e326ee750a1959f549a47c81769acfc09",
+      "local_sha256": "31c506aca1c263eea30a329c3014be1e326ee750a1959f549a47c81769acfc09"
+    },
+    {
+      "path": "core/radio_session.h",
+      "original_sha256": "aa9b3a8d523052176f6cf7900ae9c4772d987fe569e04cf25d6d4d2cb12b8e99",
+      "local_sha256": "aa9b3a8d523052176f6cf7900ae9c4772d987fe569e04cf25d6d4d2cb12b8e99"
+    },
+    {
+      "path": "core/fw_target.h",
+      "original_sha256": "6264ea7f8f1a5043b1272b1bc935b665fb8f03fd3bb9a36199f03d2f92c246a5",
+      "local_sha256": "d75fe4cf73dfb2652bd5b4fdaf558dca719c700734a3b03b41e1358c42296e10"
+    },
+    {
+      "path": "core/tiny.c",
+      "original_sha256": "bc8e162fed7601bd19a72f878dd631967add8ff18554f9f58bee420595927cfc",
+      "local_sha256": "bc8e162fed7601bd19a72f878dd631967add8ff18554f9f58bee420595927cfc"
+    },
+    {
+      "path": "core/pass_status.c",
+      "original_sha256": "56f0de99d3a0f300d4cd4543c68450549e22632c7ac3bf6e6eea1ce12adba4b4",
+      "local_sha256": "56f0de99d3a0f300d4cd4543c68450549e22632c7ac3bf6e6eea1ce12adba4b4"
+    },
+    {
+      "path": "core/civ_queue.c",
+      "original_sha256": "6fb777c82ce336e1761c0c1e11e473e388d2a21d902d2f937f3b4d1b8ef1b899",
+      "local_sha256": "6fb777c82ce336e1761c0c1e11e473e388d2a21d902d2f937f3b4d1b8ef1b899"
+    },
+    {
+      "path": "core/satellite_display.h",
+      "original_sha256": "4b0887771ca479b6996300e79e3497a1602fbe9e21d7b581c6a426c0c56b35bb",
+      "local_sha256": "4b0887771ca479b6996300e79e3497a1602fbe9e21d7b581c6a426c0c56b35bb"
+    },
+    {
+      "path": "core/tle_network.h",
+      "original_sha256": "82abaa329ee62ab0f3c4d515c7108feb0a9a509a6e313763529cff4e534ffb7b",
+      "local_sha256": "82abaa329ee62ab0f3c4d515c7108feb0a9a509a6e313763529cff4e534ffb7b"
+    },
+    {
+      "path": "core/catalog.h",
+      "original_sha256": "d771e7ed27ee46fec5dbacdf52dd93ddb8238ea4dab3ff7e3a52be8f7306d4f3",
+      "local_sha256": "d771e7ed27ee46fec5dbacdf52dd93ddb8238ea4dab3ff7e3a52be8f7306d4f3"
+    },
+    {
+      "path": "core/tx_control.c",
+      "original_sha256": "593a893061747be09f320c8695b12ed76dd07eb0c3b928f8a603950413baf3aa",
+      "local_sha256": "593a893061747be09f320c8695b12ed76dd07eb0c3b928f8a603950413baf3aa"
+    },
+    {
+      "path": "core/gps.c",
+      "original_sha256": "d6aa5a36d7be4b1547871922293903ecb35e932879c03d8263520d229a3448f3",
+      "local_sha256": "d6aa5a36d7be4b1547871922293903ecb35e932879c03d8263520d229a3448f3"
+    },
+    {
+      "path": "core/orbit.h",
+      "original_sha256": "80f8bf91709dfad5f0de56c8920c741509b1461b141fb9c18c1e4f8f214aecde",
+      "local_sha256": "80f8bf91709dfad5f0de56c8920c741509b1461b141fb9c18c1e4f8f214aecde"
+    },
+    {
+      "path": "core/radio_session.c",
+      "original_sha256": "aec49b52394689557d13e9052f80c95560fd9b6819e4a65facfbd274181cd099",
+      "local_sha256": "7421108d0f97b8b4f1ae47a19abfaf98b064eda43e3876c1b2ea805499e09e00"
+    },
+    {
+      "path": "core/icap.h",
+      "original_sha256": "c6890648c9570958b1cbd5cba075ea054763280b487e90cf8c10ec24981cd86e",
+      "local_sha256": "e58b4a5f05f3875373e86385b7423909ce15af68023fe4f0c2bba3e9f9379dbf"
+    },
+    {
+      "path": "core/sat_control.h",
+      "original_sha256": "89fc817e88e03c2ce97a62e979741abff6f7e2d4225c5ebfb3c2b21180b7958e",
+      "local_sha256": "89fc817e88e03c2ce97a62e979741abff6f7e2d4225c5ebfb3c2b21180b7958e"
+    },
+    {
+      "path": "core/profile.c",
+      "original_sha256": "f78f0da6febee80b10b0988995330bbd4fe17b621ddc1c1e26123a5672355ade",
+      "local_sha256": "f78f0da6febee80b10b0988995330bbd4fe17b621ddc1c1e26123a5672355ade"
+    },
+    {
+      "path": "core/radio_mode.h",
+      "original_sha256": "27900edee91476334cb3d44919eeb019418582b99b63ee8636df2c172a12321d",
+      "local_sha256": "27900edee91476334cb3d44919eeb019418582b99b63ee8636df2c172a12321d"
+    },
+    {
+      "path": "core/civ_queue.h",
+      "original_sha256": "57ea5979cdf2b32ad284fa561eaf9d08cabe6a7fb9049809be9dc7abc4e636d3",
+      "local_sha256": "57ea5979cdf2b32ad284fa561eaf9d08cabe6a7fb9049809be9dc7abc4e636d3"
+    },
+    {
+      "path": "core/pass_status.h",
+      "original_sha256": "2d67bf32c82517ac981cb6038c42c32448e22258bf9474be878d2b696326e892",
+      "local_sha256": "2d67bf32c82517ac981cb6038c42c32448e22258bf9474be878d2b696326e892"
+    },
+    {
+      "path": "core/tx_control.h",
+      "original_sha256": "d293cfb0a6297b9d333b7ccec2a85440436ab04d88247e347dcad36ee3da367a",
+      "local_sha256": "d293cfb0a6297b9d333b7ccec2a85440436ab04d88247e347dcad36ee3da367a"
+    },
+    {
+      "path": "core/catalog.c",
+      "original_sha256": "2523c67fb61255998e6ad76a6dcdc9924b8d7bccc7e9d7ec3f2358dc838160fb",
+      "local_sha256": "2523c67fb61255998e6ad76a6dcdc9924b8d7bccc7e9d7ec3f2358dc838160fb"
+    },
+    {
+      "path": "core/tle_network.c",
+      "original_sha256": "cb15e34dbf2fd54179269e55e0160bb2a6d3cfa1a4ee981e9f278e0b3943a2c7",
+      "local_sha256": "cb15e34dbf2fd54179269e55e0160bb2a6d3cfa1a4ee981e9f278e0b3943a2c7"
+    },
+    {
+      "path": "core/app.c",
+      "original_sha256": "843eb99a9317d26c00283af09e57e7b501bc1e200157a3284f2658e7fc547a1f",
+      "local_sha256": "85210314cf8fa8072a55c2f9cab56c93d75691827b3e24e39a76ec26dd66409c"
+    }
+  ],
+  "local_changes": [
+    "fw_target.h and radio_session.c bind to BI1BIF native services",
+    "icap.h declares explicit application restore failure result",
+    "app.c propagates failed/timed-out restoration to the native wrapper"
+  ]
+}

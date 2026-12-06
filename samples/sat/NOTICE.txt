@@ -1,0 +1,23 @@
+Native SAT integration, private development candidate, 2026-12-06.
+
+Tracker core and PC cache updater: Podly27/sat-tracker-for-icom,
+commit 04ec6a47889a248d1944194a5d3f718c6724f589, MIT.
+See TRACKER-LICENSE and PROVENANCE.json for original source fingerprints.
+fw_target.h and radio_session.c change the core's firmware binding.
+app.c and icap.h additionally propagate failed/timed-out restoration.
+
+SGP4: aholinch/sgp4, commit 552cb1489a52c3023ae70cb6c7e239e84c5950fe,
+Unlicense; see SGP4-Unlicense.txt.
+
+The linked math/compiler runtime comes from Zig and musl; their notices are
+preserved in Zig-MIT.txt and musl-COPYRIGHT.txt. BearSSL is NOT linked here.
+TRACKER-NOTICES.md is retained verbatim from the upstream tracker; relative
+paths and descriptions of other radio variants in it refer to upstream.
+
+The integration is built on BI1BIF/IC-705-Firmware v1.8.1,
+commit 4855f7f0e35e0a34e552bc27798616457b81ada7.
+Its original distribution terms and the SQ6EMM bootloader license remain
+applicable. No integrated firmware artifacts have been released or flashed.
+
+No original Icom firmware is included in the review ZIP. Rebuilding requires
+the user's original regional Icom 1.40 DAT and the matching BI1BIF XOR patch.

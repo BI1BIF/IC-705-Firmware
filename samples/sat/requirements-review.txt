@@ -1,0 +1,5 @@
+ziglang==0.17.1
+pyelftools==0.32
+unicorn==2.1.4
+capstone==5.0.9
+sgp4==2.25
