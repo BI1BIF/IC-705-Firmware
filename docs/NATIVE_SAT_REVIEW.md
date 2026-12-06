@@ -33,6 +33,13 @@ The external computer tracker developed separately is outside this proposal.
 
 ## Architecture requiring maintainer review
 
+See the follow-up [memory and recovery audit](NATIVE_SAT_MEMORY_RECOVERY.md)
+for regional heap accounting, physical shared-sector addresses and the
+reverse-update dependency of a retained SAT slot.
+Installed-writer replay now reproduces a blocker in both regions: a reverse
+public update preserves the SAT main slot but erases its shared loader/payload.
+The current placement must be resolved before hardware testing.
+
 The builder validates input and target hashes before patching. The original
 BI1BIF AB17 bootstrap is preserved byte for byte. It adds branch hooks for
 QUICK, input, touch, frame preparation and panel drawing, chaining the existing

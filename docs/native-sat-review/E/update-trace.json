@@ -1,0 +1,288 @@
+{
+  "region": "E",
+  "baseline_sha256": "f40c951550adc90c8600681595bdfc1136e81417bc5a89734e50ce209e9c3b91",
+  "candidate_sha256": "6fffdcb0b6b9b6036f3f34e70497f08a6d929e92167b2ab98ff28df84d2b9cd9",
+  "cases": [
+    {
+      "initial_active_slot": "A",
+      "forward_complete_nor_matches": true,
+      "forward": {
+        "verified_at": "0x2006e0c8",
+        "bytes_read": 10243916,
+        "reads": 169,
+        "erased_sectors": [
+          "0x600000",
+          "0x610000",
+          "0x620000",
+          "0x630000",
+          "0x640000",
+          "0x650000",
+          "0x660000",
+          "0x670000",
+          "0x680000",
+          "0x690000",
+          "0x6a0000",
+          "0x6b0000",
+          "0x6c0000",
+          "0x6d0000",
+          "0x6e0000",
+          "0x6f0000",
+          "0x700000",
+          "0x710000",
+          "0x720000",
+          "0x730000",
+          "0x740000",
+          "0x750000",
+          "0x760000",
+          "0x770000",
+          "0x780000",
+          "0x790000",
+          "0x7a0000",
+          "0x7b0000",
+          "0x7c0000",
+          "0x7d0000",
+          "0x7e0000",
+          "0x7f0000",
+          "0x800000",
+          "0xfa0000",
+          "0xfb0000",
+          "0xbf0000"
+        ],
+        "programmed_bytes": 2281328,
+        "programmed_by_sector": {
+          "0x600000": 65536,
+          "0x610000": 65536,
+          "0x620000": 65536,
+          "0x630000": 65536,
+          "0x640000": 65536,
+          "0x650000": 65536,
+          "0x660000": 65536,
+          "0x670000": 65536,
+          "0x680000": 65536,
+          "0x690000": 65536,
+          "0x6a0000": 65536,
+          "0x6b0000": 65536,
+          "0x6c0000": 65536,
+          "0x6d0000": 65536,
+          "0x6e0000": 65536,
+          "0x6f0000": 65536,
+          "0x700000": 65536,
+          "0x710000": 65536,
+          "0x720000": 65536,
+          "0x730000": 65536,
+          "0x740000": 65536,
+          "0x750000": 65536,
+          "0x760000": 65536,
+          "0x770000": 65536,
+          "0x780000": 65536,
+          "0x790000": 65536,
+          "0x7a0000": 65536,
+          "0x7b0000": 65536,
+          "0x7c0000": 65536,
+          "0x7d0000": 65536,
+          "0x7e0000": 65536,
+          "0x7f0000": 65536,
+          "0x800000": 65536,
+          "0xbf0000": 16,
+          "0xfa0000": 65360,
+          "0xfb0000": 53264
+        },
+        "command_counts": {
+          "0x1": 1,
+          "0x2": 8914,
+          "0x5": 17902,
+          "0x6": 8951,
+          "0xd8": 36
+        },
+        "nor_sha256_before": "a765be8659b0730b8b2704915f5a90e6325c360672c3b9543be7908af668ff4d",
+        "nor_sha256_after": "bc4b40105e354fbeee3884987072819ea22d236d405cd204d05e47068f93742b",
+        "status_writes": [
+          66
+        ],
+        "default_instant_transfer_and_completion": true
+      },
+      "reverse_complete_nor_matches": true,
+      "reverse": {
+        "verified_at": "0x2006e0c8",
+        "bytes_read": 10243916,
+        "reads": 169,
+        "erased_sectors": [
+          "0xfa0000",
+          "0xfb0000",
+          "0xbf0000"
+        ],
+        "programmed_bytes": 64272,
+        "programmed_by_sector": {
+          "0xfa0000": 35328,
+          "0xfb0000": 28944
+        },
+        "command_counts": {
+          "0x1": 1,
+          "0x2": 252,
+          "0x5": 512,
+          "0x6": 256,
+          "0xd8": 3
+        },
+        "nor_sha256_before": "bc4b40105e354fbeee3884987072819ea22d236d405cd204d05e47068f93742b",
+        "nor_sha256_after": "5af748b9c69b71b4b6943ea35c8730c8e5a7960fe5562078d68a32f8289a4a8b",
+        "status_writes": [
+          66
+        ],
+        "default_instant_transfer_and_completion": true
+      },
+      "retained_sat_main_unchanged": true,
+      "retained_sat_shared_dependencies_erased": [
+        [
+          "0xfa89b0",
+          "0xfb0000"
+        ],
+        [
+          "0xfb7080",
+          "0xfbcf23"
+        ]
+      ]
+    },
+    {
+      "initial_active_slot": "B",
+      "forward_complete_nor_matches": true,
+      "forward": {
+        "verified_at": "0x2006e0c8",
+        "bytes_read": 10243916,
+        "reads": 169,
+        "erased_sectors": [
+          "0x10000",
+          "0x20000",
+          "0x30000",
+          "0x40000",
+          "0x50000",
+          "0x60000",
+          "0x70000",
+          "0x80000",
+          "0x90000",
+          "0xa0000",
+          "0xb0000",
+          "0xc0000",
+          "0xd0000",
+          "0xe0000",
+          "0xf0000",
+          "0x100000",
+          "0x110000",
+          "0x120000",
+          "0x130000",
+          "0x140000",
+          "0x150000",
+          "0x160000",
+          "0x170000",
+          "0x180000",
+          "0x190000",
+          "0x1a0000",
+          "0x1b0000",
+          "0x1c0000",
+          "0x1d0000",
+          "0x1e0000",
+          "0x1f0000",
+          "0x200000",
+          "0x210000",
+          "0xfa0000",
+          "0xfb0000",
+          "0xbf0000"
+        ],
+        "programmed_bytes": 2281312,
+        "programmed_by_sector": {
+          "0x10000": 65536,
+          "0x20000": 65536,
+          "0x30000": 65536,
+          "0x40000": 65536,
+          "0x50000": 65536,
+          "0x60000": 65536,
+          "0x70000": 65536,
+          "0x80000": 65536,
+          "0x90000": 65536,
+          "0xa0000": 65536,
+          "0xb0000": 65536,
+          "0xc0000": 65536,
+          "0xd0000": 65536,
+          "0xe0000": 65536,
+          "0xf0000": 65536,
+          "0x100000": 65536,
+          "0x110000": 65536,
+          "0x120000": 65536,
+          "0x130000": 65536,
+          "0x140000": 65536,
+          "0x150000": 65536,
+          "0x160000": 65536,
+          "0x170000": 65536,
+          "0x180000": 65536,
+          "0x190000": 65536,
+          "0x1a0000": 65536,
+          "0x1b0000": 65536,
+          "0x1c0000": 65536,
+          "0x1d0000": 65536,
+          "0x1e0000": 65536,
+          "0x1f0000": 65536,
+          "0x200000": 65536,
+          "0x210000": 65536,
+          "0xfa0000": 65360,
+          "0xfb0000": 53264
+        },
+        "command_counts": {
+          "0x1": 1,
+          "0x2": 8913,
+          "0x5": 17900,
+          "0x6": 8950,
+          "0xd8": 36
+        },
+        "nor_sha256_before": "ee024ef0d896bf3f0be160c70b7d2bd18a8fbaf8e6f1e06ba7553de8c8a0c93b",
+        "nor_sha256_after": "86f0b11a9659072218e5c4a3ddc44f978a204100b3eeb4ba8b5b65b48aeba7aa",
+        "status_writes": [
+          66
+        ],
+        "default_instant_transfer_and_completion": true
+      },
+      "reverse_complete_nor_matches": true,
+      "reverse": {
+        "verified_at": "0x2006e0c8",
+        "bytes_read": 10243916,
+        "reads": 169,
+        "erased_sectors": [
+          "0xfa0000",
+          "0xfb0000",
+          "0xbf0000"
+        ],
+        "programmed_bytes": 64288,
+        "programmed_by_sector": {
+          "0xbf0000": 16,
+          "0xfa0000": 35328,
+          "0xfb0000": 28944
+        },
+        "command_counts": {
+          "0x1": 1,
+          "0x2": 253,
+          "0x5": 514,
+          "0x6": 257,
+          "0xd8": 3
+        },
+        "nor_sha256_before": "86f0b11a9659072218e5c4a3ddc44f978a204100b3eeb4ba8b5b65b48aeba7aa",
+        "nor_sha256_after": "51ba159a5309b94c2dc76f021ed2b760c2772a13027f39e43b551b8f1d9d57c3",
+        "status_writes": [
+          66
+        ],
+        "default_instant_transfer_and_completion": true
+      },
+      "retained_sat_main_unchanged": true,
+      "retained_sat_shared_dependencies_erased": [
+        [
+          "0xfa89b0",
+          "0xfb0000"
+        ],
+        [
+          "0xfb7080",
+          "0xfbcf23"
+        ]
+      ]
+    }
+  ],
+  "physical_radio_tested": false,
+  "scope": "Installed BI1BIF writer, A-group only, virtual file/NOR/cache services; no header/UI, cold boot or physical recovery proof",
+  "conclusion": "Reverse public update retains SAT main but removes its shared loader/payload; retained SAT slot is not self-contained"
+}

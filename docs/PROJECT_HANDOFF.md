@@ -2,6 +2,19 @@
 
 ## 2026-12-06 · Native SAT draft proposal (E140 / J140)
 
+Follow-up: [memory/recovery audit](NATIVE_SAT_MEMORY_RECOVERY.md) and
+`tools/audit_705_native_sat_layout.py` passed byte checks for both existing
+candidates. J140 heap reduction is 128672 bytes (reservation 127232 plus
+1440 regional gap). Physical shared sectors are 0xfa0000/0xfb0000. A retained
+SAT slot depends on shared payload surviving reverse updates; this is now an
+explicit blocker. Installed-writer tracing now passed all eight forward/reverse
+executions (both regions, either initial slot), comparing the complete virtual
+NOR arrays. Reverse public updates retain SAT main but erase both required
+shared payload spans; evidence is `docs/native-sat-review/{E,J}/update-trace.json`.
+Next acceptance is a maintainer-agreed placement/lifetime fix, then cold-boot,
+preflight and interruption checks. No hardware recovery path is demonstrated.
+PR: https://github.com/BI1BIF/IC-705-Firmware/pull/37
+
 Proposal branch: `proposal/native-sat-tracker`, based on public v1.8.1 /
 `4855f7f0e35e0a34e552bc27798616457b81ada7`. See
 [NATIVE_SAT_REVIEW](NATIVE_SAT_REVIEW.md) for the architecture, reproduction

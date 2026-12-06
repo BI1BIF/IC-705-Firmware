@@ -1,0 +1,51 @@
+{
+  "region": "E",
+  "candidate_sha256": "6fffdcb0b6b9b6036f3f34e70497f08a6d929e92167b2ab98ff28df84d2b9cd9",
+  "boot_unchanged": true,
+  "reservation_bytes": 127232,
+  "heap_reduction_bytes": 127232,
+  "excluded_regional_gap_bytes": 0,
+  "linked_memory_bytes": 90732,
+  "reservation_unused_bytes": 36500,
+  "task_stack_request_bytes": 16384,
+  "task_stack_is_additional": true,
+  "shared_spans": [
+    {
+      "a_payload": [
+        "0x9a89b0",
+        "0x9b0000"
+      ],
+      "physical_nor": [
+        "0xfa89b0",
+        "0xfb0000"
+      ],
+      "sectors_64k": [
+        "0xfa0000"
+      ]
+    },
+    {
+      "a_payload": [
+        "0x9b7080",
+        "0x9bcf23"
+      ],
+      "physical_nor": [
+        "0xfb7080",
+        "0xfbcf23"
+      ],
+      "sectors_64k": [
+        "0xfb0000"
+      ]
+    }
+  ],
+  "shared_sectors_64k": [
+    "0xfa0000",
+    "0xfb0000"
+  ],
+  "existing_shared_bytes_unchanged": true,
+  "limitations": [
+    "No allocator workload or stack high-water measurement",
+    "64 KiB sectors describe layout, not observed updater writes",
+    "No alternate-slot execution or power-loss recovery proof",
+    "Unchanged boot bytes do not prove physical recovery"
+  ]
+}
