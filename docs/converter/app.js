@@ -100,6 +100,40 @@ const demoKeys = Object.keys(demos);
 const demoToggle = el("demo-toggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let demoIndex = 0, demoPlaying = !reducedMotion.matches, demoVisible = true, demoTimer;
+let demoImageVersion = 0, demoFade;
+async function updateDemoScreen(src, label) {
+  const version = ++demoImageVersion;
+  const screen = el("demo-screen");
+  if (screen.getAttribute("src") === src) return;
+  const incoming = new Image();
+  incoming.src = src;
+  try { await incoming.decode(); } catch { return; }
+  if (version !== demoImageVersion) return;
+  demoFade?.cancel();
+  document.querySelector(".demo-outgoing")?.remove();
+  const animate = !reducedMotion.matches && demoVisible && !document.hidden && screen.complete;
+  const previous = animate ? screen.cloneNode() : null;
+  if (previous) {
+    previous.removeAttribute("id");
+    previous.className = "demo-outgoing";
+    previous.alt = "";
+    previous.setAttribute("aria-hidden", "true");
+    screen.before(previous);
+  }
+  screen.src = src;
+  screen.alt = label + " · IC-705";
+  if (previous) {
+    const fade = screen.animate([{opacity: 0}, {opacity: 1}], {
+      duration: 500,
+      easing: "cubic-bezier(.25, 1, .5, 1)"
+    });
+    demoFade = fade;
+    fade.finished.then(() => {
+      previous.remove();
+      if (demoFade === fade) demoFade = null;
+    }, () => previous.remove());
+  }
+}
 function showDemo() {
   clearTimeout(demoTimer);
   const current = demos[demoKeys[demoIndex]];
@@ -109,8 +143,7 @@ function showDemo() {
   el("demo-play").hidden = demoPlaying;
   el("demo-stop").hidden = !demoPlaying;
   const src = "images/" + current.file + (play ? ".gif" : "-cover.png");
-  if (el("demo-screen").getAttribute("src") !== src) el("demo-screen").src = src;
-  el("demo-screen").alt = current.label + " · IC-705";
+  updateDemoScreen(src, current.label);
   for (const button of document.querySelectorAll("[data-demo]")) {
     button.setAttribute("aria-pressed", String(button.dataset.demo === demoKeys[demoIndex]));
   }

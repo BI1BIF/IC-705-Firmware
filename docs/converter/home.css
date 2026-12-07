@@ -83,7 +83,8 @@ summary { cursor: pointer; }
 .radio-demo { margin: 0; min-width: 0; align-self: center; padding-top: 24px; }
 .radio-model { position: relative; aspect-ratio: 1270 / 560; overflow: hidden; isolation: isolate; }
 .radio-shell { position: absolute; width: 118.11024%; max-width: none; height: auto; left: -9.84252%; top: -87.32143%; }
-#demo-screen { position: absolute; left: 16.06299%; top: 13.57143%; width: 48.18898%; height: auto; aspect-ratio: 480 / 272; background: #000; border-radius: 2px; }
+#demo-screen, .demo-outgoing { position: absolute; left: 16.06299%; top: 13.57143%; width: 48.18898%; height: auto; aspect-ratio: 480 / 272; background: #000; border-radius: 2px; }
+.demo-outgoing { pointer-events: none; }
 .radio-demo figcaption { margin: 26px 4px 0; }
 .demo-caption { display: flex; align-items: center; justify-content: space-between; gap: 15px; color: var(--muted); font-size: .76rem; }
 .demo-caption .icon-button { width: 38px; height: 38px; }
