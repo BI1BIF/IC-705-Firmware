@@ -6,6 +6,10 @@ BI1BIF’s independent firmware project for the IC-705. Select the original regi
 
 **[打开固件转换页 · Open firmware converter](https://bi1bif.github.io/IC-705-Firmware/)**
 
+转换页于 2026-12-07 更新布局。左侧选择原厂 DAT、转换和下载语音包，右侧 IC-705 屏幕循环演示各项功能，可手动切换和暂停。更新日志位于首页下方，支持中文、英文及浅深色切换。
+
+The converter layout was updated on 2026-12-07. Select a stock DAT, build firmware and download voice files on the left. The IC-705 screen on the right cycles through feature demonstrations, with manual selection and pause controls. Release notes appear below. Chinese, English, light and dark themes are available.
+
 ## 补丁使用与分发 · Patch use and distribution
 
 本项目的 IC-705 补丁在项目页面免费提供。欢迎大家交流使用，也请尊重本项目和上游作者的署名。未经授权，请勿复制本项目的原创代码、补丁或文档用于销售、付费下载或捆绑销售。改名、换包装，或将这些内容并入其他版本后出售，同样需要取得授权。项目使用的第三方代码、字体、图标和数据，按各自原许可使用。
