@@ -30,6 +30,7 @@ function node(tag, text) {
 }
 function filename() {
   el("filename").textContent = el("source").files[0]?.name || (lang === "en" ? "No file selected" : "尚未选择文件");
+  el("file-drop").classList.toggle("has-file", Boolean(el("source").files.length));
 }
 function render() {
   document.documentElement.lang = lang === "en" ? lang : "zh-CN";
@@ -48,7 +49,8 @@ function render() {
     const zip = "IC-705-Digital-Decode-" + item.version + ".zip";
     link.href = "converter/" + zip;
     link.download = zip;
-    link.textContent = (sharedCard && !release ? "J140 / E140" : item.region) + " · " + zip;
+    link.textContent = lang === "en" ? "Download digital voice files · DMR / YSF / P25" : "下载数字语音包 · DMR / YSF / P25";
+    link.title = zip;
     link.hidden = index === 1 && (sharedCard || Boolean(release));
   }
   el("version").textContent = failed ? (lang === "en" ? "Unavailable" : "不可用") :
@@ -69,7 +71,7 @@ function render() {
     if (row.date) {
       const date = node("time", row.date);
       date.dateTime = row.date;
-      title.prepend(date, " · ");
+      title.prepend(date);
     }
     entry.append(title, ...row[lang].split("\n\n").map(paragraph => node("p", paragraph)));
     return entry;
@@ -86,22 +88,73 @@ for (const code of ["zh","en"]) el(code).onclick = () => {
 };
 render();
 
-const demos = {digital: "digital-voice-v160", ftx: "ftx-v181", acars: "acars-v170", sstv: "sstv-v170", ftxLegacy: "ftx-v161", aprs: "aprs-v160", radio: "radio-v160"};
+const demos = {
+  ftx: {file: "ftx-v181", label: "FT8 / FT4", duration: 11400},
+  aprs: {file: "aprs-v160", label: "APRS", duration: 16050},
+  sstv: {file: "sstv-v170", label: "SSTV", duration: 6800},
+  radio: {file: "radio-v160", label: "CW / SSTV", duration: 27100},
+  acars: {file: "acars-v170", label: "ACARS", duration: 16350},
+  digital: {file: "digital-voice-v160", label: "DMR / YSF / P25", duration: 11200}
+};
+const demoKeys = Object.keys(demos);
 const demoToggle = el("demo-toggle");
-function showDemo(play) {
-  const kind = el("demo-kind").value;
-  demoToggle.dataset.playing = String(play);
-  demoToggle.setAttribute("aria-describedby", kind + "-steps");
-  el("demo-play").hidden = play;
-  el("demo-stop").hidden = !play;
-  for (const demo of Object.keys(demos)) el(demo + "-steps").hidden = demo !== kind;
-  el("demo-screen").src = "images/" + demos[kind] + (play ? ".gif" : "-cover.png");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let demoIndex = 0, demoPlaying = !reducedMotion.matches, demoVisible = true, demoTimer;
+function showDemo() {
+  clearTimeout(demoTimer);
+  const current = demos[demoKeys[demoIndex]];
+  const play = demoPlaying && demoVisible && !document.hidden;
+  demoToggle.dataset.playing = String(demoPlaying);
+  demoToggle.setAttribute("aria-label", demoPlaying ? "暂停演示 / Pause demo" : "播放演示 / Play demo");
+  el("demo-play").hidden = demoPlaying;
+  el("demo-stop").hidden = !demoPlaying;
+  const src = "images/" + current.file + (play ? ".gif" : "-cover.png");
+  if (el("demo-screen").getAttribute("src") !== src) el("demo-screen").src = src;
+  el("demo-screen").alt = current.label + " · IC-705";
+  for (const button of document.querySelectorAll("[data-demo]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.demo === demoKeys[demoIndex]));
+  }
+  if (play) demoTimer = setTimeout(() => {
+    demoIndex = (demoIndex + 1) % demoKeys.length;
+    showDemo();
+  }, current.duration);
 }
-demoToggle.onclick = () => showDemo(demoToggle.dataset.playing !== "true");
-el("demo-kind").onchange = () => showDemo(false);
-showDemo(false);
+demoToggle.onclick = () => { demoPlaying = !demoPlaying; showDemo(); };
+for (const button of document.querySelectorAll("[data-demo]")) {
+  button.onclick = () => { demoIndex = demoKeys.indexOf(button.dataset.demo); showDemo(); };
+}
+document.addEventListener("visibilitychange", showDemo);
+reducedMotion.addEventListener("change", () => { demoPlaying = !reducedMotion.matches; showDemo(); });
+new IntersectionObserver(([entry]) => { demoVisible = entry.isIntersecting; showDemo(); }, {threshold: 0.1}).observe(el("demo-screen"));
+showDemo();
+
+el("theme-toggle").onclick = () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("ic705-theme", theme); } catch {}
+};
+function openLinkedDetails() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+window.addEventListener("hashchange", openLinkedDetails);
+openLinkedDetails();
 
 const source = el("source"), build = el("build"), save = el("save");
+const drop = el("file-drop");
+for (const event of ["dragenter", "dragover"]) drop.addEventListener(event, e => {
+  e.preventDefault();
+  if (!source.disabled) drop.classList.add("dragging");
+});
+for (const event of ["dragleave", "drop"]) drop.addEventListener(event, e => {
+  e.preventDefault();
+  drop.classList.remove("dragging");
+});
+drop.addEventListener("drop", e => {
+  if (source.disabled || e.dataTransfer.files.length !== 1) return;
+  source.files = e.dataTransfer.files;
+  source.dispatchEvent(new Event("change"));
+});
 
 async function get(path) {
   const response = await fetch(path, {cache: "no-store", credentials: "omit"});
