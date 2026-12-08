@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#121417">
   <meta name="description" content="BI1BIF IC-705 固件转换，支持日版 J140 和欧／美版 E140。FT8／FT4、APRS、SSTV、CW、ACARS 和数字语音功能演示及更新记录。">
   <title>IC-705 固件转换器 · BI1BIF</title>
-  <link rel="stylesheet" href="converter/home.css?v=2">
+  <link rel="stylesheet" href="converter/home.css?v=3">
   <script src="converter/theme.js"></script>
   <script type="module" src="converter/app.js?v=22"></script>
 </head>
@@ -48,7 +48,10 @@
         <summary data-en="Get the original regional firmware">下载对应地区的原厂固件</summary>
         <p><a href="https://www.icom.co.jp/support/drivers/8603/" data-en="Japan · J140 ↗">日版 · J140 ↗</a><a href="https://www.icomjapan.com/support/firmware_driver/4422/" data-en="Europe / US · E140 ↗">欧／美版 · E140 ↗</a></p>
       </details>
-      <button id="build" class="primary" disabled data-en="Build and download">转换并下载固件</button>
+      <div class="converter-actions">
+        <button id="build" class="primary" disabled data-en="Build &amp; download">转换并下载固件</button>
+        <a class="support-button" href="https://ko-fi.com/bi1bif" target="_blank" rel="noopener noreferrer"><span class="support-heart" aria-hidden="true">♡</span><span data-en="Support">赞助项目</span><span class="support-arrow" aria-hidden="true">↗</span></a>
+      </div>
       <p id="status" role="status" aria-live="polite"></p>
       <a id="save" class="primary" hidden download>手动保存</a>
       <p class="hint" id="sd-path" hidden><span data-en="Copy the DAT to">将 DAT 放在</span> <code id="output-path"></code></p>
