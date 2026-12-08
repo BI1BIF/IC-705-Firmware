@@ -1,0 +1,29 @@
+{
+  "region": "J",
+  "result_sha256": "b3627114788cbe26abbbc21ce208cd0577fda3aa6386dbace098818107c5aba8",
+  "text_runs": [
+    "ISS / FM REPEATER IN RANGE",
+    "12:34:56 UTC  GPS FIX",
+    "AZ 105 EL +23  1306km",
+    "RX A 437.800.246",
+    "TX B 145.989.853 SPLIT",
+    "ISS pass: 4:32 left",
+    "CTCSS 67.0 Hz / priority 1",
+    "ISS 4:32",
+    "STOP AND RESTORE / EXIT",
+    "ISS / FM REPEATER IN RANGE",
+    "12:34:56 UTC  GPS FIX",
+    "AZ 105 EL +23  1306km",
+    "RX A 437.800.246",
+    "TX B 145.989.853 SPLIT",
+    "ISS pass: 4:32 left",
+    "CTCSS 67.0 Hz / priority 1",
+    "ISS 4:32",
+    "STOP AND RESTORE / EXIT"
+  ],
+  "visible_pixels": 89280,
+  "touch_stop_then_close": true,
+  "both_lcd_outputs_invalidated": true,
+  "render_model": "OEM font instructions + software OpenVG boundary",
+  "physical_display_tested": false
+}

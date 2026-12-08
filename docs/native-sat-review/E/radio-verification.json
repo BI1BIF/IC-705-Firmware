@@ -1,0 +1,89 @@
+{
+  "region": "E",
+  "result_sha256": "6fffdcb0b6b9b6036f3f34e70497f08a6d929e92167b2ab98ff28df84d2b9cd9",
+  "cases": [
+    {
+      "relative": 0,
+      "requested": 437800246,
+      "payload": "25004602803704",
+      "reply": "e0a4fbfd",
+      "ack_poll": 1,
+      "foreign_busy_refused": true,
+      "hardware_setter_mock": [
+        {
+          "relative": 0,
+          "bcd": "4602803704"
+        }
+      ],
+      "other_boundary_mocks": {
+        "0x20102b60": 2,
+        "0x20102d40": 2,
+        "0x202108e0": 1,
+        "0x2020e308": 1,
+        "0x200f9b20": 1,
+        "0x200f9b68": 1,
+        "0x20102104": 1,
+        "0x20010ab8": 1,
+        "0x200cae28": 1,
+        "0x2007f24c": 1,
+        "0x20117a9c": 1,
+        "0x2007f1e0": 1,
+        "0x20072758": 1,
+        "0x20086434": 1,
+        "0x20084834": 1,
+        "0x200863e4": 1,
+        "0x2004a028": 1,
+        "0x200eb408": 1,
+        "0x200ec1b0": 1,
+        "0x200cd90c": 1,
+        "0x20047eac": 1,
+        "0x200f1d14": 1,
+        "0x200f10e0": 1,
+        "0x200d5ef0": 1,
+        "0x2007d618": 1
+      }
+    },
+    {
+      "relative": 1,
+      "requested": 145989853,
+      "payload": "25015398984501",
+      "reply": "e0a4fbfd",
+      "ack_poll": 1,
+      "foreign_busy_refused": true,
+      "hardware_setter_mock": [
+        {
+          "relative": 1,
+          "bcd": "5398984501"
+        }
+      ],
+      "other_boundary_mocks": {
+        "0x20102b60": 2,
+        "0x20102d40": 2,
+        "0x202108e0": 1,
+        "0x2020e308": 1,
+        "0x200f9b20": 1,
+        "0x200f9b68": 1,
+        "0x20102104": 1,
+        "0x20010ab8": 1,
+        "0x200cae28": 1,
+        "0x2007f24c": 1,
+        "0x20117a9c": 1,
+        "0x2007f1e0": 1,
+        "0x20072758": 1,
+        "0x20086434": 1,
+        "0x20084834": 1,
+        "0x200863e4": 1,
+        "0x2004a028": 1,
+        "0x200eb408": 1,
+        "0x200ec1b0": 1,
+        "0x200cd90c": 1,
+        "0x20047eac": 1,
+        "0x200f1d14": 1,
+        "0x200f10e0": 1,
+        "0x200d5ef0": 1,
+        "0x2007d618": 1
+      }
+    }
+  ],
+  "physical_rf_tested": false
+}

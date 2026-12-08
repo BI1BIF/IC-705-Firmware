@@ -1,5 +1,8 @@
 # IC-705 固件 · IC-705 Firmware
 
+Draft proposal: [native SAT Tracker integration for E140/J140 v1.8.1](docs/NATIVE_SAT_REVIEW.md).
+This experimental integration has not been tested on hardware and is not a public firmware release.
+
 BI1BIF 的非官方 IC-705 固件项目。原厂底包为 Icom 1.40。日版 J140 和欧／美版 E140 当前均为 **v1.8.1**，支持 ACARS 接收及 AB17 长按 POWER 切槽。仍在使用 Icom 原厂 1.40 的电台可跳过 v1.6.1，直接升级到 v1.8.1。更早原厂版本的直升路径待验证。用对应地区的原厂 1.40 DAT 转换，生成的文件在 SD 卡上使用 `IC-705/705J140V1-8-1.dat` 或 `IC-705/705E140V1-8-1.dat`。
 
 BI1BIF’s independent firmware project for the IC-705. Select the original regional Icom 1.40 DAT to build the firmware in your browser. Radios running the original Icom 1.40 can go straight to v1.8.1, skipping v1.6.1. Direct upgrade from earlier installed Icom versions has not been tested. Save the generated firmware on the card as `IC-705/705J140V1-8-1.dat` or `IC-705/705E140V1-8-1.dat`. Both Japan J140 and Europe/US E140 run **v1.8.1** with ACARS reception and AB17 slot switching by holding POWER at startup.

@@ -1,0 +1,30 @@
+{
+  "region": "E",
+  "baseline_version": "v1.8.1",
+  "baseline_commit": "4855f7f0e35e0a34e552bc27798616457b81ada7",
+  "baseline_sha256": "f40c951550adc90c8600681595bdfc1136e81417bc5a89734e50ce209e9c3b91",
+  "result_sha256": "6fffdcb0b6b9b6036f3f34e70497f08a6d929e92167b2ab98ff28df84d2b9cd9",
+  "main_sha256": "4a0d3df647e4356ff083a816d981f483bcfa7a456fccbf0b6fd86a8b1a93d671",
+  "boot_sha256": "353d23861013c60584fb3b9f4dc80104d56d50ab25f29e855be49135333df612",
+  "boot_unchanged": true,
+  "bootstrap_at": 419072432,
+  "shared_spans": [
+    [
+      10127792,
+      10158080
+    ],
+    [
+      10186880,
+      10211107
+    ]
+  ],
+  "heap_literal": 539835204,
+  "clear_literal": 540549348,
+  "old_heap_end": 545386752,
+  "code_bytes": 78236,
+  "memory_bytes": 90732,
+  "reserve_end": 545386752,
+  "network": "SD cache only; native WLAN adapter not enabled",
+  "physical_radio_tested": false,
+  "validation": "Build verified; consult separate ARM/radio/render reports. REVIEW_ONLY"
+}

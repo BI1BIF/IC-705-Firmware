@@ -1,0 +1,39 @@
+{
+  "region": "J",
+  "cases": [
+    "bounded font records and all existing shared resource bytes preserved",
+    "zero RAM startup",
+    "dirty RAM startup",
+    "OEM font initializer publishes unchanged bounded font spans",
+    "OEM NMEA -> native GPS position and UTC",
+    "linked ARM SGP4 and Doppler execution",
+    "native radio state and unsupported VFO rejection",
+    "repeated QUICK opening has no duplicate/recursive wrapper",
+    "QUICK chains prior handler and adds SAT",
+    "APRS and FT conflicts block startup",
+    "native RTX task descriptor",
+    "APRS conflict requests restore/stop",
+    "native SD wrapper, missing-cache STOP and repeat worker initialization"
+  ],
+  "passed": 13,
+  "result_sha256": "b3627114788cbe26abbbc21ce208cd0577fda3aa6386dbace098818107c5aba8",
+  "boot_unchanged": true,
+  "font_records": [
+    {
+      "offset": 6291456,
+      "length": 3810692,
+      "sha256": "f879b35945b7ce130f7a99be1795c0a9d827a722d4e89bfad4401376b1d940d9"
+    },
+    {
+      "offset": 10102152,
+      "length": 25636,
+      "sha256": "19d2af9e822a9ff738e4aafa4041c6e08b7bd5745defb53bbb5a14ff64dc841d"
+    }
+  ],
+  "limitations": [
+    "Cross-version coexistence of shared resources not hardware tested",
+    "Physical installation/RF not tested",
+    "Physical display untested; separate render.json verifies software model",
+    "Native WLAN not implemented"
+  ]
+}

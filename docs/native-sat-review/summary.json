@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "4855f7f0e35e0a34e552bc27798616457b81ada7",
+  "status": "DRAFT: architectural review only; no physical radio validation",
+  "host_tests_passed": 19,
+  "host_test_commands": [
+    "python -m unittest discover -s samples/sat/tests -v",
+    "python -m unittest discover -s tests -p test_native_sat_lzss.py -v"
+  ],
+  "regions": {
+    "E": {
+      "candidate_sha256": "6fffdcb0b6b9b6036f3f34e70497f08a6d929e92167b2ab98ff28df84d2b9cd9",
+      "boot_unchanged_vs_base": true,
+      "arm_checks_passed": 13,
+      "ci_v_transactions_passed": 2,
+      "stop_close_and_both_lcd_outputs": true,
+      "linked_memory_bytes": 90732,
+      "reserved_ram_bytes": 127232,
+      "rtx_stack_bytes": 16384,
+      "physical_radio_tested": false
+    },
+    "J": {
+      "candidate_sha256": "b3627114788cbe26abbbc21ce208cd0577fda3aa6386dbace098818107c5aba8",
+      "boot_unchanged_vs_base": true,
+      "arm_checks_passed": 13,
+      "ci_v_transactions_passed": 2,
+      "stop_close_and_both_lcd_outputs": true,
+      "linked_memory_bytes": 90580,
+      "reserved_ram_bytes": 127232,
+      "rtx_stack_bytes": 16384,
+      "physical_radio_tested": false
+    }
+  },
+  "models": [
+    "RF setter and unrelated board/UI services in CI-V test",
+    "Software OpenVG driver boundary"
+  ]
+}
