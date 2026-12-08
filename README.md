@@ -6,6 +6,12 @@ BI1BIF’s independent firmware project for the IC-705. Select the original regi
 
 **[打开固件转换页 · Open firmware converter](https://bi1bif.github.io/IC-705-Firmware/)**
 
+已升级到官方 Icom 1.41 的电台也可刷入本项目固件。为保持转换稳定，网页输入请仅使用对应地区的 Icom 1.40 原厂 DAT。
+
+Radios running official Icom 1.41 can also install this project's firmware. For stable conversion, select only the original regional Icom 1.40 DAT as the converter input.
+
+[支持项目持续开发 · Support this project on Ko-fi](https://ko-fi.com/bi1bif)
+
 转换页于 2026-12-07 更新布局。左侧选择原厂 DAT、转换和下载语音包，右侧 IC-705 屏幕循环演示各项功能，可手动切换和暂停。更新日志位于首页下方，支持中文、英文及浅深色切换。
 
 The converter layout was updated on 2026-12-07. Select a stock DAT, build firmware and download voice files on the left. The IC-705 screen on the right cycles through feature demonstrations, with manual selection and pause controls. Release notes appear below. Chinese, English, light and dark themes are available.

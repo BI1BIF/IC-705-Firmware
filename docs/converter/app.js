@@ -93,7 +93,6 @@ const demos = {
   aprs: {file: "aprs-v160", label: "APRS", duration: 16050},
   sstv: {file: "sstv-v170", label: "SSTV", duration: 6800},
   radio: {file: "radio-v160", label: "CW / SSTV", duration: 27100},
-  acars: {file: "acars-v170", label: "ACARS", duration: 16350},
   digital: {file: "digital-voice-v160", label: "DMR / YSF / P25", duration: 11200}
 };
 const demoKeys = Object.keys(demos);

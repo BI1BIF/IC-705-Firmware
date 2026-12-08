@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#121417">
-  <meta name="description" content="BI1BIF IC-705 固件转换，支持日版 J140 和欧／美版 E140。FT8／FT4、APRS、SSTV、CW、ACARS 和数字语音功能演示及更新记录。">
+  <meta name="description" content="BI1BIF IC-705 固件转换，支持日版 J140 和欧／美版 E140。FT8／FT4、APRS、SSTV、CW 和数字语音功能演示及更新记录。">
   <title>IC-705 固件转换器 · BI1BIF</title>
-  <link rel="stylesheet" href="converter/home.css?v=4">
+  <link rel="stylesheet" href="converter/home.css?v=5">
   <script src="converter/theme.js"></script>
-  <script type="module" src="converter/app.js?v=22"></script>
+  <script type="module" src="converter/app.js?v=23"></script>
   <script type="module" src="converter/support.js?v=1"></script>
 </head>
 <body>
@@ -38,6 +38,7 @@
       <h1 id="page-title" data-en="IC-705 firmware converter">IC-705 固件转换</h1>
       <p class="lead" data-en="Add FT8/FT4, APRS, SSTV and more to your radio. Select the original regional Icom 1.40 DAT to get started.">为你的电台加入 FT8／FT4、APRS、SSTV 等功能。选择对应地区的 Icom 1.40 原厂 DAT，即可转换。</p>
       <div class="release-line"><strong id="version">…</strong><a href="#release-history" data-en="What's new ↗">查看更新 ↗</a></div>
+      <p class="firmware-notice" data-en="If your radio is running official Icom 1.41, you can still install this project's firmware. For stable conversion, please use only the original Icom 1.40 DAT file.">如您使用官方更新的 1.41 版本，不影响刷入我们的版本。为保持转换稳定，请仅使用 1.40 原厂固件文件进行转换。</p>
       <label for="source" class="file-title" data-en="Original Icom 1.40 firmware">Icom 1.40 原厂固件</label>
       <div class="file" id="file-drop">
         <input id="source" type="file" accept=".dat" disabled>
@@ -72,7 +73,6 @@
           <button type="button" data-demo="aprs" aria-pressed="false">APRS</button>
           <button type="button" data-demo="sstv" aria-pressed="false">SSTV</button>
           <button type="button" data-demo="radio" aria-pressed="false">CW</button>
-          <button type="button" data-demo="acars" aria-pressed="false">ACARS</button>
           <button type="button" data-demo="digital" aria-pressed="false" data-en="Digital voice">数字语音</button>
         </div>
         <p class="demo-note" data-en="Recorded from the firmware test bench. Select a mode to preview it.">台架画面回放，点击功能名称可切换预览。</p>
