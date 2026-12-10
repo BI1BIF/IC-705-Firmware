@@ -1,5 +1,8 @@
 # IC-705 固件 · IC-705 Firmware
 
+> 转换暂时暂停，修复完成后再恢复。Conversion is temporarily paused until the fix is ready.
+
+
 **v1.9.0 · 2026-12-10 · 日版 J140 / 欧／美版 E140**
 
 BI1BIF 的非官方 IC-705 固件补丁。两区均支持 FT8／FT4、APRS 离线地图与 iGate、SSTV 收发历史、CW、ACARS 和数字语音接收，保留长按 POWER 的 A/B 切槽。

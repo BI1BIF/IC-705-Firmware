@@ -1,3 +1,4 @@
+import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=1';
 const embedded = Boolean(document.getElementById('map-browser-form'));
 const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
 const translated = embedded ? [] : Array.from(document.querySelectorAll('[data-en]'));
@@ -12,6 +13,7 @@ const ui = {
   draw: ['正在生成地图和地名', 'Building map tiles and place names'],
   zip: ['正在打包地图 ZIP', 'Packing map ZIP'], done: ['地图已生成', 'Map is ready'],
   error: ['转换未完成', 'Conversion failed'], cancelled: ['转换已取消', 'Conversion cancelled'],
+  paused: [pausedMessage(false), pausedMessage(true)],
 };
 let english = new URLSearchParams(location.search).get('lang') === 'en';
 let worker, url;
@@ -23,6 +25,7 @@ const form = byId('form');
 const input = byId('pbf');
 
 function render() {
+  if (conversionPaused) stage = 'paused';
   if (embedded) {
     english = document.documentElement.lang === 'en';
   } else {
@@ -36,9 +39,9 @@ function render() {
   summary.textContent = count > 1 ? (english ? `${count} files selected` : `已选 ${count} 个文件`)
     : input.files[0]?.name ?? ui.empty[Number(english)];
   summary.title = Array.from(input.files, file => file.name).join('\n');
-  byId('options').disabled = running;
+  byId('options').disabled = running || conversionPaused;
   byId('start').hidden = running || Boolean(url);
-  byId('start').disabled = !input.files.length;
+  byId('start').disabled = conversionPaused || !input.files.length;
   byId('cancel').hidden = !running;
   byId('download').hidden = !url;
   byId('card-tip').hidden = !url;
@@ -73,6 +76,7 @@ byId('options').onchange = () => {
 
 form.onsubmit = (event) => {
   event.preventDefault();
+  if (conversionPaused) return render();
   if (worker) return;
   const files = Array.from(input.files);
   const data = new FormData(form);

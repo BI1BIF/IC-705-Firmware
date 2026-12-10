@@ -1,4 +1,5 @@
 import { installZip } from "./install-zip.js";
+import { conversionPaused, pausedMessage } from "./maintenance.js?v=1";
 import { initNativeDemos } from "./native-demos.js?v=190-caoqiao";
 const el = id => document.getElementById(id);
 let lang = "zh", release, downloadUrl, state = "", failed = false;
@@ -22,6 +23,7 @@ const messages = {
 const translated = document.querySelectorAll("[data-en]");
 for (const node of translated) node.dataset.zh = node.textContent;
 function setState(key) {
+  if (conversionPaused) { el("status").textContent = pausedMessage(lang === "en"); return; }
   state = key;
   el("status").textContent = key ? messages[key][lang === "en" ? 1 : 0] : "";
   if (key === "fetching") el("status").textContent += " · " + (received / 1048576).toFixed(2) + " MiB";
@@ -36,6 +38,7 @@ function filename() {
   el("file-drop").classList.toggle("has-file", Boolean(el("source").files.length));
 }
 function render() {
+  if (conversionPaused) { el("source").disabled = true; el("build").disabled = true; el("save").hidden = true; }
   document.documentElement.lang = lang === "en" ? lang : "zh-CN";
   for (const item of translated) item.textContent = item.dataset[lang];
   document.title = document.querySelector("h1").textContent;
@@ -172,6 +175,7 @@ function clearDownload() {
 }
 
 source.onchange = async () => {
+  if (conversionPaused) return render();
   clearDownload();
   release = null;
   build.disabled = true;
@@ -195,6 +199,7 @@ source.onchange = async () => {
 };
 
 build.onclick = async () => {
+  if (conversionPaused) return render();
   const file = source.files[0];
   if (!file || !release) return;
   clearDownload();
@@ -227,13 +232,14 @@ build.onclick = async () => {
   } catch (error) {
     setState(["wrongBase","badOutput","loadError","network"].includes(error.message) ? error.message : "retry");
   } finally {
-    source.disabled = build.disabled = false;
+    source.disabled = build.disabled = conversionPaused;
   }
 };
 
 try {
   if (!globalThis.DecompressionStream || !globalThis.crypto?.subtle) throw new Error("unsupported");
-  const bundles = await (await get("converter/install-bundles.json")).json();
+  const manifest = await (await get("converter/install-bundles.json")).json();
+  const bundles = Array.isArray(manifest) ? manifest : manifest.bundles;
   const hash = /^[a-f0-9]{64}$/;
   if (!Array.isArray(bundles) || bundles.length !== 2 ||
       new Set(bundles.map(item => item.region)).size !== 2) throw new Error("loadError");
@@ -253,7 +259,7 @@ try {
   }
   notes = await (await get("converter/release-notes.json")).json();
   render();
-  source.disabled = false;
+  source.disabled = conversionPaused;
 } catch (error) {
   release = null;
   failed = true;
