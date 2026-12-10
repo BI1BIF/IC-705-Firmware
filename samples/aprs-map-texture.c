@@ -14,26 +14,47 @@ extern void vg_finish(void), vg_destroy(unsigned), vg_set_i(unsigned, int), vg_d
 extern void vg_upload(unsigned, const void *, int, int, int, int, int, int);
 extern void vg_load_matrix(const float *), vg_get_matrix(float *);
 extern void map_native_pixels(const uint16_t *,int,unsigned,int,int,int,int);
+extern unsigned map_egl_display(void),map_egl_context(void),map_egl_surface(unsigned);
+extern unsigned map_egl_current(unsigned,unsigned,unsigned,unsigned);
 
 static unsigned texture, view_width, view_height, generation, uploaded, upload_failed;
+static unsigned owner_display,owner_context,owner_draw,owner_read;
 
-void map_texture_close(void)
+unsigned map_texture_close(void)
 {
-    if (!texture) return;
+    if (!texture) return 1;
+    unsigned context=map_egl_context(),display=0,draw=0,read=0;
+    unsigned switched=context!=owner_context;
+    if (switched) {
+        display=map_egl_display();draw=map_egl_surface(0x3059);read=map_egl_surface(0x305a);
+        if (!map_egl_current(owner_display,owner_draw,owner_read,owner_context)) return 0;
+    }
     vg_finish();
+    vg_get_error();
     vg_destroy(texture);
     vg_finish();
-    texture = 0;
+    /* OpenVG objects belong to the creating context; failed destruction must
+       retain the handle so a later cleanup can retry instead of leaking it. */
+    unsigned closed=vg_get_error()==0;
+    if (closed) texture=owner_display=owner_context=owner_draw=owner_read=0;
+    unsigned restored=!switched || map_egl_current(display,draw,read,context);
+    return closed && restored;
 }
 
 unsigned map_texture_open(unsigned width, unsigned height)
 {
     unsigned full = width == MAP_WIDTH && height == MAP_HEIGHT;
     if (!full && (width != MAP_POPUP_SIZE || height != MAP_POPUP_SIZE)) return 0;
-    if (view_width != width || view_height != height) map_texture_close();
+    if ((view_width != width || view_height != height) && !map_texture_close()) return 0;
     if (!full) {
         vg_get_error();
-        if (!texture) texture = vg_create(VG_RGB565,width,height,1);
+        if (!texture) {
+            texture=vg_create(VG_RGB565,width,height,1);
+            if (texture) {
+                owner_display=map_egl_display();owner_context=map_egl_context();
+                owner_draw=map_egl_surface(0x3059);owner_read=map_egl_surface(0x305a);
+            }
+        }
         if (vg_get_error() || !texture) { map_texture_close(); return 0; }
     }
     view_width = width;

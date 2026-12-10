@@ -143,7 +143,18 @@ function tags(keys, values, strings) {
   return result;
 }
 
+class MapDensityError extends Error {}
+
 export async function readMap(file, center, language, notify, smallerRegions) {
+  try {
+    return await readFeatures(file, center, language, notify, smallerRegions, false);
+  } catch (error) {
+    if (!(error instanceof MapDensityError)) throw error;
+    return readFeatures(file, center, language, notify, smallerRegions, true);
+  }
+}
+
+async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince) {
   const nodes = new Map();
   const regionalRefs = new Set();
   const localNames = [];
@@ -260,7 +271,8 @@ export async function readMap(file, center, language, notify, smallerRegions) {
             if (!(refs && (rank || water || area))) return;
             let id = 0;
             if (phase === 'survey') {
-              if (rank >= 4 || t.waterway === 'river' || t.waterway === 'canal' || t.natural === 'water') {
+              if (rank >= 4 || t.waterway === 'river' ||
+                  t.waterway === 'canal' || (!lighterProvince && t.natural === 'water')) {
                 while (refs.more) regionalRefs.add(id += signed(refs.number()));
               }
               return;
@@ -285,7 +297,7 @@ export async function readMap(file, center, language, notify, smallerRegions) {
         });
       }
       if (nodes.size > 6_000_000 || regionalRefs.size > 3_000_000 || paths.length > 900_000) {
-        throw new Error('This extract is too dense for one browser conversion. Choose smaller city or province extracts.');
+        throw new MapDensityError('This extract is too dense for one browser conversion. Choose a smaller region.');
       }
     }
     if (phase === 'survey') {
@@ -304,7 +316,7 @@ export async function readMap(file, center, language, notify, smallerRegions) {
     if (phase === 'nodes') regionalRefs.clear();
   }
   if (!headerSeen || !nodes.size) throw new Error('The selected area has no usable map data');
-  return {origin: unproject(detailCenter), bounds, paths, places: localNames, nodeCount: nodes.size};
+  return {origin: unproject(detailCenter), bounds, paths, places: localNames, nodeCount: nodes.size, lighterProvince};
 }
 
 export const within = ([x, y], [w, s, e, n]) => x >= w && x <= e && y >= s && y <= n;

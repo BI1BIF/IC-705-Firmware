@@ -1,4 +1,4 @@
-import {project} from './osm.js?v=4';
+import {project} from './osm.js?v=5';
 
 const TILE = 256;
 const TILE_BYTES = TILE * TILE * 2;

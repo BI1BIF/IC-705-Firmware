@@ -6,6 +6,8 @@
 
 extern unsigned map_on_screen(unsigned, unsigned), map_off_screen(unsigned, unsigned);
 extern unsigned map_display(void), map_offscreen(void);
+extern unsigned map_egl_display(void), map_egl_context(void), map_egl_surface(unsigned);
+extern unsigned map_egl_current(unsigned,unsigned,unsigned,unsigned);
 extern const uint16_t **map_target_address(unsigned);
 extern unsigned vg_create(int,int,int,int), vg_get_error(void);
 extern void vg_destroy(unsigned), vg_draw(unsigned), vg_load_matrix(const float *), vg_get_matrix(float *);
@@ -19,6 +21,14 @@ extern void vg_set_i(unsigned,int);
 extern void map_native_pixels(const uint16_t *,int,unsigned,int,int,int,int);
 extern const struct popup_packet *map_live_popup(void);
 extern unsigned map_live_busy(void);
+extern unsigned map_text_width(const char *,unsigned,unsigned,unsigned,unsigned);
+struct point { uint16_t x,y; };
+extern void map_dial_mask(unsigned,unsigned,unsigned,unsigned,const struct point *,unsigned);
+extern void map_dial_image(unsigned,unsigned,unsigned,const struct point *);
+enum { UI_LAYER=18, POPUP_RECT=0, DIAL_LEFT=62, DIAL_TOP=57 };
+#define DIAL_MASK map_dial_mask
+#define DIAL_IMAGE map_dial_image
+#include "aprs-stock-dial.h"
 extern void map_host_changed(void);
 extern uint8_t *net_aprs_loaded;
 #ifdef APRS_MAP_ATLAS
@@ -305,14 +315,38 @@ static void station_labels(const struct map_position *position)
 }
 #endif
 
-static void popup_arrow(void)
+static void popup_arrow(unsigned compass)
 {
     const struct popup_packet *popup=map_live_popup();
     const uint8_t *base=net_aprs_loaded;
     if (!popup || !base) return;
     uint32_t direction=0;
     ((uint16_t (*)(const struct popup_packet *,uint32_t *))(base+MAP_RF_DISTANCE))(popup,&direction);
-    if (direction<1 || direction>8) return;
+    char lat[9],lon[10],value[16];
+    const char *coords[]={popup->latitude,popup->longitude,lat,lon};
+    ((unsigned (*)(char *,char *))(base+MAP_RF_LOCAL_POSITION))(lat,lon);
+    unsigned metres;
+    int bearing=-1;
+    ((int (*)(const char **,unsigned,unsigned *,int *))(base+MAP_RF_GEOMETRY))(coords,1,&metres,&bearing);
+    if (compass) {
+        map_off_screen(map_offscreen(),18);
+        fill(popup_background,60,55,96,99);
+        dial_face(bearing);
+        vg_finish();
+        const uint16_t *canvas=*map_target_address(18);
+        for (unsigned row=55;row<154;++row) map_sync_canvas_span(canvas+row*480+60,96);
+        map_on_screen(map_display(),*(volatile uint8_t *)0x20380cbc&1u);
+        map_native_pixels(canvas+(55+99-1)*480+60,-960,3,60,272-55-99,96,99);
+    }
+    if (direction<1 || direction>8 || bearing<0) return;
+    static const char *const names[]={"N","NE","E","SE","S","SW","W","NW"};
+    value[0]='0'+bearing/100;value[1]='0'+bearing/10%10;value[2]='0'+bearing%10;
+    value[3]='\xdf';value[4]=' ';
+    strcpy(value+5,names[direction-1]);
+    map_off_screen(map_offscreen(),18);
+    unsigned width=map_text_width(value,strlen(value),1,15,0);
+    map_on_screen(map_display(),*(volatile uint8_t *)0x20380cbc&1u);
+    unsigned left=148-width-3-APRS_DIRECTION_SIZE;
     uint16_t image[APRS_DIRECTION_SIZE][APRS_DIRECTION_SIZE] __attribute__((aligned(32)));
     aprs_direction_pixels(&image[0][0],direction,0);
     for (uintptr_t p=(uintptr_t)image;p<(uintptr_t)(image+APRS_DIRECTION_SIZE);p+=32)
@@ -320,7 +354,7 @@ static void popup_arrow(void)
     __asm__ volatile("dsb sy" ::: "memory");
     enum { ARROW_TOP=APRS_POPUP_BEARING_CENTER-APRS_DIRECTION_SIZE/2+2 };
     map_native_pixels(image[APRS_DIRECTION_SIZE-1],-2*APRS_DIRECTION_SIZE,
-                      3,58,272-ARROW_TOP-APRS_DIRECTION_SIZE,APRS_DIRECTION_SIZE,APRS_DIRECTION_SIZE);
+                      3,left,272-ARROW_TOP-APRS_DIRECTION_SIZE,APRS_DIRECTION_SIZE,APRS_DIRECTION_SIZE);
 }
 
 static void popup_map_border(unsigned drawn)
@@ -497,10 +531,13 @@ static unsigned copy_full(unsigned bank)
 {
     vg_finish();
     if (!map_on_screen(map_display(),bank)) return 0;
+    int scissor=vg_get_i(VG_SCISSORING);
+    vg_set_i(VG_SCISSORING,0);
     const uint16_t *target=*map_target_address(18);
     for (unsigned bottom=68;bottom<=272;bottom+=68)
         map_native_pixels(target+(bottom-1)*480,-960,3,0,272-bottom,480,68);
     vg_finish();
+    vg_set_i(VG_SCISSORING,scissor);
     painted_outputs |= 1u<<bank;
     return 1;
 }
@@ -510,28 +547,38 @@ unsigned map_draw_native(unsigned exclusive)
     unsigned view=map_panel_visible(), bank=*(volatile uint8_t *)0x20380cbc&1u;
     unsigned full=view==MAP_VIEW_FULL;
     if (full!=exclusive) {
-        /* Stock state may have advanced while the map owned this LCD bank.
-           Invalidate it immediately before stock draws, after the UI update. */
+        /* Stock state may have advanced while the map owned this LCD bank. */
         if (exclusive && (painted_outputs & (1u<<bank)))
             *(volatile uint8_t *)0x20380c98 |= 1;
         return 0;
     }
     if (!view && !map_live_busy() && !painted_outputs) return 0;
     if (!map_panel_begin_draw()) { if (full) map_host_changed(); return full; }
+    /* Layers 7/11/13/15 belong to the native picker and scope. Restore the
+       caller's actual EGL surface and context, including cleanup-only frames. */
+    unsigned display=map_egl_display(), context=map_egl_context();
+    unsigned draw=map_egl_surface(0x3059), read=map_egl_surface(0x305a);
+    int scissor=vg_get_i(VG_SCISSORING);
+    float saved[4];
+    map_color_get(0x1121,4,saved);
 #ifdef MAP_RF_ICON
     if (!full && preview_texture && map_off_screen(map_offscreen(),18)) discard_preview();
 #endif
     if (full ? !map_off_screen(map_offscreen(),18) : !map_on_screen(map_display(),bank)) {
+        map_egl_current(display,draw,read,context);
         map_panel_end_draw();
         return full;
     }
-    int scissor=vg_get_i(VG_SCISSORING);
+    int output_scissor=vg_get_i(VG_SCISSORING);
+    float output_color[4];
+    map_color_get(0x1121,4,output_color);
     vg_set_i(VG_SCISSORING,0);
-    float saved[4];
-    map_color_get(0x1121,4,saved);
     unsigned first=full && !full_active;
     full_active=full;
-    if (first) { painted_outputs=0;published_result=MAP_PANEL_HIDDEN;pending_outputs=0; }
+    if (first) {
+        painted_outputs=0;
+        published_result=MAP_PANEL_HIDDEN;pending_outputs=0;
+    }
     struct map_position current,next;
     if (full) {
         map_next_position(&current,0,0,0);
@@ -574,8 +621,14 @@ unsigned map_draw_native(unsigned exclusive)
             /* Keep both LCD banks on their last complete picture while the card worker pans. */
             if (!(painted_outputs&output) && map_on_screen(map_display(),bank)) {
                 /* Stock text selects the offscreen layer itself. Keep it out of the base map. */
+                int screen_scissor=vg_get_i(VG_SCISSORING);
+                float screen_color[4];
+                map_color_get(0x1121,4,screen_color);
+                vg_set_i(VG_SCISSORING,0);
                 fill(black,0,0,480,272);
                 vg_finish();
+                vg_set_i(VG_SCISSORING,screen_scissor);
+                map_color_set(0x1121,4,screen_color);
                 painted_outputs|=output;
             }
         } else {
@@ -592,9 +645,10 @@ unsigned map_draw_native(unsigned exclusive)
 #if defined(MAP_RF_ICON) && defined(APRS_POPUP_NAME_BELOW)
             popup_caption();
 #endif
-            popup_arrow();
         }
     }
+    if (view==MAP_VIEW_POPUP)
+        popup_arrow(result!=MAP_PANEL_DRAWN && result!=MAP_PANEL_LOADING);
     if (!full && painted_outputs) {
         painted_outputs &= ~(1u<<bank);
         if (painted_outputs) {
@@ -606,9 +660,13 @@ unsigned map_draw_native(unsigned exclusive)
 finish:
 #endif
     vg_finish();
+    if (!full && map_on_screen(map_display(),bank)) {
+        vg_set_i(VG_SCISSORING,output_scissor);
+        map_color_set(0x1121,4,output_color);
+    }
+    map_egl_current(display,draw,read,context);
     vg_set_i(VG_SCISSORING,scissor);
     map_color_set(0x1121,4,saved);
-    map_off_screen(map_offscreen(),18);
     map_panel_end_draw();
     return full;
 }

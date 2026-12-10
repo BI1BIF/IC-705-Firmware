@@ -1,12 +1,12 @@
 {
   "region": "E140",
-  "version": "v1.9.0",
+  "version": "v1.9.1",
   "size": 12279020,
   "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-  "target": "70e56ffd4568acd1ee817f313d151f500964adf0ed60a6b8ad978246ff64b8b3",
-  "patch": "e87bad3001584b8c3d1be32a76a06e07a5f117d3637ab1641fc009ece5af28ae.xor.bin",
-  "patchHash": "e87bad3001584b8c3d1be32a76a06e07a5f117d3637ab1641fc009ece5af28ae",
-  "filename": "705E140V1-9-0.dat",
+  "target": "93f9c6814456c086559e536a1491ab11652f6fbf925b54179341ecfafea44890",
+  "patch": "21fedb22e3c29ffc8263bb3cc410449e13d645b19e536f465d8cd454e58e8725.xor.bin",
+  "patchHash": "21fedb22e3c29ffc8263bb3cc410449e13d645b19e536f465d8cd454e58e8725",
+  "filename": "705E140V1-9-1.dat",
   "bins": [
     {
       "name": "DV123.BIN",
@@ -14,9 +14,9 @@
       "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
     },
     {
-      "name": "ISNE162.BIN",
-      "asset": "4cbe850fd8fcaa9c-ISNE162.BIN",
-      "sha256": "4cbe850fd8fcaa9c5910cb774410a5af88af579012bb0282dc7611a42118a2d2"
+      "name": "ISNE194.BIN",
+      "asset": "33bfbf47f1a16e32-ISNE194.BIN",
+      "sha256": "33bfbf47f1a16e324856a7abfb79e0615fc1d253a580205749c04881d6d32464"
     },
     {
       "name": "FTE130.BIN",
@@ -29,7 +29,7 @@
       "sha256": "62ab7b813d093b69a2dc8ed90ab41f38492168d2ba84fc68bc21076f6105e548"
     }
   ],
-  "archive": "IC-705-E140-v1.9.0-Install.zip",
+  "archive": "IC-705-E140-v1.9.1-Install.zip",
   "notes": {
     "features": {
       "zh": [
@@ -44,7 +44,8 @@
         "FT8／FT4 可在操作模式第 2 页开启 DX 标记，突出显示 3,000 公里及以上的距离。",
         "APRS 离线地图：全屏与弹窗小地图，触屏／旋钮缩放和平移，按位置选择区域，街道／地名及 iGate 标记。",
         "APRS-IS／iGate：WLAN 设置、状态和独立网关信标提醒。",
-        "SSTV 两区收发历史：回看与放大，RE TX 选图，SEND 才发射。"
+        "SSTV 两区收发历史：回看与放大，RE TX 选图，SEND 才发射。",
+        "APRS 地图和 iGate 为试验功能，仍在持续优化。"
       ],
       "en": [
         "CW decoding: read decoded text, speed and waveform on the radio.",
@@ -58,10 +59,21 @@
         "FT8/FT4 can highlight distances of 3,000 km or more. Enable DX MARKER on operating settings page 2.",
         "Offline APRS maps: full-screen and popup views, touch/dial zoom and pan, regional selection, street/place names and iGate markers.",
         "APRS-IS/iGate: WLAN settings, status and independent gateway beacon alerts.",
-        "SSTV RX/TX history on both regions: browse and zoom, select with RE TX and transmit with SEND."
+        "SSTV RX/TX history on both regions: browse and zoom, select with RE TX and transmit with SEND.",
+        "APRS maps and iGate are experimental features and remain under active refinement."
       ]
     },
     "history": [
+      {
+        "version": "v1.9.1",
+        "date": "2026-12-10",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "修复｜FUNCTION 菜单切换 APRS 时可能卡死，AUTO BCN 设置与顶栏 BCN 显示不同步。\n\n修复｜从 APRS 全屏地图返回后，台站弹窗小地图丢失、接收列表或主界面控件显示异常。\n\n修复｜反复进出地图时图片对象未正确释放、图形资源逐步耗尽；恢复进入地图和 LCD 复制时的裁切状态。\n\n调整｜弹窗方位箭头间距；地图不可用时恢复原厂罗盘。\n\n修复｜网页转换广东等高密度地图数据时触发处理上限的问题。恢复固件和地图转换，保留地图格式和语言选择。\n\n说明｜APRS 地图和 iGate 为试验功能，仍在持续优化。此次修复已完成两区台架回归，真机长时间运行及偶发冻结仍需继续验证。升级时请同时拷贝安装 ZIP 中的四个配套 BIN，保留旧 BIN 供另一槽使用。",
+        "en": "Fixed — A possible freeze when changing APRS in FUNCTION, and AUTO BCN settings falling out of sync with the header indicator.\n\nFixed — The station popup mini-map disappearing after leaving the full-screen map, and incomplete RX List or radio-screen controls on return.\n\nFixed — Image objects leaking across repeated map entry/exit. Restored clipping state during map entry and LCD copies.\n\nChanged — Bearing-arrow spacing, with the factory compass restored when a map is unavailable.\n\nFixed — Processing limits encountered with dense map extracts such as Guangdong. Firmware and map conversion are available again, with the existing format and language options retained.\n\nNote — APRS maps and iGate are experimental features and remain under active refinement. Both regions passed emulated regression checks; long hardware sessions and intermittent freezes still require further verification. Copy all four matching BIN files from the installation ZIP when upgrading, and retain older BIN files for the other slot."
+      },
       {
         "version": "v1.9.0",
         "date": "2026-12-10",

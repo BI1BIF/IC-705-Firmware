@@ -1,6 +1,5 @@
 /* FUNCTION page 2 reuses the two factory empty tiles beside MAX TX PWR. */
 #include <stdint.h>
-#include "aprs-overlay-layout.h"
 
 #define U8(a) (*(volatile uint8_t *)(a))
 #define U16(a) (*(volatile uint16_t *)(a))
@@ -101,15 +100,16 @@ static unsigned header_layout=~0u, header_dirty=~0u;
 
 static unsigned header_layer(void)
 {
-    return U8(0x204bab61)==2 ? 15 : 11;
+    unsigned style=U8(0x204bab61);
+    return style<=2 ? 11+2*style : 11;
 }
 
 void function_top(unsigned full)
 {
     const volatile uint8_t *frame=(const volatile uint8_t *)0x204bab5c;
     unsigned state=0, x=0;
-    /* HOME and the M.SCOPE mini spectrum share the factory status bar. */
-    if ((frame[5]==0 || frame[5]==2) && bound_hz && plain_fm()) {
+    /* Stock draws HOME, expanded scope and mini scope on layers 11, 13 and 15. */
+    if (frame[5]<=2 && bound_hz && plain_fm()) {
         uint8_t *base=pin_audio(1);
         if (base) {
             state=1;
@@ -146,7 +146,7 @@ void function_top_labels(unsigned full)
     if (!header_dirty || !header_layout) return;
     unsigned x=header_layout>>3;
     unsigned font=x==44 ? 9 : 12;
-    unsigned baseline=x==44 ? 13 : 14;
+    unsigned baseline=x==44 ? 12 : 13;
     unsigned layer=header_layer();
     text(layer,1,"APRS",x,baseline,font,header_layout&4 ? 29 : 15,0);
     if ((header_layout&3)==2)

@@ -1,0 +1,60 @@
+{
+  "version": "v1.9.1",
+  "date": "2026-12-10",
+  "regions": {
+    "J": {
+      "version": "v1.9.1",
+      "dat": "705J140V1-9-1.dat",
+      "dat_sha256": "6f9caf7e9a06543cdb14270b36b5ac079a9c030eb3bc30cc096ca913e7441382",
+      "bootstrap_sha256": "d0be9c9c7b8d613122b65b14b3036e6f04e6fc77284c9bd2faf06e9a054935ef",
+      "files": {
+        "705J140V1-9-1.dat": "6f9caf7e9a06543cdb14270b36b5ac079a9c030eb3bc30cc096ca913e7441382",
+        "DVRX123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNJ194.BIN": "9b408bf627b1fc0740778f067780cb8efe7d1096ea748cc54157f83691935b11",
+        "FTJ130.BIN": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77",
+        "ACJ130.BIN": "0da98109c8f13a107ce800038a9b32344f98f4b0b0dd5c5b92da7f5ae49384bc"
+      },
+      "package": "IC-705-J140-v1.9.1-Install.zip",
+      "package_sha256": "1c1d28e8e50138f0a97264047d503958cb3df24f7337f78d02baebc826ffc8f7"
+    },
+    "E": {
+      "version": "v1.9.1",
+      "dat": "705E140V1-9-1.dat",
+      "dat_sha256": "93f9c6814456c086559e536a1491ab11652f6fbf925b54179341ecfafea44890",
+      "bootstrap_sha256": "fe2e93aa95faa9a139d052460d13335041eef94ff48bf22da000d46b72236b6c",
+      "files": {
+        "705E140V1-9-1.dat": "93f9c6814456c086559e536a1491ab11652f6fbf925b54179341ecfafea44890",
+        "DV123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNE194.BIN": "33bfbf47f1a16e324856a7abfb79e0615fc1d253a580205749c04881d6d32464",
+        "FTE130.BIN": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445",
+        "ACE130.BIN": "62ab7b813d093b69a2dc8ed90ab41f38492168d2ba84fc68bc21076f6105e548"
+      },
+      "package": "IC-705-E140-v1.9.1-Install.zip",
+      "package_sha256": "264dae04d1d45f0692b9e1aedd40ca416441fd72bb3d2bddb93ccb2cf7c74262"
+    }
+  },
+  "aprs_maps_and_igate": "experimental",
+  "acceptance": {
+    "upgrade_origins": [
+      "public v1.9.0",
+      "previous qualified A/B package"
+    ],
+    "cold_slots": [
+      "A",
+      "B"
+    ],
+    "power_switch_and_watchdog": true,
+    "previous_slot_native_update_menu": true,
+    "factory_font_sectors_unchanged": 59,
+    "full_native_keyboards_and_ft8_ft4": true,
+    "decoded_dmr_ysf_p25_information": true,
+    "native_graphics_cycles_per_region": 120,
+    "full_map_ui_cycles_per_region": 20,
+    "map_images_created_and_destroyed_per_region": 60,
+    "browser_install_zip_matches_final_files": true
+  },
+  "limits": [
+    "SD/GPS/audio/WLAN and GPU completion/LCD scanout are modeled on the computer bench.",
+    "Long physical-radio operation, actual card timing and all intermittent field freezes remain subject to further confirmation."
+  ]
+}

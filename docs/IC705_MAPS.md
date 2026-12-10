@@ -1,4 +1,6 @@
-# IC-705 v1.9.0 离线地图
+# IC-705 v1.9.1 离线地图
+
+**APRS 地图和 iGate 为试验功能。APRS maps and iGate are experimental features.**
 
 [下载和转换入口](https://bi1bif.github.io/IC-705-Firmware/#offline-maps)
 

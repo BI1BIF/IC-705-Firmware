@@ -1,5 +1,5 @@
-import {readBounds, readMap, unproject, within} from './osm.js?v=4';
-import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=4';
+import {readBounds, readMap, unproject, within} from './osm.js?v=5';
+import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=5';
 import {atlasEntry, atlasZip} from './zip.js?v=4';
 
 const tfPath = 'IC-705/MAPS/';
@@ -17,7 +17,7 @@ self.onmessage = async ({data: {files, center, language}}) => {
     const [min, max] = {survey: [0, 18], nodes: [18, 38], roads: [38, 61], draw: [61, 96], zip: [96, 99]}[stage];
     const within = min + (max - min) * fraction;
     const percent = Math.floor(stage === 'zip' ? within : (fileIndex * 96 + within) / files.length);
-    if (percent !== lastPercent) {
+    if (percent > lastPercent) {
       self.postMessage({stage, percent, fileNumber: Math.min(fileIndex + 1, files.length)});
       lastPercent = percent;
     }
@@ -67,7 +67,7 @@ self.onmessage = async ({data: {files, center, language}}) => {
         const entry = await atlasEntry(tfPath + filename, map);
         stages.compressed += performance.now() - compressionStart;
         regions.push({filename, entry, source: file.name, bounds, coverage, levels, sourceArea: area(features.bounds),
-          maxZoom: levels.at(-1).zoom, center: features.origin});
+          maxZoom: levels.at(-1).zoom, center: features.origin, lighterProvince: features.lighterProvince});
         notify('draw', (partIndex + 1) / parts.length);
       }
     }
@@ -89,7 +89,8 @@ self.onmessage = async ({data: {files, center, language}}) => {
     const zip = atlasZip([...header, ...regions.map(region => region.entry)]);
     self.postMessage({zip, percent: 100, evidence: {inputBytes: files.reduce((total, file) => total + file.size, 0),
       outputBytes: zip.size, seconds: (performance.now() - start) / 1000, ...stats, stages,
-      maps: regions.map(({filename, source, maxZoom, center, coverage}) => ({filename, source, maxZoom, center, coverage}))}});
+      maps: regions.map(({filename, source, maxZoom, center, coverage, lighterProvince}) =>
+        ({filename, source, maxZoom, center, coverage, lighterProvince}))}});
   } catch (error) {
     self.postMessage({error: error.message});
   }

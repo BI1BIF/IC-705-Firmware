@@ -5,7 +5,7 @@ from tools.verify_705_aprs_overlay import LINK
 from hashlib import md5, sha256
 import json
 from pathlib import Path
-from struct import pack, unpack_from
+from struct import pack, pack_into, unpack_from
 
 from tools.build_705_cw_sim import PICKER_TABLE, PICKER_ID, PICKER_STRIDE, PICKER_REFERENCES, picker_table
 from tools.build_705_ftx_rx import MENU, OUT as FT_OUT, pack_init_tail
@@ -92,6 +92,51 @@ def slot_resources(folder, image, relocations):
 def scatter(cpu):
     cpu.emu_start(0x200052c9,0x200052a8,count=12_000_000)
     assert cpu.reg_read(arm.UC_ARM_REG_PC)==0x200052a8
+
+
+def build_function_ui(folder, keypad, limit, rom, manager, task):
+    """Link the resident shortcuts and status to the task installed with them."""
+    functions={name:manager[name] for name in ("plain_fm","tx_enabled","bound_hz","pin_audio","unpin_audio","aprs_set_mode","aprs_overlay_load")}
+    for name,addr in dict(stock_action=0x2007d360,stock_top=0x2015b024,stock_icon19=0x2015baf0,stock_clear=0x201430e4,stock_clear_span=0x20147678,
+                          stock_focus=0x20144528,stock_bezel=0x2014429c,stock_text=0x20142698).items():
+        functions[name]=rom(addr)
+    options=[f"-Wl,--defsym,{k}={v:#x}" for k,v in functions.items()]
+    for key,name in dict(FUNCTION_PICKER="aprs_function_picker",CONFIG_DIRTY="aprs_settings_dirty",
+                         AUTO_ON="aprs_auto_beacon",AUTO_WAIT="auto_waiting",AUTO_INTERVAL="aprs_beacon_interval",
+                         TIMER_RESET="aprs_beacon_reschedule").items():
+        options.append(f"-D{key}={task[name]-LINK}")
+    asm=folder/"function-end.S"
+    asm.write_text(".arm\n.global function_end\nfunction_end:\nmov r0,r4\nmov r1,r6\nbl function_draw\nadd sp,sp,#76\npop {r4-r11,pc}\n")
+    ui,labels=build_target(folder,"function",["samples/aprs-function.c",str(asm)],keypad,"function_end",
+        flags=["-Os",f"-Wl,-Tdata={limit-16:#x}",*options])
+    assert keypad+len(ui)<=limit and labels["__bss_end__"]<=limit
+    return ui,labels
+
+
+def rebind_function_ui(folder, main, stock, rom, manager, task, acars):
+    """Refresh the FUNCTION UI in an integrated image without replacing ACARS hooks."""
+    table=unpack_from("<I",stock,rom(GPS_ACTION_REFERENCES[0])-BASE)[0]
+    start,end=table+0x300,table+159*20
+    ui,labels=build_function_ui(folder,start,end,rom,manager,task)
+    hooks=((0x201637a8,"function_top",0xeb000000),
+           (0x201637f0,"function_top_labels",0xeb000000),
+           (0x20138304,"function_end",0xea000000))
+    for addr,name,opcode in hooks:
+        site=rom(addr)
+        old=unpack_from("<I",main,site-BASE)[0]
+        imm=old&0xffffff
+        target=site+8+4*((imm^0x800000)-0x800000)
+        assert old>>24==opcode>>24 and start<=target<end
+        if name=="function_end":
+            assert target==labels[name]
+        pack_into("<I",main,site-BASE,branch(site,labels[name],opcode))
+    assert labels["function_action"]==acars["acars_stock_function_action"]
+    assert labels["function_draw"]==acars["acars_stock_function_draw"]
+    draw=labels["function_end"]+8-BASE
+    old_draw=unpack_from("<I",main,draw)[0]
+    assert old_draw>>28==15
+    main[start-BASE:start-BASE+len(ui)]=ui
+    pack_into("<I",main,draw,old_draw)
 
 
 def run(region, folder=None):
@@ -263,20 +308,7 @@ def run(region, folder=None):
     for offset in range(4):
         words=memoryview(main)[offset:len(main)-(len(main)-offset)%4]
         assert not any(keypad<=value<limit for value, in iter_unpack("<I",words))
-    sy=symbols(folder/"aprs-task.elf")
-    functions={name:ms[name] for name in ("plain_fm","tx_enabled","bound_hz","pin_audio","unpin_audio","aprs_set_mode","aprs_overlay_load")}
-    for name,addr in dict(stock_action=0x2007d360,stock_top=0x2015b024,stock_icon19=0x2015baf0,stock_clear=0x201430e4,stock_clear_span=0x20147678,
-                          stock_focus=0x20144528,stock_bezel=0x2014429c,stock_text=0x20142698).items():
-        functions[name]=rom(addr)
-    options=[f"-Wl,--defsym,{k}={v:#x}" for k,v in functions.items()]
-    for key,name in dict(FUNCTION_PICKER="aprs_function_picker",CONFIG_DIRTY="aprs_settings_dirty",
-                         AUTO_ON="aprs_auto_beacon",AUTO_WAIT="auto_waiting",AUTO_INTERVAL="aprs_beacon_interval").items():
-        options.append(f"-D{key}={sy[name]-LINK}")
-    asm=folder/"function-end.S"
-    asm.write_text(".arm\n.global function_end\nfunction_end:\nmov r0,r4\nmov r1,r6\nbl function_draw\nadd sp,sp,#76\npop {r4-r11,pc}\n")
-    ui,labels=build_target(folder,"function",["samples/aprs-function.c",str(asm)],keypad,"function_end",
-        includes=(folder,),flags=["-Os",f"-Wl,-Tdata={limit-16:#x}",*options])
-    assert keypad+len(ui)<=limit and labels["__bss_end__"]<=limit
+    ui,labels=build_function_ui(folder,keypad,limit,rom,ms,symbols(folder/"aprs-task.elf"))
     main[keypad-BASE:keypad-BASE+len(ui)]=ui
     for a,prior,handler in ((0x2007ee44,0x2007d360,"function_action"),(0x201637a8,0x2015b024,"function_top"),
                             (0x201637f0,0x2015baf0,"function_top_labels")):

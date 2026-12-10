@@ -1,7 +1,7 @@
 {
-  "version": "v1.9.0",
+  "version": "v1.9.1",
   "region": "J140",
-  "dat_sha256": "9c125e7fd6764e1b86294f9f3051ab82a0d59abdadd698894559bfd150641311",
+  "dat_sha256": "6f9caf7e9a06543cdb14270b36b5ac079a9c030eb3bc30cc096ca913e7441382",
   "preferred_ft_language": "en",
   "features": {
     "ftx": [
@@ -598,27 +598,27 @@
     ],
     "aprsmap": [
       {
-        "src": "images/aprs-v190/caoqiao-full-z13.png",
+        "src": "images/aprs-v191/caoqiao-full-z13.png",
         "duration": 1600,
         "tx": false
       },
       {
-        "src": "images/aprs-v190/caoqiao-full-z14.png",
+        "src": "images/aprs-v191/caoqiao-full-z14.png",
         "duration": 1500,
         "tx": false
       },
       {
-        "src": "images/aprs-v190/caoqiao-full-z15.png",
+        "src": "images/aprs-v191/caoqiao-full-z15.png",
         "duration": 1800,
         "tx": false
       },
       {
-        "src": "images/aprs-v190/caoqiao-popup-caoqiao.png",
+        "src": "images/aprs-v191/caoqiao-popup-caoqiao.png",
         "duration": 2400,
         "tx": false
       },
       {
-        "src": "images/aprs-v190/caoqiao-full-igates.png",
+        "src": "images/aprs-v191/caoqiao-full-igates.png",
         "duration": 2400,
         "tx": false
       }

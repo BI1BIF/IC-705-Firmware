@@ -1,6 +1,6 @@
 import { installZip } from "./install-zip.js";
-import { conversionPaused, pausedMessage } from "./maintenance.js?v=1";
-import { initNativeDemos } from "./native-demos.js?v=190-caoqiao";
+import { conversionPaused, pausedMessage } from "./maintenance.js?v=191";
+import { initNativeDemos } from "./native-demos.js?v=191";
 const el = id => document.getElementById(id);
 let lang = "zh", release, downloadUrl, state = "", failed = false;
 try { if (localStorage.getItem("ic705-language") === "en") lang = "en"; } catch {}

@@ -17,7 +17,7 @@ static unsigned rf_cursor;
 static uint32_t next_gps;
 static int32_t gps_lat, gps_lon;
 static unsigned gps_valid;
-static unsigned popup_seen;
+static unsigned popup_open_failed;
 static unsigned open_view(enum map_view view, int32_t lat, int32_t lon);
 unsigned map_live_open_location(const struct popup_packet *, unsigned, enum map_view);
 
@@ -127,11 +127,11 @@ void map_live_poll(void)
     if (transmitting()) map_panel_leave();
     const struct popup_packet *popup = map_live_popup();
     if (!popup) {
-        popup_seen = 0;
+        popup_open_failed = 0;
         if (map_panel_visible() == MAP_VIEW_POPUP) map_panel_leave();
-    } else if (!popup_seen && !map_panel_visible() && mounted() && !transmitting()) {
-        popup_seen = 1;
-        map_live_open_location(popup,MAP_RF,MAP_VIEW_POPUP);
+    } else if (!popup_open_failed && !map_panel_visible() && mounted() && !transmitting()) {
+        /* A successful view owns its lifetime. BACK can reveal the same report. */
+        popup_open_failed = !map_live_open_location(popup,MAP_RF,MAP_VIEW_POPUP);
     }
     uint32_t now = is_now();
     if ((int32_t)(now-next_gps) >= 0) {

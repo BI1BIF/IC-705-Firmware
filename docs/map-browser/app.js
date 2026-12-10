@@ -1,4 +1,4 @@
-import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=1';
+import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=191';
 const embedded = Boolean(document.getElementById('map-browser-form'));
 const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
 const translated = embedded ? [] : Array.from(document.querySelectorAll('[data-en]'));
@@ -90,7 +90,7 @@ form.onsubmit = (event) => {
   percent = 0;
   fileNumber = 1;
   stage = 'survey';
-  worker = new Worker(new URL('./worker.js?v=4', import.meta.url), {type: 'module'});
+  worker = new Worker(new URL('./worker.js?v=5', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
     if (data.zip) {
       url = URL.createObjectURL(data.zip);

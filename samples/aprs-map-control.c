@@ -316,7 +316,7 @@ unsigned map_panel_render_owned(void)
     if (target == MAP_VIEW_POPUP && popup_ready)
         return map_texture_draw(MAP_POPUP_X,MAP_POPUP_Y) ? MAP_PANEL_DRAWN : MAP_PANEL_GRAPHICS;
     if (texture_view != target || !target || state >= CARD_FILE_FAILED) {
-        map_texture_close();
+        if (!map_texture_close()) return MAP_PANEL_GRAPHICS;
         texture_view = MAP_VIEW_NONE;
     }
     unsigned result = MAP_PANEL_HIDDEN;

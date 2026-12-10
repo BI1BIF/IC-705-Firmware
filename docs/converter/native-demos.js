@@ -23,7 +23,8 @@ export async function initNativeDemos() {
   function controls() {
     const badge=document.getElementById("demo-version-note");
     if(badge) badge.textContent=document.documentElement.lang==="en"
-      ?"v1.9.0 · Native-screen replay":"v1.9.0 · 原生界面演示";
+      ?"v1.9.1 · Native-screen replay"+(current.key==="aprsmap"?" · APRS maps and iGate are experimental features":"")
+      :"v1.9.1 · 原生界面演示"+(current.key==="aprsmap"?" · APRS 地图和 iGate 为试验功能":"");
     toggle.dataset.playing = String(playing);
     toggle.ariaLabel = playing ? "暂停演示 / Pause demo" : "播放演示 / Play demo";
     document.getElementById("demo-play").hidden = playing;
@@ -94,7 +95,7 @@ export async function initNativeDemos() {
     checkVersion();
   });
   try {
-    const response=await fetch(new URL("native-demos.json?v=caoqiao",import.meta.url));
+    const response=await fetch(new URL("native-demos.json?v=191",import.meta.url));
     if (!response.ok) throw Error("demo manifest");
     manifest=await response.json();
     checkVersion();
