@@ -1,10 +1,11 @@
 import {project} from './osm.js?v=5';
+import {ROAD_COLORS} from './road-palette.js?v=1';
 
 const TILE = 256;
 const TILE_BYTES = TILE * TILE * 2;
 const GRID = 1 << 17;
 const FONT = '12px "Microsoft YaHei", "PingFang SC", "Yu Gothic", sans-serif';
-const COLORS = ['#436677', '#59646a', '#74817e', '#7b7765', '#9c8068', '#b79870', '#cfac7d'];
+const WATER_COLOR = '#436677';
 const encoder = new TextEncoder();
 
 function words(values, size = values.length * 4) {
@@ -99,7 +100,7 @@ function paintLevel(features, level) {
   for (const {points, rank, name} of visiblePaths) {
     if (rank === undefined || (rank && rank < minRank)) continue;
     trace(points);
-    ctx.strokeStyle = COLORS[rank];
+    ctx.strokeStyle = rank ? ROAD_COLORS[rank - 1] : WATER_COLOR;
     ctx.lineWidth = rank ? Math.max(1, rank - (zoom < 15 ? 3 : 1)) : 2;
     ctx.stroke();
     if (name && zoom >= 13 && rank >= Math.max(minRank, 2)) {

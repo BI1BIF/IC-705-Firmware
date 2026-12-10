@@ -1,5 +1,5 @@
 import {readBounds, readMap, unproject, within} from './osm.js?v=5';
-import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=5';
+import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=6-map-palette';
 import {atlasEntry, atlasZip} from './zip.js?v=4';
 
 const tfPath = 'IC-705/MAPS/';

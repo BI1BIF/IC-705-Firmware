@@ -90,7 +90,7 @@ form.onsubmit = (event) => {
   percent = 0;
   fileNumber = 1;
   stage = 'survey';
-  worker = new Worker(new URL('./worker.js?v=5', import.meta.url), {type: 'module'});
+  worker = new Worker(new URL('./worker.js?v=6-map-palette', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
     if (data.zip) {
       url = URL.createObjectURL(data.zip);
