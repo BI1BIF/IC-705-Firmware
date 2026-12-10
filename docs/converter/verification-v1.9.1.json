@@ -15,7 +15,7 @@
         "ACJ130.BIN": "0da98109c8f13a107ce800038a9b32344f98f4b0b0dd5c5b92da7f5ae49384bc"
       },
       "package": "IC-705-J140-v1.9.1-Install.zip",
-      "package_sha256": "1c1d28e8e50138f0a97264047d503958cb3df24f7337f78d02baebc826ffc8f7"
+      "package_sha256": "13327f51f10a7938af7d8c94b6a7b1cd94b40e877c0cc1bd0efe99d31059d685"
     },
     "E": {
       "version": "v1.9.1",
@@ -30,7 +30,7 @@
         "ACE130.BIN": "62ab7b813d093b69a2dc8ed90ab41f38492168d2ba84fc68bc21076f6105e548"
       },
       "package": "IC-705-E140-v1.9.1-Install.zip",
-      "package_sha256": "264dae04d1d45f0692b9e1aedd40ca416441fd72bb3d2bddb93ccb2cf7c74262"
+      "package_sha256": "ed6c61db09ddae1a9e22cd5542185a9d463d0f86c1589f0d5651225add5fe4b4"
     }
   },
   "aprs_maps_and_igate": "experimental",

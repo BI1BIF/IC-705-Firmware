@@ -1,5 +1,8 @@
 # IC-705 项目接续记录
 
+**2026-12-10 · v1.9.1 · J140 / E140 正式修复已上线，固件和地图转换恢复。** [发布提交 fd0165b](https://github.com/BI1BIF/IC-705-Firmware/commit/fd0165b09a1dad89f2d458146d0453766d29c7c5)。修复 APRS FUNCTION／BCN、地图返回与图形资源释放，调整箭头和缺图罗盘，并修复网页高密度地图转换。APRS 地图和 iGate 为试验功能 / APRS maps and iGate are experimental features。两区最终 A/B、旧槽冷启动更新入口、字库／FT／键盘／数字信息、120 次资源及 20 次 UI 循环通过；公网原厂 DAT 实际生成的安装 ZIP 中 DAT 与四 BIN 均逐字节匹配。广东公网实转约 61 秒，ZIP CRC／地图格式通过，双语与主页演示／赞赏回归通过。保留实卡、LCD、长时运行及现场偶发冻结的真机确认范围。 [正式页](https://bi1bif.github.io/IC-705-Firmware/) · [Release](https://github.com/BI1BIF/IC-705-Firmware/releases/tag/v1.9.1) · [两区摘要与边界](RELEASE_V1_9_1.md)。
+
+
 **2026-12-10 · v1.9.0 · J140 / E140 正式发布。** 发布提交 [0aa2a96](https://github.com/BI1BIF/IC-705-Firmware/commit/0aa2a96c34d5b060db00f1be7a4ecea0aa739767)。两区正式 DAT、A/B 和 SSTV 行为已验收，公网生成的安装 ZIP 逐项匹配最终 DAT 与四个 BIN。浏览器内多选 PBF 转图、Agent 提示词、草桥地图／iGate 首屏、Ko-fi 主入口和微信独立赞赏及爱心通过公网回放；23 个获准前端文件、原始二维码与发行包均验证摘要。未发布桌面转换器或私测包。 [正式转换页](https://bi1bif.github.io/IC-705-Firmware/) · [v1.9.0 Release](https://github.com/BI1BIF/IC-705-Firmware/releases/tag/v1.9.0) · [版本／两区摘要及验收边界](RELEASE_V1_9_0.md) · [地图流程](IC705_MAPS.md)。
 
 
