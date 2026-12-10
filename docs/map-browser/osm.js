@@ -1,3 +1,4 @@
+import {NodeReferences, MapDensityError} from './node-references.js?v=1';
 // OSM file and primitive field numbers follow the OSM-binary protobuf schemas.
 const decoder = new TextDecoder();
 const MAX_BLOCK = 32 * 1024 * 1024;
@@ -143,7 +144,6 @@ function tags(keys, values, strings) {
   return result;
 }
 
-class MapDensityError extends Error {}
 
 export async function readMap(file, center, language, notify, smallerRegions) {
   try {
@@ -157,6 +157,7 @@ export async function readMap(file, center, language, notify, smallerRegions) {
 async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince) {
   const nodes = new Map();
   const regionalRefs = new Set();
+  const detailRefs = new NodeReferences();
   const localNames = [];
   const paths = [];
   const label = t => nameKeys[language].map(key => t[key]).find(Boolean) || '';
@@ -216,7 +217,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
         const normalizedX = (x + 180) / 360;
         if (regionalRefs.has(id) || Math.abs(normalizedX - detailCenter[0]) <= 12 / 8192) {
           const point = project(x, y);
-          if (regionalRefs.has(id) || Math.abs(point[1] - detailCenter[1]) <= 12 / 8192) nodes.set(id, point);
+          if (regionalRefs.has(id) || (Math.abs(point[1] - detailCenter[1]) <= 12 / 8192 && detailRefs.has(id))) nodes.set(id, point);
         }
       };
       const addPlace = (t, point) => {
@@ -274,6 +275,8 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
               if (rank >= 4 || t.waterway === 'river' ||
                   t.waterway === 'canal' || (!lighterProvince && t.natural === 'water')) {
                 while (refs.more) regionalRefs.add(id += signed(refs.number()));
+              } else {
+                while (refs.more) detailRefs.add(id += signed(refs.number()));
               }
               return;
             }
@@ -301,6 +304,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
       }
     }
     if (phase === 'survey') {
+      detailRefs.finish();
       bounds ??= observed;
       if (!bounds || bounds[2] <= bounds[0] || bounds[3] <= bounds[1]) throw new Error('The PBF has no usable area');
       if (bounds[2] - bounds[0] > 180) throw new Error('Choose separate extracts on each side of the date line or smaller regions.');
@@ -313,7 +317,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
         b.population - a.population || distance(a.point) - distance(b.point));
       detailCenter = center ? project(...center) : candidates[0]?.point ?? midpoint;
     }
-    if (phase === 'nodes') regionalRefs.clear();
+    if (phase === 'nodes') {regionalRefs.clear(); detailRefs.clear();}
   }
   if (!headerSeen || !nodes.size) throw new Error('The selected area has no usable map data');
   return {origin: unproject(detailCenter), bounds, paths, places: localNames, nodeCount: nodes.size, lighterProvince};

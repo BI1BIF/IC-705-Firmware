@@ -1,5 +1,6 @@
-import {readBounds, readMap, unproject, within} from './osm.js?v=5';
-import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=6-map-palette';
+import {MapDensityError} from './node-references.js?v=1';
+import {readBounds, readMap, unproject, within} from './osm.js?v=6';
+import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=7-density1';
 import {atlasEntry, atlasZip} from './zip.js?v=4';
 
 const tfPath = 'IC-705/MAPS/';
@@ -92,6 +93,6 @@ self.onmessage = async ({data: {files, center, language}}) => {
       maps: regions.map(({filename, source, maxZoom, center, coverage, lighterProvince}) =>
         ({filename, source, maxZoom, center, coverage, lighterProvince}))}});
   } catch (error) {
-    self.postMessage({error: error.message});
+    self.postMessage({error: error.message, code: error instanceof MapDensityError ? 'density' : undefined});
   }
 };

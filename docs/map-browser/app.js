@@ -12,6 +12,7 @@ const ui = {
   nodes: ['正在读取地图节点', 'Reading map nodes'], roads: ['正在读取道路和水系', 'Reading roads and waterways'],
   draw: ['正在生成地图和地名', 'Building map tiles and place names'],
   zip: ['正在打包地图 ZIP', 'Packing map ZIP'], done: ['地图已生成', 'Map is ready'],
+  density: ['地图数据量超出网页转换器的处理上限，请缩小区域或分批转换。', 'The map data exceeds this converter’s processing limit. Convert smaller areas or fewer files.'],
   error: ['转换未完成', 'Conversion failed'], cancelled: ['转换已取消', 'Conversion cancelled'],
   paused: [pausedMessage(false), pausedMessage(true)],
 };
@@ -48,7 +49,7 @@ function render() {
   byId('result').hidden = !stage;
   byId('result').dataset.state = fault ? 'error' : stage;
   const batch = running && count > 1 && stage !== 'zip' ? ` · ${fileNumber}/${count}` : '';
-  byId('status').textContent = stage ? ui[stage][Number(english)] + batch + (fault ? ` · ${fault}` : '') : '';
+  byId('status').textContent = stage ? ui[stage][Number(english)] + batch + (fault ? ` · ${fault === 'density' ? ui.density[Number(english)] : fault}` : '') : '';
   byId('percentage').textContent = running ? `${percent}%` : '';
   byId('progress').value = percent;
   byId('progress').hidden = !running;
@@ -90,7 +91,7 @@ form.onsubmit = (event) => {
   percent = 0;
   fileNumber = 1;
   stage = 'survey';
-  worker = new Worker(new URL('./worker.js?v=6-map-palette', import.meta.url), {type: 'module'});
+  worker = new Worker(new URL('./worker.js?v=7-density1', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
     if (data.zip) {
       url = URL.createObjectURL(data.zip);
@@ -101,7 +102,7 @@ form.onsubmit = (event) => {
       finish();
     } else if (data.error) {
       stage = 'error';
-      fault = data.error;
+      fault = data.code === 'density' ? 'density' : data.error;
       finish();
     } else {
       ({stage, percent, fileNumber} = data);

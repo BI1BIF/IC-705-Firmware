@@ -1,4 +1,4 @@
-import {project} from './osm.js?v=5';
+import {project} from './osm.js?v=6';
 import {ROAD_COLORS} from './road-palette.js?v=1';
 
 const TILE = 256;
