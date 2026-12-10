@@ -1,20 +1,31 @@
 # IC-705 固件 · IC-705 Firmware
 
-BI1BIF 的非官方 IC-705 固件项目。原厂底包为 Icom 1.40。日版 J140 和欧／美版 E140 当前均为 **v1.8.1**，支持 ACARS 接收及 AB17 长按 POWER 切槽。仍在使用 Icom 原厂 1.40 的电台可跳过 v1.6.1，直接升级到 v1.8.1。更早原厂版本的直升路径待验证。用对应地区的原厂 1.40 DAT 转换，生成的文件在 SD 卡上使用 `IC-705/705J140V1-8-1.dat` 或 `IC-705/705E140V1-8-1.dat`。
+**v1.9.0 · 2026-12-10 · 日版 J140 / 欧／美版 E140**
 
-BI1BIF’s independent firmware project for the IC-705. Select the original regional Icom 1.40 DAT to build the firmware in your browser. Radios running the original Icom 1.40 can go straight to v1.8.1, skipping v1.6.1. Direct upgrade from earlier installed Icom versions has not been tested. Save the generated firmware on the card as `IC-705/705J140V1-8-1.dat` or `IC-705/705E140V1-8-1.dat`. Both Japan J140 and Europe/US E140 run **v1.8.1** with ACARS reception and AB17 slot switching by holding POWER at startup.
+BI1BIF 的非官方 IC-705 固件补丁。两区均支持 FT8／FT4、APRS 离线地图与 iGate、SSTV 收发历史、CW、ACARS 和数字语音接收，保留长按 POWER 的 A/B 切槽。
 
-**[打开固件转换页 · Open firmware converter](https://bi1bif.github.io/IC-705-Firmware/)**
+Unofficial IC-705 firmware patches for Japan J140 and Europe/US E140. Both regions support FT8/FT4, offline APRS maps and iGate, SSTV RX/TX history, CW, ACARS, digital-voice reception and long-POWER A/B slot switching.
 
-已升级到官方 Icom 1.41 的电台也可刷入本项目固件。为保持转换稳定，网页输入请仅使用对应地区的 Icom 1.40 原厂 DAT。
+**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_9_0.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
 
-Radios running official Icom 1.41 can also install this project's firmware. For stable conversion, select only the original regional Icom 1.40 DAT as the converter input.
+使用对应地区的 Icom **1.40 原厂 DAT** 转换，不能把旧补丁 DAT 当作输入。电台已安装原厂 1.41 或我们的 v1.8.1，网页输入仍为原厂 1.40。转换后下载包含 DAT 和四个配套 BIN 的安装 ZIP，解压到 TF 卡根目录，将 `IC-705` 与原目录合并；不要只替换 DAT。保留旧槽所需的原有 BIN、图片及日志。
 
-[支持项目持续开发 · Support this project on Ko-fi](https://ko-fi.com/bi1bif)
+Use the matching original Icom **1.40 DAT**, not a previously patched DAT, including when the radio runs Icom 1.41 or our v1.8.1. The converter produces one installer ZIP with the DAT and four matching regional BIN files. Extract it to the card root and merge `IC-705/`; update the complete package. Keep resources used by the old slot.
 
-转换页于 2026-12-07 更新布局。左侧选择原厂 DAT、转换和下载语音包，右侧 IC-705 屏幕循环演示各项功能，可手动切换和暂停。更新日志位于首页下方，支持中文、英文及浅深色切换。
+| 地区 / Radio region | 固件 / DAT | 配套 BIN / Matching BIN files |
+|---|---|---|
+| J140 | `IC-705/705J140V1-9-0.dat` | `FTJ130.BIN`, `ACJ130.BIN`, `ISNJ162.BIN`, `DVRX123.BIN` |
+| E140 | `IC-705/705E140V1-9-0.dat` | `FTE130.BIN`, `ACE130.BIN`, `ISNE162.BIN`, `DV123.BIN` |
 
-The converter layout was updated on 2026-12-07. Select a stock DAT, build firmware and download voice files on the left. The IC-705 screen on the right cycles through feature demonstrations, with manual selection and pause controls. Release notes appear below. Chinese, English, light and dark themes are available.
+BIN 均放在 `IC-705/`。地图单独转换，解压后将同包 `ATLAS.IDX`、`OVERVIEW.MAP` 及所有详情 MAP 保存在 `IC-705/MAPS/`。固件与地图均可在网页本地转换，无需安装桌面工具；地图支持多选 PBF、实时进度和一个区域合包。
+
+网页也提供独立的中英文 AI Agent 提示词。首页默认播放草桥地图／iGate 原生演示，Ko-fi 主按钮直达赞助页，微信次按钮独立显示赞赏码，两处均有飘散爱心。
+
+The page also offers independent Chinese/English AI Agent prompts. Native Caoqiao map/iGate scenes open the homepage; the primary Ko-fi link and separate WeChat button both show floating hearts.
+
+Place all BIN files in `IC-705/`. Maps are separate: keep the same atlas ZIP's `ATLAS.IDX`, `OVERVIEW.MAP` and all detail MAP files in `IC-705/MAPS/`. Firmware and multi-PBF map conversion both run locally in the webpage, with progress and one atlas ZIP. No desktop map tool is required.
+
+[下载补丁和源码 · Downloads](https://github.com/BI1BIF/IC-705-Firmware/releases/tag/v1.9.0) · [本次源码 · Release source](docs/converter/IC-705-v1.9.0-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
 
 ## 补丁使用与分发 · Patch use and distribution
 
@@ -32,9 +43,9 @@ This project’s IC-705 patches are available free of charge on the project webs
 | SSTV TX | 从 SD 卡选图并确认，点 MODE 选模式，返回后点 SEND 发射。 | Select and confirm a photo from the SD card, choose a mode under MODE, then return and tap SEND. |
 | FT8 / FT4 | MODE → FT8/4，十行守听和通联状态同屏，手动、半自动、全自动三档，支持多人来叫时点选；日志存入 SD 卡。 | Open MODE → FT8/4 for on-screen status, manual, semi-auto and full-auto operation, and caller selection. Completed QSOs are logged to the SD card. |
 | APRS | 普通 FM 下支持 1200 波特收发、台站和接收记录、双向短消息、手动及自动信标。通过 GPS → GPS TX Mode → APRS 选择仅接收或收发。 | In FM, use 1200-baud APRS RX/TX, station and packet lists, two-way messages and manual or automatic beacons. Select RX Only or RX & TX under GPS → GPS TX Mode → APRS. |
-| 数字语音接收 / Digital voice RX | 数字语音接收：支持明文 DMR、YSF（C4FM）和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需在 SD 卡 IC-705 目录保留 DMRRX.BIN。 | Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep DMRRX.BIN in the IC-705 folder on the SD card. |
+| 数字语音接收 / Digital voice RX | 数字语音接收：支持明文 DMR、YSF（C4FM）和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需保留安装 ZIP 中对应地区的数字语音 BIN。 | Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep the matching digital-voice BIN from the installation ZIP in IC-705/. |
 
-[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#install) · [J140 / E140 · Digital Decode v1.8.1](docs/converter/IC-705-Digital-Decode-v1.8.1.zip) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
+[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#sd-files) · [v1.9.0 安装 ZIP · Installation ZIP](https://bi1bif.github.io/IC-705-Firmware/#converter) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
 
 **23 种收发模式 / 23 RX and TX modes**
 
@@ -49,6 +60,36 @@ Operators have tested CW and SSTV on hardware with TX3. All 23 TX4 modes passed 
 补丁统一使用 **v主版本.功能版本.修订号**。重大升级递增第一位，新增功能递增第二位，修复递增第三位。日版 J140 和欧／美版 E140 的同一次更新共用一个版本号。
 
 Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixes increment the first, second and third numbers respectively. Regional builds of the same release share a version.
+
+**2026-12-10 · v1.9.0 · J140 / E140**
+
+新增｜APRS 全屏离线地图、位置弹窗小地图及街道／地名。支持触屏和旋钮缩放、平移、台站与 iGate 标记，按位置自动选择区域地图。
+
+新增｜WLAN 上的 APRS-IS／iGate 设置、状态、附近台站和本站位置上传，以及独立 iGate 信标提醒。
+
+新增｜两区 SSTV 收发历史，按频率、时间、模式回看及放大。RE TX 只选图，按 SEND 才发射。
+
+修复｜地图弹窗黑闪、退出后界面缺件、概览与详情图单格缩放不衔接。APRS 收报列表自动刷新，联网等候和掉线恢复跟随 WLAN 状态。
+
+修复｜FT8／FT4 发射稍晚释放后的接收恢复、界面及键盘偶发缺字。改善数字语音的工作区、顶部模式徽标、解码信息刷新及退出释放。
+
+优化｜SSTV 原厂 JPG 保存、TX 选图、Robot 36 对齐、预览与 SAVE 稳定性。ACARS 增加 100–600 km 六档雷达量程，修复 FUNCTION 第 2 页闪现。
+
+调整｜FT8／FT4、ACARS、数字语音、地图／iGate 使用配套 TF 卡模块。网页转换后直接下载含 DAT 和四个地区 BIN 的安装 ZIP；新增同页多选 PBF 浏览器转图、地图源入口、独立 AI Agent 提示词及目录预览。地图文件留在本机浏览器，无需桌面工具。首页优先演示草桥地图／iGate，赞助入口以 Ko-fi 为主、微信赞赏为辅，两处均保留飘散爱心。原厂输入仍为 Icom 1.40，保留 v1.8.1 通联／日志修复和长按 POWER 的 A/B 切槽。
+
+Added — Full-screen offline APRS maps and popup mini-maps with street/place names. Pan and zoom by touch or dial, see station/iGate markers, and select regional maps automatically by location.
+
+Added — WLAN APRS-IS/iGate settings, status, nearby stations, position reporting and independent iGate beacon alerts.
+
+Added — SSTV RX/TX history on both regions, with frequency/time/mode, browsing and zoom. RE TX selects a picture; SEND starts transmission.
+
+Fixed — Popup map flashes, incomplete redraw after leaving the map and single-step overview/detail zoom transitions. APRS lists refresh on new packets; connection startup and recovery follow WLAN status.
+
+Fixed — FT8/FT4 receive recovery after delayed transmit release and intermittent missing text in views/keyboards. Improved digital-voice workspace, mode badge/decoded-information refresh and cleanup on exit.
+
+Improved — Native SSTV JPG saving and TX picture selection, Robot 36 alignment, RX preview and SAVE stability. ACARS has six radar ranges from 100 to 600 km and a fix for the second FUNCTION page flashing.
+
+Changed — FT8/FT4, ACARS, digital voice and map/iGate use matching TF card modules. The webpage downloads one installation ZIP containing the DAT and four regional BIN files. Added same-page multi-PBF browser conversion, map sources, independent AI Agent prompts and folder preview. Maps stay in the browser with no desktop tool required. The homepage opens with Caoqiao map/iGate demos, and separate Ko-fi and WeChat support buttons both show floating hearts, with Ko-fi as the primary entry. Input remains original Icom 1.40; v1.8.1 contact/logging fixes and long-POWER A/B switching are retained.
 
 **2026-12-03 · v1.8.1 · J140 / E140**
 

@@ -4,11 +4,17 @@
 
 static uint32_t rotr(uint32_t x,unsigned n) { return (x>>n)|(x<<(32-n)); }
 
+#ifdef SAT_APP
+int radio_resource_matches(const uint8_t *p, unsigned length, const uint32_t expected[8])
+#else
 int dmr_resource_matches(const uint8_t *p)
+#endif
 {
     static const uint32_t k[64]=DMR_SHA_CONSTANTS;
+#ifndef SAT_APP
     static const uint32_t expected[8]=DMR_SHA_EXPECTED;
     const unsigned length=RESOURCE_BYTES;
+#endif
     uint32_t h[8]={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
                    0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
     unsigned padded=(length+9+63)&~63;
@@ -39,3 +45,10 @@ int dmr_resource_matches(const uint8_t *p)
     for (unsigned i=0;i<8;++i) if (h[i]!=expected[i]) return 0;
     return 1;
 }
+#ifdef SAT_APP
+int dmr_resource_matches(const uint8_t *p)
+{
+    static const uint32_t expected[8]=DMR_SHA_EXPECTED;
+    return radio_resource_matches(p,RESOURCE_BYTES,expected);
+}
+#endif

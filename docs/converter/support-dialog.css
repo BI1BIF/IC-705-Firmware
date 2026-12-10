@@ -1,0 +1,29 @@
+.support-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.support-actions .support-button { background: transparent; }
+.support-actions .support-primary { background: var(--surface-2); border-color: var(--accent); }
+@media (max-width: 580px) {
+  .converter-actions { grid-template-columns: minmax(0, 1fr); }
+  .support-actions .support-button { min-height: 40px; }
+}
+.support-dialog {
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 4vw, 20px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+.support-dialog::backdrop { background: rgb(0 0 0 / .66); }
+.support-dialog-header,
+.support-dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.support-dialog-header h2 { margin: 0; font-size: 1.15rem; }
+.support-dialog-header button {
+  width: 36px; height: 36px; padding: 0; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface-2); color: var(--text); font-size: 1.35rem;
+}
+.support-dialog figure { margin: 10px 0 8px; }
+.support-dialog img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.support-dialog p { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+.support-dialog-actions { justify-content: flex-start; flex-wrap: wrap; }
+.support-dialog-actions a { min-height: 36px; display: inline-flex; align-items: center; padding: 3px 5px; color: var(--link); }

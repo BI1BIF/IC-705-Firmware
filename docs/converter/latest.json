@@ -1,10 +1,35 @@
 {
-  "version": "v1.8.1",
+  "region": "J140",
+  "version": "v1.9.0",
   "size": 12259086,
   "stock": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
-  "target": "8dd4798b1200f8f81ed0b4b34ac39322694b785431058d1537bdd043071a315c",
-  "patch": "bac90635a44ea2d1061f9fd49ce6346ce5c86988db5bf231b6d3829f13a9fe37.xor.gz",
-  "patchHash": "bac90635a44ea2d1061f9fd49ce6346ce5c86988db5bf231b6d3829f13a9fe37",
+  "target": "9c125e7fd6764e1b86294f9f3051ab82a0d59abdadd698894559bfd150641311",
+  "patch": "6dcfbe1fb952c88de6a2c57da838835ee1fab95342a28c62208459b0cddccd2f.xor.bin",
+  "patchHash": "6dcfbe1fb952c88de6a2c57da838835ee1fab95342a28c62208459b0cddccd2f",
+  "filename": "705J140V1-9-0.dat",
+  "bins": [
+    {
+      "name": "DVRX123.BIN",
+      "asset": "606fbb31fe216afb-DVRX123.BIN",
+      "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
+    },
+    {
+      "name": "ISNJ162.BIN",
+      "asset": "4d8d1506313e46e5-ISNJ162.BIN",
+      "sha256": "4d8d1506313e46e5580cf699a2fc53db351f5d3a09e5a2cee5a438a21815c609"
+    },
+    {
+      "name": "FTJ130.BIN",
+      "asset": "48d75327f5fe4e98-FTJ130.BIN",
+      "sha256": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77"
+    },
+    {
+      "name": "ACJ130.BIN",
+      "asset": "0da98109c8f13a10-ACJ130.BIN",
+      "sha256": "0da98109c8f13a107ce800038a9b32344f98f4b0b0dd5c5b92da7f5ae49384bc"
+    }
+  ],
+  "archive": "IC-705-J140-v1.9.0-Install.zip",
   "notes": {
     "features": {
       "zh": [
@@ -14,9 +39,12 @@
         "FT8／FT4：守听与通联同屏，支持手动、半自动、全自动和同隙多人来叫点选，日志落盘。",
         "FT8／FT4 通联：主动呼叫 CQ、点选电台应答，或启用自动选台与自动通联。完成的通联追加到 SD 卡 IC-705/FTLOG.ADI。",
         "APRS：普通 FM 下支持 1200 波特收发、台站和接收记录、双向短消息、手动及自动信标。通过 GPS → GPS TX Mode → APRS 选择仅接收或收发。",
-        "数字语音接收：支持明文 DMR、YSF（C4FM） 和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需在 SD 卡 IC-705 目录保留 DMRRX.BIN。",
+        "数字语音接收：支持明文 DMR、YSF（C4FM） 和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需保留安装 ZIP 内对应地区的数字语音 BIN。",
         "日版 J140 和欧／美版 E140 均支持航空波段 AM 的 ACARS 接收、长按 POWER 切换有效启动槽，以及 FT8／FT4 中英文切换。",
-        "FT8／FT4 可在操作模式第 2 页开启 DX 标记，突出显示 3,000 公里及以上的距离。"
+        "FT8／FT4 可在操作模式第 2 页开启 DX 标记，突出显示 3,000 公里及以上的距离。",
+        "APRS 离线地图：全屏与弹窗小地图，触屏／旋钮缩放和平移，按位置选择区域，街道／地名及 iGate 标记。",
+        "APRS-IS／iGate：WLAN 设置、状态和独立网关信标提醒。",
+        "SSTV 两区收发历史：回看与放大，RE TX 选图，SEND 才发射。"
       ],
       "en": [
         "CW decoding: read decoded text, speed and waveform on the radio.",
@@ -25,12 +53,25 @@
         "FT8/FT4 keeps the receive list visible during contacts, with manual, semi-auto and full-auto operation, caller selection and ADIF logging.",
         "FT8/FT4 contacts: call CQ, tap a station to reply, or enable automatic caller selection and sequencing. Completed contacts are appended to IC-705/FTLOG.ADI on the SD card.",
         "APRS: in FM, use 1200-baud APRS RX/TX, station and packet lists, two-way messages and manual or automatic beacons. Select RX Only or RX & TX under GPS → GPS TX Mode → APRS.",
-        "Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep DMRRX.BIN in the IC-705 folder on the SD card.",
+        "Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep the matching digital-voice BIN from the installation ZIP on the card.",
         "J140 and E140 support airband AM ACARS reception, slot switching by holding POWER at startup, and Chinese or English FT8/FT4 screens.",
-        "FT8/FT4 can highlight distances of 3,000 km or more. Enable DX MARKER on operating settings page 2."
+        "FT8/FT4 can highlight distances of 3,000 km or more. Enable DX MARKER on operating settings page 2.",
+        "Offline APRS maps: full-screen and popup views, touch/dial zoom and pan, regional selection, street/place names and iGate markers.",
+        "APRS-IS/iGate: WLAN settings, status and independent gateway beacon alerts.",
+        "SSTV RX/TX history on both regions: browse and zoom, select with RE TX and transmit with SEND."
       ]
     },
     "history": [
+      {
+        "version": "v1.9.0",
+        "date": "2026-12-10",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "新增｜APRS 全屏离线地图、位置弹窗小地图及街道／地名。支持触屏和旋钮缩放、平移、台站与 iGate 标记，按位置自动选择区域地图。\n\n新增｜WLAN 上的 APRS-IS／iGate 设置、状态、附近台站和本站位置上传，以及独立 iGate 信标提醒。\n\n新增｜两区 SSTV 收发历史，按频率、时间、模式回看及放大。RE TX 只选图，按 SEND 才发射。\n\n修复｜地图弹窗黑闪、退出后界面缺件、概览与详情图单格缩放不衔接。APRS 收报列表自动刷新，联网等候和掉线恢复跟随 WLAN 状态。\n\n修复｜FT8／FT4 发射稍晚释放后的接收恢复、界面及键盘偶发缺字。改善数字语音的工作区、顶部模式徽标、解码信息刷新及退出释放。\n\n优化｜SSTV 原厂 JPG 保存、TX 选图、Robot 36 对齐、预览与 SAVE 稳定性。ACARS 增加 100–600 km 六档雷达量程，修复 FUNCTION 第 2 页闪现。\n\n调整｜FT8／FT4、ACARS、数字语音、地图／iGate 使用配套 TF 卡模块。网页转换后直接下载含 DAT 和四个地区 BIN 的安装 ZIP；新增同页多选 PBF 浏览器转图、地图源入口、独立 AI Agent 提示词及目录预览。地图文件留在本机浏览器，无需桌面工具。首页优先演示草桥地图／iGate，赞助入口以 Ko-fi 为主、微信赞赏为辅，两处均保留飘散爱心。原厂输入仍为 Icom 1.40，保留 v1.8.1 通联／日志修复和长按 POWER 的 A/B 切槽。",
+        "en": "Added — Full-screen offline APRS maps and popup mini-maps with street/place names. Pan and zoom by touch or dial, see station/iGate markers, and select regional maps automatically by location.\n\nAdded — WLAN APRS-IS/iGate settings, status, nearby stations, position reporting and independent iGate beacon alerts.\n\nAdded — SSTV RX/TX history on both regions, with frequency/time/mode, browsing and zoom. RE TX selects a picture; SEND starts transmission.\n\nFixed — Popup map flashes, incomplete redraw after leaving the map and single-step overview/detail zoom transitions. APRS lists refresh on new packets; connection startup and recovery follow WLAN status.\n\nFixed — FT8/FT4 receive recovery after delayed transmit release and intermittent missing text in views/keyboards. Improved digital-voice workspace, mode badge/decoded-information refresh and cleanup on exit.\n\nImproved — Native SSTV JPG saving and TX picture selection, Robot 36 alignment, RX preview and SAVE stability. ACARS has six radar ranges from 100 to 600 km and a fix for the second FUNCTION page flashing.\n\nChanged — FT8/FT4, ACARS, digital voice and map/iGate use matching TF card modules. The webpage downloads one installation ZIP containing the DAT and four regional BIN files. Added same-page multi-PBF browser conversion, map sources, independent AI Agent prompts and folder preview. Maps stay in the browser with no desktop tool required. The homepage opens with Caoqiao map/iGate demos, and separate Ko-fi and WeChat support buttons both show floating hearts, with Ko-fi as the primary entry. Input remains original Icom 1.40; v1.8.1 contact/logging fixes and long-POWER A/B switching are retained."
+      },
       {
         "version": "v1.8.1",
         "date": "2026-12-03",

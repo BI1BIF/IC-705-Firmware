@@ -1,0 +1,68 @@
+[
+  {
+    "region": "J140",
+    "version": "v1.9.0",
+    "size": 12259086,
+    "stock": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
+    "target": "9c125e7fd6764e1b86294f9f3051ab82a0d59abdadd698894559bfd150641311",
+    "patch": "6dcfbe1fb952c88de6a2c57da838835ee1fab95342a28c62208459b0cddccd2f.xor.bin",
+    "patchHash": "6dcfbe1fb952c88de6a2c57da838835ee1fab95342a28c62208459b0cddccd2f",
+    "filename": "705J140V1-9-0.dat",
+    "bins": [
+      {
+        "name": "DVRX123.BIN",
+        "asset": "606fbb31fe216afb-DVRX123.BIN",
+        "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
+      },
+      {
+        "name": "ISNJ162.BIN",
+        "asset": "4d8d1506313e46e5-ISNJ162.BIN",
+        "sha256": "4d8d1506313e46e5580cf699a2fc53db351f5d3a09e5a2cee5a438a21815c609"
+      },
+      {
+        "name": "FTJ130.BIN",
+        "asset": "48d75327f5fe4e98-FTJ130.BIN",
+        "sha256": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77"
+      },
+      {
+        "name": "ACJ130.BIN",
+        "asset": "0da98109c8f13a10-ACJ130.BIN",
+        "sha256": "0da98109c8f13a107ce800038a9b32344f98f4b0b0dd5c5b92da7f5ae49384bc"
+      }
+    ],
+    "archive": "IC-705-J140-v1.9.0-Install.zip"
+  },
+  {
+    "region": "E140",
+    "version": "v1.9.0",
+    "size": 12279020,
+    "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
+    "target": "70e56ffd4568acd1ee817f313d151f500964adf0ed60a6b8ad978246ff64b8b3",
+    "patch": "e87bad3001584b8c3d1be32a76a06e07a5f117d3637ab1641fc009ece5af28ae.xor.bin",
+    "patchHash": "e87bad3001584b8c3d1be32a76a06e07a5f117d3637ab1641fc009ece5af28ae",
+    "filename": "705E140V1-9-0.dat",
+    "bins": [
+      {
+        "name": "DV123.BIN",
+        "asset": "606fbb31fe216afb-DV123.BIN",
+        "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
+      },
+      {
+        "name": "ISNE162.BIN",
+        "asset": "4cbe850fd8fcaa9c-ISNE162.BIN",
+        "sha256": "4cbe850fd8fcaa9c5910cb774410a5af88af579012bb0282dc7611a42118a2d2"
+      },
+      {
+        "name": "FTE130.BIN",
+        "asset": "b395bd0d135a2435-FTE130.BIN",
+        "sha256": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445"
+      },
+      {
+        "name": "ACE130.BIN",
+        "asset": "62ab7b813d093b69-ACE130.BIN",
+        "sha256": "62ab7b813d093b69a2dc8ed90ab41f38492168d2ba84fc68bc21076f6105e548"
+      }
+    ],
+    "archive": "IC-705-E140-v1.9.0-Install.zip"
+  }
+]

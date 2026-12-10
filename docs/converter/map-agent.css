@@ -1,0 +1,35 @@
+.map-method{border-top:1px solid var(--border);padding:17px 0 18px}
+.map-method h4{margin:0 0 8px;font-size:1.12rem}
+.map-method p{max-width:70ch;margin:0 0 12px}
+.map-agent-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(114px,1fr);gap:12px;max-width:520px}
+.map-agent-fields label{display:grid;gap:6px;font-weight:650}
+.map-agent-fields input,.map-agent-fields select,#map-agent-prompt{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
+.map-agent-fields input,.map-agent-fields select{min-height:40px}
+#map-agent-example{margin-top:7px}
+.map-agent-copy{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.map-guide .map-agent-copy .primary{background:var(--accent);color:var(--accent-text);border-color:transparent;font-size:.95rem;padding:9px 16px}
+.map-agent-copy #map-agent-status{font-size:.88rem;color:var(--muted)}
+#map-agent-preview{margin-top:8px;max-width:70ch}
+#map-agent-preview summary{width:fit-content;cursor:pointer}
+#map-agent-prompt{display:block;resize:vertical;margin:8px 0}
+#map-browser-form{max-width:640px;padding-top:12px;scroll-margin-top:130px}
+#map-browser-form fieldset{min-width:0;margin:0;padding:0;border:0}
+#map-browser-form .visually-hidden,#map-browser-pbf{position:absolute!important;width:1px!important;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#map-browser-form .label{font-weight:650}
+#map-browser-form .file-picker{display:flex;gap:10px;margin:7px 0;padding:7px 9px;cursor:default}
+#map-browser-form .secondary{flex:none;border-radius:5px}
+#map-browser-file-summary{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+#map-browser-form .muted{margin:6px 0 12px;color:var(--muted);font-size:.85rem}
+#map-browser-form .setting,#map-browser-form .progress-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#map-browser-form select{min-height:36px;padding:4px 10px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--text);font:inherit}
+#map-browser-form details{margin:12px 0}
+#map-browser-form summary{width:fit-content;cursor:pointer}
+#map-browser-form .coordinates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+#map-browser-form .coordinates label{display:grid;gap:4px}
+#map-browser-form .coordinates input{width:100%;min-width:0}
+#map-browser-form .result{margin:10px 0;font-size:.9rem}
+#map-browser-form .result[data-state=error]{color:var(--warn)}
+#map-browser-progress{width:100%;accent-color:var(--accent)}
+#map-browser-form .primary{min-height:40px;padding:9px 16px;background:var(--accent);color:var(--accent-text);border-color:transparent;font-size:.95rem}
+#map-browser-form button:disabled{opacity:.55;cursor:default}
+@media(max-width:480px){.map-agent-fields{grid-template-columns:1fr}}

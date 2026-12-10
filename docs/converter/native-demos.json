@@ -1,0 +1,627 @@
+{
+  "version": "v1.9.0",
+  "region": "J140",
+  "dat_sha256": "9c125e7fd6764e1b86294f9f3051ab82a0d59abdadd698894559bfd150641311",
+  "preferred_ft_language": "en",
+  "features": {
+    "ftx": [
+      {
+        "src": "images/native-demos/ft8-en-cq.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft8-en-traffic-0.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft8-en-traffic-1.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft8-en-traffic-2.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft8-en-traffic-3.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft8-en-regions.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft8-en-call.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft8-en-transmit.png",
+        "duration": 1250,
+        "tx": true
+      }
+    ],
+    "ft4": [
+      {
+        "src": "images/native-demos/ft4-en-cq.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft4-en-traffic-0.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft4-en-traffic-1.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft4-en-traffic-2.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft4-en-traffic-3.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft4-en-regions.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft4-en-call.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/ft4-en-transmit.png",
+        "duration": 1250,
+        "tx": true
+      }
+    ],
+    "aprs": [
+      {
+        "src": "images/native-demos/rf-00.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-01.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-02.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-03.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-04.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-05.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-06.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-07.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-08.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-09.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-10.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-11.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-12.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-13.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-14.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-15.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-16.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-17.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-18.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-19.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-20.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-21.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-22.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/rf-23.png",
+        "duration": 120,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/aprs-position.png",
+        "duration": 1700,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/aprs-message.png",
+        "duration": 1700,
+        "tx": false
+      }
+    ],
+    "sstv": [
+      {
+        "src": "images/native-demos/sstv-home.png",
+        "duration": 900,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-00.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-01.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-02.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-03.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-04.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-05.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-06.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-07.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-08.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-09.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-10.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-scope-11.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-rx-48.png",
+        "duration": 600,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-rx-96.png",
+        "duration": 600,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-rx-144.png",
+        "duration": 600,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-rx-192.png",
+        "duration": 600,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/sstv-rx-240.png",
+        "duration": 2200,
+        "tx": false
+      }
+    ],
+    "radio": [
+      {
+        "src": "images/native-demos/cw-00.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-01.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-02.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-03.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-04.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-05.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-06.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-07.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-08.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-09.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-10.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-11.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-12.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-13.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-14.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-15.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-16.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-17.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-18.png",
+        "duration": 130,
+        "tx": false
+      },
+      {
+        "src": "images/native-demos/cw-19.png",
+        "duration": 130,
+        "tx": false
+      }
+    ],
+    "digital": [
+      {
+        "src": "images/native-demos/dmr-00.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-01.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-02.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-03.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-04.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-05.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-06.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-07.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-08.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/dmr-09.png",
+        "duration": 300,
+        "tx": false,
+        "format": "DMR"
+      },
+      {
+        "src": "images/native-demos/ysf-00.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-01.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-02.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-03.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-04.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-05.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-06.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-07.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-08.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/ysf-09.png",
+        "duration": 300,
+        "tx": false,
+        "format": "YSF"
+      },
+      {
+        "src": "images/native-demos/p25-00.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-01.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-02.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-03.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-04.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-05.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-06.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-07.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-08.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      },
+      {
+        "src": "images/native-demos/p25-09.png",
+        "duration": 300,
+        "tx": false,
+        "format": "P25"
+      }
+    ],
+    "aprsmap": [
+      {
+        "src": "images/aprs-v190/caoqiao-full-z13.png",
+        "duration": 1600,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v190/caoqiao-full-z14.png",
+        "duration": 1500,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v190/caoqiao-full-z15.png",
+        "duration": 1800,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v190/caoqiao-popup-caoqiao.png",
+        "duration": 2400,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v190/caoqiao-full-igates.png",
+        "duration": 2400,
+        "tx": false
+      }
+    ]
+  }
+}

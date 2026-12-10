@@ -7,10 +7,17 @@
   <meta name="theme-color" content="#121417">
   <meta name="description" content="BI1BIF IC-705 固件转换，支持日版 J140 和欧／美版 E140。FT8／FT4、APRS、SSTV、CW 和数字语音功能演示及更新记录。">
   <title>IC-705 固件转换器 · BI1BIF</title>
-  <link rel="stylesheet" href="converter/home.css?v=5">
+  <link rel="stylesheet" href="converter/home.css?v=190">
   <script src="converter/theme.js"></script>
-  <script type="module" src="converter/app.js?v=23"></script>
-  <script type="module" src="converter/support.js?v=1"></script>
+  <script type="module" src="converter/app.js?v=190-caoqiao"></script>
+  <script type="module" src="converter/support.js?v=3"></script>
+  <link rel="stylesheet" href="converter/support-dialog.css?v=2">
+  <link rel="stylesheet" href="converter/map-agent.css?v=2">
+  <script type="module" src="converter/map-agent.js?v=8"></script>
+  <script type="module" src="map-browser/app.js?v=5"></script>
+
+
+
 </head>
 <body>
 <a class="skip" href="#converter" data-en="Skip to converter">跳到固件转换</a>
@@ -19,7 +26,8 @@
     <a class="brand" href="./" aria-label="BI1BIF IC-705">BI1BIF <span>/ IC-705</span></a>
     <nav class="site-nav" aria-label="主导航">
       <a href="#converter" aria-current="page" data-en="Convert">固件转换</a>
-      <a href="#install" data-en="Installation">安装说明</a>
+      <a href="#sd-files" data-en="SD files">下载与目录</a>
+      <a href="#offline-maps" data-en="Offline maps">离线地图</a>
       <a href="#release-history" data-en="Changelog">更新日志</a>
       <a href="https://github.com/BI1BIF/IC-705-Firmware">GitHub ↗</a>
     </nav>
@@ -51,74 +59,179 @@
         <p><a href="https://www.icom.co.jp/support/drivers/8603/" data-en="Japan · J140 ↗">日版 · J140 ↗</a><a href="https://www.icomjapan.com/support/firmware_driver/4422/" data-en="Europe / US · E140 ↗">欧／美版 · E140 ↗</a></p>
       </details>
       <div class="converter-actions">
-        <button id="build" class="primary" disabled data-en="Build &amp; download">转换并下载固件</button>
-        <a class="support-button" href="https://ko-fi.com/bi1bif" target="_blank" rel="noopener noreferrer" aria-describedby="support-tooltip"><span class="support-heart" aria-hidden="true">♥</span><span data-en="Support">赞助项目</span><span class="support-arrow" aria-hidden="true">↗</span></a>
+        <button id="build" class="primary" disabled data-en="Build &amp; download installer ZIP">转换并下载安装 ZIP</button>
+        <div class="support-actions" role="group" aria-label="赞助项目 / Support the project"><a class="support-button support-primary" href="https://ko-fi.com/bi1bif" target="_blank" rel="noopener noreferrer" aria-describedby="support-tooltip"><span class="support-heart" aria-hidden="true">♥</span><span data-en="Support on Ko-fi">Ko-fi 赞助</span><span class="support-arrow" aria-hidden="true">↗</span></a><button type="button" id="support-wechat" class="support-button" aria-haspopup="dialog" aria-controls="support-dialog" aria-describedby="support-tooltip"><span class="support-heart" aria-hidden="true">♥</span><span data-en="WeChat">微信赞赏</span></button></div>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
       <a id="save" class="primary" hidden download>手动保存</a>
-      <p class="hint" id="sd-path" hidden><span data-en="Copy the DAT to">将 DAT 放在</span> <code id="output-path"></code></p>
-      <div class="card-download"><a id="digital-card" href="converter/IC-705-Digital-Decode-v1.8.1.zip" download>J140 / E140 · IC-705-Digital-Decode-v1.8.1.zip</a> <a id="digital-card-other" hidden></a></div>
+      <p class="hint" id="sd-path" hidden><span data-en="Extract the installer ZIP to the TF card root and merge its folder">将安装 ZIP 解压到 TF 卡根目录，并合并包内目录</span> <code id="output-path"></code></p>
       <p class="local-note" data-en="Your original file is processed locally in this browser.">原厂文件只在当前浏览器内处理。</p>
-      <p class="converter-foot"><a href="#install" data-en="Installation & SD files">安装与 SD 卡说明</a><a href="#firmware-risk" data-en="Read before flashing">刷写须知</a></p>
+      <p class="resource-note" data-en="The installation ZIP includes the firmware DAT and all four BIN files for your radio.">安装 ZIP 包含刷机 DAT 和该地区所需的四个 BIN。</p>
+      <p class="converter-foot"><a href="#sd-files" data-en="TF card folder preview">TF 卡目录预览</a><a href="#firmware-risk" data-en="Read before flashing">刷写须知</a></p>
     </div>
     <figure class="radio-demo" aria-labelledby="demo-heading">
       <div class="radio-model">
         <img class="radio-shell" src="images/ic705-front.png" width="1500" height="1500" alt="IC-705" fetchpriority="high">
-        <img id="demo-screen" src="images/ftx-v181-cover.png" width="480" height="272" alt="FT8 / FT4 功能演示">
+        <img id="demo-screen" src="images/aprs-v190/caoqiao-full-z13.png" width="480" height="272" alt="APRS Map / iGate · IC-705">
+        <span class="native-radio-lamp" data-state="rx" aria-hidden="true"></span>
       </div>
       <figcaption>
         <div class="demo-caption"><span id="demo-heading" data-en="On-screen feature demos">机内功能演示</span><button type="button" id="demo-toggle" class="icon-button" data-playing="true" aria-label="暂停演示 / Pause demo"><span id="demo-play" class="play-icon" hidden aria-hidden="true"></span><span id="demo-stop" class="pause-icon" aria-hidden="true"></span></button></div>
         <div class="demo-tabs" role="group" aria-label="功能演示 / Feature demos">
-          <button type="button" data-demo="ftx" aria-pressed="true">FT8 / FT4</button>
+          <button type="button" data-demo="aprsmap" aria-pressed="true" data-en="Map / iGate">地图 / iGate</button>
+          <button type="button" data-demo="ftx" aria-pressed="false">FT8</button>
+          <button type="button" data-demo="ft4" aria-pressed="false">FT4</button>
           <button type="button" data-demo="aprs" aria-pressed="false">APRS</button>
           <button type="button" data-demo="sstv" aria-pressed="false">SSTV</button>
           <button type="button" data-demo="radio" aria-pressed="false">CW</button>
           <button type="button" data-demo="digital" aria-pressed="false" data-en="Digital voice">数字语音</button>
         </div>
-        <p class="demo-note" data-en="Recorded from the firmware test bench. Select a mode to preview it.">台架画面回放，点击功能名称可切换预览。</p>
+        <p id="demo-version-note" class="demo-note" aria-live="polite">v1.9.0 · 原生界面演示</p>
+        <p class="demo-note" data-en="Native-screen replay with simulated signals and messages. Select a feature to preview it.">原生界面动态回放，信号与报文为模拟数据。点击功能可切换预览。</p>
         <div class="simulator-links"><a href="ftx-v2-sim.html" data-en="Try FT8 / FT4 ↗">体验 FT8／FT4 ↗</a><a href="aprs-sim.html" data-en="Try APRS ↗">体验 APRS ↗</a></div>
       </figcaption>
     </figure>
   </section>
-  <section class="release-section" id="release-history"><h2 data-en="Release history">版本更新日志</h2><div id="history">
+
+<section id="sd-files" class="release-section sd-install" aria-labelledby="sd-files-title">
+  <details open>
+    <summary id="sd-files-title" data-en="TF card folder preview">TF 卡目录预览</summary>
+    <p data-en="Extract the installer ZIP to the card root and merge its IC-705 folder with the existing one. Keep existing files used by the old boot slot.">将安装 ZIP 解压到 TF 卡根目录，把包内 IC-705 文件夹与卡上的同名目录合并。保留旧启动槽所需的原有文件。</p>
+    <label><span data-en="Radio region">电台地区</span>
+      <select id="sd-region">
+        <option value="J140" data-en="Japan · J140">日版 · J140</option>
+        <option value="E140" data-en="Europe / US · E140">欧／美版 · E140</option>
+      </select>
+    </label>
+    <pre><code id="sd-tree"></code></pre>
+    <p><span data-en="Update from">在电台上进入</span> <b>MENU → SET → SD Card → Firmware Update</b></p>
+  </details>
+</section>
+<section id="offline-maps" class="release-section map-guide" aria-labelledby="map-guide-title">
+<div class="map-guide-heading"><h2 id="map-guide-title" data-en="Offline APRS maps">APRS 离线地图</h2><a href="?feature=aprsmap#converter" data-en="Preview map / iGate screens ↗">预览地图 / iGate 界面 ↗</a></div>
+
+<section id="map-convert" class="map-workflow" aria-labelledby="map-convert-title">
+  <h3 id="map-convert-title" data-en="Convert a map for the IC-705">转换 IC-705 离线地图</h3>
+<section class="map-method" id="map-agent" aria-labelledby="map-agent-title">
+  <h4 id="map-agent-title" data-en="Use an AI Agent">交给 AI Agent</h4>
+  <p data-en="Fill in the area and map language, then copy the prompt into an AI Agent that can download files, run commands and return a ZIP.">填好地区和地图语言，复制到能下载文件、运行命令并交付 ZIP 的 AI Agent。</p>
+  <form id="map-agent-form">
+    <div class="map-agent-fields">
+      <label for="map-agent-area"><span data-en="Map area">地图地区</span><input id="map-agent-area" type="text" maxlength="240" aria-describedby="map-agent-example" required></label>
+      <label for="map-agent-language"><span data-en="Map language">地图语言</span><select id="map-agent-language"><option value="zh">中文</option><option value="en">English</option></select></label>
+    </div>
+    <p class="resource-note" id="map-agent-example" data-en="Enter a city and country, or latitude and longitude. Separate multiple regions with semicolons.">可填城市及国家，或先纬度后经度。多个地区可用分号分开。</p>
+    <div class="map-agent-copy"><button class="primary" type="submit" data-en="Copy Agent prompt">复制 Agent 提示词</button><span id="map-agent-status" role="status"></span></div>
+    <details id="map-agent-preview">
+      <summary data-en="Preview the prompt">查看提示词</summary>
+      <textarea id="map-agent-prompt" readonly rows="10" aria-labelledby="map-agent-title"></textarea>
+    </details>
+  </form>
+</section>
+<section class="map-method" id="map-manual" aria-labelledby="map-manual-title">
+  <h4 id="map-manual-title" data-en="Download and convert yourself">自行下载并转换</h4>
+<div class="map-source-actions" aria-label="地图源数据 / Map sources">
+  <a href="#china-map-downloads" data-en="China province downloads">中国省级地图下载</a>
+  <a href="https://download.geofabrik.de/" target="_blank" rel="noopener noreferrer" data-en="World map downloads ↗">世界地图下载 ↗</a>
+</div>
+<p data-en="Download the .osm.pbf files you need, then select them below. For world maps, choose a country or region in Geofabrik.">先下载所需的 .osm.pbf，再到下方选择文件转换。世界地图请在 Geofabrik 选择国家或地区。</p>
+<details class="map-directory" id="china-map-downloads">
+  <summary data-en="34 provincial-level regions">34 个省级地区</summary>
+  <ul class="map-region-directory"><li><a href="https://pan.qzyun.net/f/zXaGSw/beijing-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Beijing">北京</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/L2ayC5/tianjin-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Tianjin">天津</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/6oJVSD/hebei-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Hebei">河北</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/3bjJUm/shanxi-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Shanxi">山西</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/W1vMuB/inner-mongolia-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Inner Mongolia">内蒙古</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/oPzZHB/liaoning-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Liaoning">辽宁</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/EXYzUp/jilin-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Jilin">吉林</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/rQvPs5/heilongjiang-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Heilongjiang">黑龙江</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/lKVDCP/shanghai-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Shanghai">上海</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/mPxpCN/jiangsu-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Jiangsu">江苏</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/y3AXiy/zhejiang-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Zhejiang">浙江</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/Q5P6TX/anhui-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Anhui">安徽</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/x5ljtn/fujian-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Fujian">福建</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/ZnvLHX/jiangxi-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Jiangxi">江西</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/pQeJse/shandong-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Shandong">山东</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/PvP6u3/henan-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Henan">河南</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/eKeEiE/hubei-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Hubei">湖北</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/jGRDSP/hunan-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Hunan">湖南</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/bZbZIa/guangdong-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Guangdong">广东</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/J5GMtY/guangxi-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Guangxi">广西</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/wyRwcR/hainan-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Hainan">海南</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/Bpl9hZ/chongqing-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Chongqing">重庆</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/gELOCk/sichuan-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Sichuan">四川</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/2krzUj/guizhou-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Guizhou">贵州</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/5o5YCR/yunnan-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Yunnan">云南</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/aZzyFA/tibet-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Tibet">西藏</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/MJPxF0/shaanxi-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Shaanxi">陕西</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/XXeJsO/gansu-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Gansu">甘肃</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/vPe1SL/qinghai-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Qinghai">青海</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/0Le3HK/ningxia-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Ningxia">宁夏</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/AKlxfe/xinjiang-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Xinjiang">新疆</span><small>PBF</small></a></li>
+<li><a href="https://pan.qzyun.net/f/9oGNHB/macau-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Macao, China">中国澳门</span><small>PBF</small></a></li>
+<li><a href="https://download.geofabrik.de/asia/china/hong-kong/hong-kong-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Hong Kong, China">中国香港</span><small>PBF</small></a></li>
+<li><a href="https://download.geofabrik.de/asia/taiwan/taiwan-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Taiwan, China">中国台湾</span><small>PBF</small></a></li></ul>
+  <p class="resource-note" data-en="Sources are OSM.Asia and Geofabrik (Hong Kong and Taiwan).">源数据来自 OSM.Asia，以及 Geofabrik 的中国香港、中国台湾下载。</p>
+</details>
+  <form id="map-browser-form">
+      <fieldset id="map-browser-options">
+        <legend class="visually-hidden" data-en="Map settings">地图设置</legend>
+        <label class="label" for="map-browser-pbf" data-en="Source map">原始地图</label>
+        <div class="file-picker">
+          <input id="map-browser-pbf" name="pbf" type="file" accept=".pbf" multiple tabindex="-1" aria-describedby="map-browser-file-summary map-browser-file-limit">
+          <button id="map-browser-pick" class="secondary" type="button" aria-describedby="map-browser-file-summary map-browser-file-limit" data-en="Choose PBF files">选择 PBF 文件</button>
+          <span id="map-browser-file-summary" aria-live="polite"></span>
+        </div>
+        <p id="map-browser-file-limit" class="muted" data-en="Choose one or more PBF extracts. Z9–Z10 cover each extract’s area, and progressively finer tiles cover the main city. The ZIP includes a coverage report.">可选多个 PBF。各选区铺满 Z9–Z10，主要城市周边逐级生成更细的地图。ZIP 内附实际覆盖范围。</p>
+        <div class="setting">
+          <label class="label" for="map-browser-map-language" data-en="Map labels">地图地名</label>
+          <select id="map-browser-map-language" name="language">
+            <option value="local" data-en="Local names">当地名称</option>
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <details>
+          <summary data-en="Map center (optional)">地图中心（可选）</summary>
+          <div class="coordinates">
+            <label><span data-en="Longitude">经度</span><input name="longitude" type="number" min="-180" max="179.999999" step="any"></label>
+            <label><span data-en="Latitude">纬度</span><input name="latitude" type="number" min="-85.05112878" max="85.05112878" step="any"></label>
+          </div>
+          <p class="muted" data-en="Leave both fields blank for automatic city selection and detail up to Z15. A specified center can reach Z16 in its immediate area.">留空会自动选主要城市，局部详情最高 Z15。填写坐标可在指定位置附近生成 Z16。</p>
+        </details>
+      </fieldset>
+      <section class="result" id="map-browser-result" hidden>
+        <div class="progress-line"><span id="map-browser-status" role="status"></span><span id="map-browser-percentage" aria-hidden="true"></span></div>
+        <progress id="map-browser-progress" max="100" value="0" aria-labelledby="map-browser-status"></progress>
+      </section>
+      <button id="map-browser-start" class="primary" type="submit" disabled data-en="Convert map">转换地图</button>
+      <button id="map-browser-cancel" class="secondary" type="button" hidden data-en="Cancel">取消</button>
+      <a id="map-browser-download" class="primary" hidden download="IC-705-APRS-Maps.zip" data-en="Download map ZIP">下载地图 ZIP</a>
+      <p id="map-browser-card-tip" class="muted" hidden data-en="Back up MAPS, then extract the ZIP to the TF card root.">先备份原 MAPS，再将 ZIP 解压到 TF 卡根目录。</p>
+    </form>
+</section>
+  <section class="map-method" aria-labelledby="map-tf-title">
+    <h4 id="map-tf-title" data-en="Install the ZIP on the TF card">将 ZIP 解压到 TF 卡</h4>
+      <p data-en="Extract the ZIP to the root of the card. The ZIP already includes ATLAS.IDX. Keep it together with all the MAP files. Firmware v1.9.0 uses the index to select a map by location.">将 ZIP 解压到 TF 卡根目录。包内已带 ATLAS.IDX，请和所有 MAP 文件一起保留。v1.9.0 用索引按位置选择地图。</p>
+      <pre class="map-file-tree">TF/
+└── IC-705/
+    └── MAPS/
+        ├── ATLAS.IDX
+        ├── OVERVIEW.MAP
+        └── *.MAP</pre>
+      <p data-en="If the card already has ATLAS.IDX, back up its MAPS folder before installing another atlas. Each ZIP has its own index. Open QUICK → APRS MAP on the radio.">如果卡里已经有 ATLAS.IDX，换地图包前先备份 MAPS 文件夹。每个 ZIP 都有自己的索引。装好后在电台打开 QUICK → APRS MAP。</p>
+  </section>
+  <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a></p>
+</section>
+</section>
+<section class="release-section" id="release-history"><h2 data-en="Public release history">公开版本更新日志</h2><div id="history">
 <div id="recent-history"></div>
 <details id="older-releases" hidden><summary data-en="Earlier releases">更早的更新记录</summary><div id="older-history"></div></details>
 </div>
 <a href="https://github.com/BI1BIF/IC-705-Firmware#previous-versions" data-en="Look up a previous build identifier ↗">查询旧版本号 ↗</a></section>
 
   <div class="support-content">
-    <section class="install" id="install" aria-labelledby="install-title">
-<h2 id="install-title" data-en="Install on your IC-705">在 IC-705 上安装</h2>
-<p data-en="A radio running the original Icom 1.40 can go straight to v1.8.1, skipping v1.6.1. Earlier installed Icom versions have not been tested for direct upgrade. Use the original regional 1.40 DAT as the converter input, then copy the generated firmware to the card as shown below.">仍在使用 Icom 原厂 1.40 的电台可跳过 v1.6.1，直接升级到 v1.8.1。更早原厂版本的直升路径待验证。请在转换页选择对应地区的原厂 1.40 DAT，再按下方步骤把生成的固件复制到卡上。</p>
-<ol>
-  <li>
-    <strong data-en="Copy the generated firmware to the microSD card">把转换好的固件复制到 microSD 卡</strong>
-    <p data-en="Use the DAT downloaded by the converter. Copy the file for your radio to the IC-705 folder at the root of the card, keeping the downloaded filename.">使用转换页生成的 DAT，按电台地区复制到卡根目录下的 IC-705 文件夹，保留下列下载文件名。</p>
-    <ul class="install-paths">
-      <li><span data-en="Japan (J140)">日版 J140</span> <code>IC-705/705J140V1-8-1.dat</code></li>
-      <li><span data-en="Europe / US (E140)">欧／美版 E140</span> <code>IC-705/705E140V1-8-1.dat</code></li>
-    </ul>
-  </li>
-  <li>
-    <strong id="digital-card-heading" data-en="Digital voice SD files">数字语音 SD 卡文件</strong>
-    <p data-en="For DMR, YSF or P25 reception, use the ZIP below. Both regions use the same file. Extract the ZIP and copy the BIN to the same IC-705 folder. The v1.7.0 and v1.8.0 BIN files are identical and can be kept.">要使用 DMR、YSF 或 P25 接收，请下载下方 ZIP，日版和欧／美版通用。解压后把 BIN 复制到同一个 IC-705 文件夹。已安装 v1.7.0 或 v1.8.0 语音包的用户可沿用原文件。</p>
-    <ul class="install-paths">
-      <li><span data-en="Both regions">两区通用</span> <code>IC-705/DMRRX.BIN</code></li>
-    </ul>
-    <p><a href="#converter" data-en="Download digital voice SD files ↑">下载数字语音 SD 卡文件 ↑</a></p>
-  </li>
-  <li>
-    <strong data-en="Run the firmware update">在电台上更新固件</strong>
-    <p><span data-en="Insert the card and open">插卡后，进入</span> <b>MENU → SET → SD Card → Firmware Update</b><span data-en=". Read the on-screen instructions, save a backup when prompted and select the DAT you copied. Hold Yes for about one second to begin. Keep power on and leave the card in until the radio restarts.">（日语界面为「SDカード → ファームアップ」）。按屏幕提示阅读注意事项并备份设置，然后选择刚复制的 DAT。长按确认约一秒开始更新，保持供电并留卡，等电台自动重启。</span></p>
-    <a href="https://www.icomjapan.com/support/firmware_driver/4422/" data-en="Icom firmware update instructions ↗">查看 Icom 原厂升级步骤 ↗</a>
-  </li>
-  <li>
-    <strong data-en="Select a digital voice mode">选择数字语音接收模式</strong>
-    <p data-en="After the restart, open MODE and tap DV repeatedly to select DMR, YSF or P25. Leave the microSD card with DMRRX.BIN in the radio while using these modes.">重启后打开 MODE，连续点按 DV 切换到 DMR、YSF 或 P25。使用这些模式时，请把装有 DMRRX.BIN 的卡留在机内。</p>
-    <p class="hint" data-en="If the radio shows Check SD card, verify the BIN path above, copy a fresh BIN from this release’s ZIP and select the mode again.">如果电台提示 Check SD card，请核对上面的 BIN 路径，从本版 ZIP 重新解压并复制，再进入接收模式。</p>
-  </li>
-</ol>
-</section>
+
 
     <details class="support-details"><summary data-en="All included features">查看整包功能</summary><section class="details"><h2 data-en="Current features">当前版本功能</h2><ul id="features"></ul></section>
 </details>
@@ -140,6 +253,19 @@
   <footer class="footer"><span>BI1BIF · IC-705</span><div><p><a href="converter/SQ6EMM-LICENSE.txt">J140 / E140 AB17 · SQ6EMM · MIT</a> · <a href="converter/ftx-notices.txt" data-en="FT8/FT4 third-party notices">FT8／FT4 第三方许可</a> · <a href="https://github.com/BI1BIF/IC-705-Firmware/blob/main/docs/IC705_APRS.md" data-en="APRS guide and artwork credits (Chinese)">APRS 说明与图标署名</a></p>
 <a href="converter/digital-voice-source.zip?v=v1.8.1" data-en="Digital voice sources and licenses">数字语音源码与许可</a> ·  <a href="https://www.icomjapan.com/lineup/products/IC-705/" data-en="Product image · Icom">产品图片 · Icom</a></div></footer>
 </main>
+<dialog id="support-dialog" class="support-dialog" aria-labelledby="support-title">
+  <div class="support-dialog-header">
+    <h2 id="support-title" data-en="WeChat tips">微信赞赏</h2>
+    <button id="support-close" type="button" aria-label="关闭 / Close" autofocus>×</button>
+  </div>
+  <figure>
+    <img src="images/wechat-support.png" width="1152" height="1152" fetchpriority="low" alt="BI1BIF 的微信赞赏码 / BI1BIF WeChat tip code">
+  </figure>
+  <p data-en="Scan in WeChat, or save the image and open it in WeChat.">用微信扫一扫，或保存图片后在微信内识别。</p>
+  <div class="support-dialog-actions">
+    <a href="images/wechat-support.png" download="BI1BIF-WeChat.png" data-en="Save WeChat code">保存赞赏码</a>
+  </div>
+</dialog>
 <div id="support-tooltip" class="support-tooltip" role="tooltip" hidden data-en="Help keep this project going">支持这个项目持续进行</div>
 </body>
 </html>

@@ -2,6 +2,10 @@
 #include "dmr-ui.h"
 #include "dmr-layout.h"
 
+#ifndef DMR_RESOURCE_FILE
+#define DMR_RESOURCE_FILE "DMRRX.BIN"
+#endif
+
 #define BYTE(a) (*(volatile uint8_t *)(a))
 #define WORD(a) (*(volatile uint32_t *)(a))
 extern int sd_open(const char *,unsigned,int *), sd_close(int), sd_read(int,void *,unsigned,unsigned *);
@@ -60,7 +64,7 @@ unsigned dmr_rx_lamp(unsigned indicators,unsigned carrier) {
 static int load_resource(uint8_t *base) {
     int fd;
     unsigned n=0;
-    if (sd_open("C:\\IC-705\\DMRRX.BIN",0,&fd)) return 0;
+    if (sd_open("C:\\IC-705\\" DMR_RESOURCE_FILE,0,&fd)) return 0;
     int bad=sd_read(fd,base,RESOURCE_BYTES,&n);
     if (sd_close(fd) || bad || n!=RESOURCE_BYTES || !dmr_resource_matches(base)) return 0;
     const uint16_t *rel=(const uint16_t *)(base+IMAGE_BYTES);
@@ -140,6 +144,12 @@ int dmr_rx_set_enabled(unsigned enable) {
     if (!allocation) { status.phase=DMR_NO_RAM; dmr_owns_fm=0; return 0; }
     uint8_t *base=(uint8_t *)(((uintptr_t)allocation+63)&~63u);
     if (!load_resource(base)) { status.phase=DMR_SD_ERROR; goto fail; }
+#ifdef DMR_PANEL_HEAP_MIN
+    /* Check the largest usable block in the same heap as the stock renderer. */
+    void *panel_space=radio_alloc(DMR_PANEL_HEAP_MIN);
+    if (!panel_space) { status.phase=DMR_NO_RAM; goto fail; }
+    radio_free(panel_space);
+#endif
     unsigned flags=lock();
     if (transmitting()) { status.phase=DMR_TX_BUSY; unlock(flags); goto fail; }
     starting=1;
@@ -205,6 +215,17 @@ void dmr_play(int16_t *pcm) {
     if (!queued && !switching && tune_generation && same_channel(WORD(0x20380714)) &&
         WORD(image+CORE_TUNE)==tune_generation && !transmitting()) {
         unsigned count=((unsigned(*)(int16_t *))(image+AUDIO_PULL))(pcm);
+#ifdef DMR_STATION_MODE_GAIN
+        static const uint8_t gain_halves[]={4,5,6,8};
+        unsigned gain=gain_halves[status.enabled];
+        for (unsigned i=0;i<count;++i) {
+            int sample=pcm[i];
+            unsigned magnitude=sample<0 ? -sample : sample;
+            unsigned level=magnitude*gain/2;
+            if (level>24576) level=24576+(level-24576)/16;
+            pcm[i]=sample<0 ? -(int)level : (int)level;
+        }
+#else
         for (unsigned i=0;i<count;++i) {
             int sample=pcm[i];
             /* Double ordinary speech. Compress strong peaks above 75% output. */
@@ -212,6 +233,7 @@ void dmr_play(int16_t *pcm) {
             else if (sample< -12288) pcm[i]=-24576-(-sample-12288)/4;
             else pcm[i]=sample*2;
         }
+#endif
         status.playback_samples+=count;
     }
 }

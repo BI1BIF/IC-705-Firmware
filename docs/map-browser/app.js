@@ -1,0 +1,112 @@
+const embedded = Boolean(document.getElementById('map-browser-form'));
+const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
+const translated = embedded ? [] : Array.from(document.querySelectorAll('[data-en]'));
+for (const element of translated) element.dataset.zh = element.textContent;
+const ui = {
+  empty: ['尚未选择文件', 'No file selected'],
+  coordinates: ['请同时填写经纬度，或将两项都留空。', 'Fill in both coordinates or leave them blank.'],
+  browser: ['当前浏览器缺少本地转图所需功能。', 'This browser is missing the APIs required for map conversion.'],
+  pbf: ['请选择 1–32 个有效的 .osm.pbf 文件。', 'Choose 1–32 valid .osm.pbf files.'],
+  survey: ['正在查找选区和城市中心', 'Finding map areas and city centers'],
+  nodes: ['正在读取地图节点', 'Reading map nodes'], roads: ['正在读取道路和水系', 'Reading roads and waterways'],
+  draw: ['正在生成地图和地名', 'Building map tiles and place names'],
+  zip: ['正在打包地图 ZIP', 'Packing map ZIP'], done: ['地图已生成', 'Map is ready'],
+  error: ['转换未完成', 'Conversion failed'], cancelled: ['转换已取消', 'Conversion cancelled'],
+};
+let english = new URLSearchParams(location.search).get('lang') === 'en';
+let worker, url;
+let stage = '';
+let fault = '';
+let percent = 0;
+let fileNumber = 0;
+const form = byId('form');
+const input = byId('pbf');
+
+function render() {
+  if (embedded) {
+    english = document.documentElement.lang === 'en';
+  } else {
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    for (const element of translated) element.textContent = element.dataset[english ? 'en' : 'zh'];
+    byId('language').textContent = english ? '中文' : 'English';
+  }
+  const running = Boolean(worker);
+  const summary = byId('file-summary');
+  const count = input.files.length;
+  summary.textContent = count > 1 ? (english ? `${count} files selected` : `已选 ${count} 个文件`)
+    : input.files[0]?.name ?? ui.empty[Number(english)];
+  summary.title = Array.from(input.files, file => file.name).join('\n');
+  byId('options').disabled = running;
+  byId('start').hidden = running || Boolean(url);
+  byId('start').disabled = !input.files.length;
+  byId('cancel').hidden = !running;
+  byId('download').hidden = !url;
+  byId('card-tip').hidden = !url;
+  byId('result').hidden = !stage;
+  byId('result').dataset.state = fault ? 'error' : stage;
+  const batch = running && count > 1 && stage !== 'zip' ? ` · ${fileNumber}/${count}` : '';
+  byId('status').textContent = stage ? ui[stage][Number(english)] + batch + (fault ? ` · ${fault}` : '') : '';
+  byId('percentage').textContent = running ? `${percent}%` : '';
+  byId('progress').value = percent;
+  byId('progress').hidden = !running;
+}
+
+function finish() {
+  worker?.terminate();
+  worker = undefined;
+  render();
+}
+
+if (embedded) {
+  new MutationObserver(render).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+} else {
+  byId('language').onclick = () => { english = !english; render(); };
+}
+byId('pick').onclick = () => input.click();
+byId('cancel').onclick = () => { stage = 'cancelled'; finish(); };
+byId('options').onchange = () => {
+  if (url) URL.revokeObjectURL(url);
+  url = undefined;
+  stage = fault = '';
+  render();
+};
+
+form.onsubmit = (event) => {
+  event.preventDefault();
+  if (worker) return;
+  const files = Array.from(input.files);
+  const data = new FormData(form);
+  const longitude = data.get('longitude');
+  const latitude = data.get('latitude');
+  stage = !files.length || files.length > 32 || files.some(file => !/\.pbf$/i.test(file.name)) ? 'pbf' : '';
+  if (Boolean(longitude) !== Boolean(latitude)) stage = 'coordinates';
+  if (!(globalThis.Worker && globalThis.OffscreenCanvas && globalThis.DecompressionStream && globalThis.CompressionStream)) stage = 'browser';
+  fault = '';
+  if (stage) return render();
+  percent = 0;
+  fileNumber = 1;
+  stage = 'survey';
+  worker = new Worker(new URL('./worker.js?v=4', import.meta.url), {type: 'module'});
+  worker.onmessage = ({data}) => {
+    if (data.zip) {
+      url = URL.createObjectURL(data.zip);
+      byId('download').href = url;
+      stage = 'done';
+      percent = 100;
+      form.dispatchEvent(new CustomEvent('atlas-ready', {detail: data.evidence}));
+      finish();
+    } else if (data.error) {
+      stage = 'error';
+      fault = data.error;
+      finish();
+    } else {
+      ({stage, percent, fileNumber} = data);
+      render();
+    }
+  };
+  worker.onerror = ({message}) => { stage = 'error'; fault = message; finish(); };
+  worker.postMessage({files, center: longitude ? [Number(longitude), Number(latitude)] : null, language: data.get('language')});
+  render();
+};
+
+render();

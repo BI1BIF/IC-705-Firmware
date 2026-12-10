@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>IC-705 APRS 地图转换</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js?v=5" type="module"></script>
+</head>
+<body>
+  <main class="tool">
+    <header class="toolbar">
+      <div class="identity"><strong>IC-705</strong><span data-en="Offline maps">离线地图</span></div>
+      <div class="tools"><button id="language" type="button">English</button></div>
+    </header>
+    <h1 data-en="APRS map converter">APRS 地图转换</h1>
+    <form id="form">
+      <fieldset id="options">
+        <legend class="visually-hidden" data-en="Map settings">地图设置</legend>
+        <label class="label" for="pbf" data-en="Source map">原始地图</label>
+        <div class="file-picker">
+          <input id="pbf" name="pbf" type="file" accept=".pbf" multiple tabindex="-1" aria-describedby="file-summary file-limit">
+          <button id="pick" class="secondary" type="button" aria-describedby="file-summary file-limit" data-en="Choose PBF files">选择 PBF 文件</button>
+          <span id="file-summary" aria-live="polite"></span>
+        </div>
+        <p id="file-limit" class="muted" data-en="Choose one or more PBF extracts. Z9–Z10 cover each extract’s area, and progressively finer tiles cover the main city. The ZIP includes a coverage report.">可选多个 PBF。各选区铺满 Z9–Z10，主要城市周边逐级生成更细的地图。ZIP 内附实际覆盖范围。</p>
+        <div class="setting">
+          <label class="label" for="map-language" data-en="Map labels">地图地名</label>
+          <select id="map-language" name="language">
+            <option value="local" data-en="Local names">当地名称</option>
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <details>
+          <summary data-en="Map center (optional)">地图中心（可选）</summary>
+          <div class="coordinates">
+            <label><span data-en="Longitude">经度</span><input name="longitude" type="number" min="-180" max="179.999999" step="any"></label>
+            <label><span data-en="Latitude">纬度</span><input name="latitude" type="number" min="-85.05112878" max="85.05112878" step="any"></label>
+          </div>
+          <p class="muted" data-en="Leave both fields blank for automatic city selection and detail up to Z15. A specified center can reach Z16 in its immediate area.">留空会自动选主要城市，局部详情最高 Z15。填写坐标可在指定位置附近生成 Z16。</p>
+        </details>
+      </fieldset>
+      <section class="result" id="result" hidden>
+        <div class="progress-line"><span id="status" role="status"></span><span id="percentage" aria-hidden="true"></span></div>
+        <progress id="progress" max="100" value="0" aria-labelledby="status"></progress>
+      </section>
+      <button id="start" class="primary" type="submit" disabled data-en="Convert map">转换地图</button>
+      <button id="cancel" class="secondary" type="button" hidden data-en="Cancel">取消</button>
+      <a id="download" class="primary" hidden download="IC-705-APRS-Maps.zip" data-en="Download map ZIP">下载地图 ZIP</a>
+      <p id="card-tip" class="muted" hidden data-en="Back up MAPS, then extract the ZIP to the TF card root.">先备份原 MAPS，再将 ZIP 解压到 TF 卡根目录。</p>
+    </form>
+    <footer>
+      <span data-en="The browser processes your file locally.">在浏览器本地处理文件。</span>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    </footer>
+  </main>
+</body>
+</html>

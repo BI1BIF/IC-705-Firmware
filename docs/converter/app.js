@@ -1,3 +1,5 @@
+import { installZip } from "./install-zip.js";
+import { initNativeDemos } from "./native-demos.js?v=190-caoqiao";
 const el = id => document.getElementById(id);
 let lang = "zh", release, downloadUrl, state = "", failed = false;
 try { if (localStorage.getItem("ic705-language") === "en") lang = "en"; } catch {}
@@ -10,10 +12,11 @@ const messages = {
   loadError:["无法加载版本信息，请刷新页面。","Could not load the release. Refresh to retry."],
   wrongBase:["底包不匹配。请选择 IC-705 原厂 1.40 的 705J140.dat 或 705E140.dat。","Choose the original IC-705 1.40 file, 705J140.dat or 705E140.dat."],
   badOutput:["补丁或输出校验失败，请刷新重试。","Verification failed. Refresh and retry."],
+  packaging:["正在校验配套 BIN 并生成安装 ZIP…","Verifying the BIN files and building the installer ZIP…"],
   checking:["正在校验原厂文件…","Checking the original firmware…"],
   readError:["无法读取文件，请重新选择原厂 DAT。","Could not read the file. Select the original DAT again."],
   building:["正在生成并校验固件…","Building and verifying firmware…"],
-  ready:["固件已生成。如果下载未开始，请点下方按钮手动保存。若在微信内仍无法保存，请用系统浏览器打开此页并重新选择原厂 DAT。","Firmware is ready. If the download did not start, use the save button below. If saving fails in an in-app browser, reopen this page in your system browser and select the original DAT again."],
+  ready:["安装 ZIP 已生成。如果下载未开始，请点下方按钮手动保存。若在微信内仍无法保存，请用系统浏览器打开此页并重新选择原厂 DAT。","The installer ZIP is ready. If the download did not start, use the save button below. If saving fails in an in-app browser, reopen this page in your system browser and select the original DAT again."],
   retry:["转换失败，请检查网络后重试。","Build failed. Check your connection and retry."]
 };
 const translated = document.querySelectorAll("[data-en]");
@@ -41,26 +44,21 @@ function render() {
   setState(state);
   const target = release ? release.version + " · " + release.region :
     releases.map(item => item.region + " " + item.version).join(" / ");
-  const sharedCard = releases.length === 2 && releases[0].version === releases[1].version;
-  for (const [index, id] of ["digital-card", "digital-card-other"].entries()) {
-    const item = index === 0 && release ? release : releases[index];
-    if (!item) continue;
-    const link = el(id);
-    const zip = "IC-705-Digital-Decode-" + item.version + ".zip";
-    link.href = "converter/" + zip;
-    link.download = zip;
-    link.textContent = lang === "en" ? "Download digital voice files · DMR / YSF / P25" : "下载数字语音包 · DMR / YSF / P25";
-    link.title = zip;
-    link.hidden = index === 1 && (sharedCard || Boolean(release));
+  const pack = releases.find(item => item.region === el("sd-region").value);
+  if (pack) {
+    const files = [pack.filename, ...pack.bins.map(file => file.name)];
+    el("sd-tree").textContent = ["IC-705/", ...files.map((name, i) =>
+      (i === files.length - 1 ? "└── " : "├── ") + name)].join("\n");
   }
   el("version").textContent = failed ? (lang === "en" ? "Unavailable" : "不可用") :
     target || (lang === "en" ? "Select a file" : "请选择底包");
-  const name = release?.filename;
+  document.dispatchEvent(new CustomEvent("ic705-release",{detail:{version:release?.version||releases[0]?.version,region:release?.region}}));
+  const name = release?.archive;
   el("sd-path").hidden = !name;
   if (name) {
     el("save").download = name;
     el("save").textContent = lang === "en" ? "Save " + name + " ↓" : "手动保存 " + name + " ↓";
-    el("output-path").textContent = "IC-705/" + name;
+    el("output-path").textContent = "IC-705/";
   }
   if (!notes) return;
   el("features").replaceChildren(...notes.features[lang].map(line => node("li", line)));
@@ -87,78 +85,9 @@ for (const code of ["zh","en"]) el(code).onclick = () => {
   render();
 };
 render();
+el("sd-region").addEventListener("change", render);
 
-const demos = {
-  ftx: {file: "ftx-v181", label: "FT8 / FT4", duration: 11400},
-  aprs: {file: "aprs-v160", label: "APRS", duration: 16050},
-  sstv: {file: "sstv-v170", label: "SSTV", duration: 6800},
-  radio: {file: "radio-v160", label: "CW / SSTV", duration: 27100},
-  digital: {file: "digital-voice-v160", label: "DMR / YSF / P25", duration: 11200}
-};
-const demoKeys = Object.keys(demos);
-const demoToggle = el("demo-toggle");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let demoIndex = 0, demoPlaying = !reducedMotion.matches, demoVisible = true, demoTimer;
-let demoImageVersion = 0, demoFade;
-async function updateDemoScreen(src, label) {
-  const version = ++demoImageVersion;
-  const screen = el("demo-screen");
-  if (screen.getAttribute("src") === src) return;
-  const incoming = new Image();
-  incoming.src = src;
-  try { await incoming.decode(); } catch { return; }
-  if (version !== demoImageVersion) return;
-  demoFade?.cancel();
-  document.querySelector(".demo-outgoing")?.remove();
-  const animate = !reducedMotion.matches && demoVisible && !document.hidden && screen.complete;
-  const previous = animate ? screen.cloneNode() : null;
-  if (previous) {
-    previous.removeAttribute("id");
-    previous.className = "demo-outgoing";
-    previous.alt = "";
-    previous.setAttribute("aria-hidden", "true");
-    screen.before(previous);
-  }
-  screen.src = src;
-  screen.alt = label + " · IC-705";
-  if (previous) {
-    const fade = screen.animate([{opacity: 0}, {opacity: 1}], {
-      duration: 500,
-      easing: "cubic-bezier(.25, 1, .5, 1)"
-    });
-    demoFade = fade;
-    fade.finished.then(() => {
-      previous.remove();
-      if (demoFade === fade) demoFade = null;
-    }, () => previous.remove());
-  }
-}
-function showDemo() {
-  clearTimeout(demoTimer);
-  const current = demos[demoKeys[demoIndex]];
-  const play = demoPlaying && demoVisible && !document.hidden;
-  demoToggle.dataset.playing = String(demoPlaying);
-  demoToggle.setAttribute("aria-label", demoPlaying ? "暂停演示 / Pause demo" : "播放演示 / Play demo");
-  el("demo-play").hidden = demoPlaying;
-  el("demo-stop").hidden = !demoPlaying;
-  const src = "images/" + current.file + (play ? ".gif" : "-cover.png");
-  updateDemoScreen(src, current.label);
-  for (const button of document.querySelectorAll("[data-demo]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.demo === demoKeys[demoIndex]));
-  }
-  if (play) demoTimer = setTimeout(() => {
-    demoIndex = (demoIndex + 1) % demoKeys.length;
-    showDemo();
-  }, current.duration);
-}
-demoToggle.onclick = () => { demoPlaying = !demoPlaying; showDemo(); };
-for (const button of document.querySelectorAll("[data-demo]")) {
-  button.onclick = () => { demoIndex = demoKeys.indexOf(button.dataset.demo); showDemo(); };
-}
-document.addEventListener("visibilitychange", showDemo);
-reducedMotion.addEventListener("change", () => { demoPlaying = !reducedMotion.matches; showDemo(); });
-new IntersectionObserver(([entry]) => { demoVisible = entry.isIntersecting; showDemo(); }, {threshold: 0.1}).observe(el("demo-screen"));
-showDemo();
+initNativeDemos();
 
 el("theme-toggle").onclick = () => {
   const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -256,6 +185,7 @@ source.onchange = async () => {
     const hash = await sha256(await file.arrayBuffer());
     if (file !== source.files[0]) return;
     release = releases.find(r => r.stock === hash && r.size === file.size);
+    if (release) el("sd-region").value = release.region;
     build.disabled = !release;
     setState(release ? "" : "wrongBase");
     render();
@@ -282,7 +212,14 @@ build.onclick = async () => {
     if (delta.length !== bytes.length) throw new Error("badOutput");
     for (let i = 0; i < bytes.length; i++) bytes[i] ^= delta[i];
     if (await sha256(bytes) !== release.target) throw new Error("badOutput");
-    downloadUrl = URL.createObjectURL(new Blob([bytes], {type: "application/octet-stream"}));
+    setState("packaging");
+    const bins = await Promise.all(release.bins.map(async file => {
+      const response = await get("converter/" + file.asset);
+      const content = new Uint8Array(await response.arrayBuffer());
+      if (await sha256(content) !== file.sha256) throw new Error("badOutput");
+      return {name: "IC-705/" + file.name, bytes: content};
+    }));
+    downloadUrl = URL.createObjectURL(installZip([{name: "IC-705/" + release.filename, bytes}, ...bins]));
     save.href = downloadUrl;
     save.hidden = false;
     setState("ready");
@@ -296,12 +233,23 @@ build.onclick = async () => {
 
 try {
   if (!globalThis.DecompressionStream || !globalThis.crypto?.subtle) throw new Error("unsupported");
-  for (const [manifest, region] of [["latest.json", "J140"], ["e140.json", "E140"]]) {
-    const item = await (await get("converter/" + manifest)).json();
-    if (![item.stock, item.target, item.patchHash].every(s => /^[0-9a-f]{64}$/.test(s)) ||
-        item.patch !== item.patchHash + ".xor.gz" || !Number.isSafeInteger(item.size) ||
-        item.size <= 0 || !/^v\d+\.\d+\.\d+$/.test(item.version)) throw new Error("loadError");
-    releases.push({...item, region, filename: "705" + region + "V" + item.version.slice(1).replaceAll(".", "-") + ".dat"});
+  const bundles = await (await get("converter/install-bundles.json")).json();
+  const hash = /^[a-f0-9]{64}$/;
+  if (!Array.isArray(bundles) || bundles.length !== 2 ||
+      new Set(bundles.map(item => item.region)).size !== 2) throw new Error("loadError");
+  for (const item of bundles) {
+    if (!["J140","E140"].includes(item.region) ||
+        ![item.stock, item.target, item.patchHash].every(value => hash.test(value)) ||
+        item.patch !== item.patchHash + ".xor.bin" || !Number.isSafeInteger(item.size) || item.size <= 0 ||
+        !/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(item.version) ||
+        item.filename !== "705" + item.region + "V" + item.version.slice(1).replaceAll(".", "-") + ".dat" ||
+        item.filename.length > 27 ||
+        item.archive !== "IC-705-" + item.region + "-" + item.version + "-Install.zip" ||
+        !Array.isArray(item.bins) || item.bins.length !== 4 ||
+        new Set(item.bins.map(file => file.name)).size !== item.bins.length ||
+        !item.bins.every(file => /^[A-Z0-9]{1,8}\.BIN$/.test(file.name) && hash.test(file.sha256) &&
+          file.asset === file.sha256.slice(0, 16) + "-" + file.name)) throw new Error("loadError");
+    releases.push(item);
   }
   notes = await (await get("converter/release-notes.json")).json();
   render();
