@@ -1,5 +1,8 @@
 # IC-705 项目接续记录
 
+**2026-12-10 · v1.9.0 · J140 / E140 正式发布。** 发布提交 [0aa2a96](https://github.com/BI1BIF/IC-705-Firmware/commit/0aa2a96c34d5b060db00f1be7a4ecea0aa739767)。两区正式 DAT、A/B 和 SSTV 行为已验收，公网生成的安装 ZIP 逐项匹配最终 DAT 与四个 BIN。浏览器内多选 PBF 转图、Agent 提示词、草桥地图／iGate 首屏、Ko-fi 主入口和微信独立赞赏及爱心通过公网回放；23 个获准前端文件、原始二维码与发行包均验证摘要。未发布桌面转换器或私测包。 [正式转换页](https://bi1bif.github.io/IC-705-Firmware/) · [v1.9.0 Release](https://github.com/BI1BIF/IC-705-Firmware/releases/tag/v1.9.0) · [版本／两区摘要及验收边界](RELEASE_V1_9_0.md) · [地图流程](IC705_MAPS.md)。
+
+
 ## 待发布清单
 
 当前尚无已登记的待发布项。功能会话就绪后在此登记。
