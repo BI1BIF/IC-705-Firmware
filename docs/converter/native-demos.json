@@ -1,7 +1,7 @@
 {
-  "version": "v1.9.1",
+  "version": "v1.9.2",
   "region": "J140",
-  "dat_sha256": "6f9caf7e9a06543cdb14270b36b5ac079a9c030eb3bc30cc096ca913e7441382",
+  "capture_dat_sha256": "6f9caf7e9a06543cdb14270b36b5ac079a9c030eb3bc30cc096ca913e7441382",
   "preferred_ft_language": "en",
   "features": {
     "ftx": [

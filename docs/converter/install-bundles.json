@@ -1,13 +1,13 @@
 [
   {
     "region": "J140",
-    "version": "v1.9.1",
+    "version": "v1.9.2",
     "size": 12259086,
     "stock": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
-    "target": "6f9caf7e9a06543cdb14270b36b5ac079a9c030eb3bc30cc096ca913e7441382",
-    "patch": "ebf7f57eb7b2c56d3d63d02d99dd9f74507c4f9a12ce022581be444d6442f112.xor.bin",
-    "patchHash": "ebf7f57eb7b2c56d3d63d02d99dd9f74507c4f9a12ce022581be444d6442f112",
-    "filename": "705J140V1-9-1.dat",
+    "target": "f4e30276a9236a455d5d9f2cdd375b01ce0842f3d6abc5918987eef0166ab67c",
+    "patch": "dc57366965e006e6feb1a21ed35dd4ba3c3b241a43e01b1723863cd8958d6c36.xor.bin",
+    "patchHash": "dc57366965e006e6feb1a21ed35dd4ba3c3b241a43e01b1723863cd8958d6c36",
+    "filename": "705J140V1-9-2.dat",
     "bins": [
       {
         "name": "DVRX123.BIN",
@@ -25,22 +25,22 @@
         "sha256": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77"
       },
       {
-        "name": "ACJ130.BIN",
-        "asset": "0da98109c8f13a10-ACJ130.BIN",
-        "sha256": "0da98109c8f13a107ce800038a9b32344f98f4b0b0dd5c5b92da7f5ae49384bc"
+        "name": "ACJ210.BIN",
+        "asset": "e48c7fb4dd780f37-ACJ210.BIN",
+        "sha256": "e48c7fb4dd780f3773311ce4bde346030c721eb53fde3c4e68e781d74e5df896"
       }
     ],
-    "archive": "IC-705-J140-v1.9.1-Install.zip"
+    "archive": "IC-705-J140-v1.9.2-Install.zip"
   },
   {
     "region": "E140",
-    "version": "v1.9.1",
+    "version": "v1.9.2",
     "size": 12279020,
     "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-    "target": "93f9c6814456c086559e536a1491ab11652f6fbf925b54179341ecfafea44890",
-    "patch": "21fedb22e3c29ffc8263bb3cc410449e13d645b19e536f465d8cd454e58e8725.xor.bin",
-    "patchHash": "21fedb22e3c29ffc8263bb3cc410449e13d645b19e536f465d8cd454e58e8725",
-    "filename": "705E140V1-9-1.dat",
+    "target": "394f7f67daac154b8c3211521a821c61b8e14bcc22e7b3e3134eb3555e29543b",
+    "patch": "bca950a6c7481c6466b7a151ac5bbf030fb60b4706a379e6feaa98967cb0213b.xor.bin",
+    "patchHash": "bca950a6c7481c6466b7a151ac5bbf030fb60b4706a379e6feaa98967cb0213b",
+    "filename": "705E140V1-9-2.dat",
     "bins": [
       {
         "name": "DV123.BIN",
@@ -58,11 +58,11 @@
         "sha256": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445"
       },
       {
-        "name": "ACE130.BIN",
-        "asset": "62ab7b813d093b69-ACE130.BIN",
-        "sha256": "62ab7b813d093b69a2dc8ed90ab41f38492168d2ba84fc68bc21076f6105e548"
+        "name": "ACE210.BIN",
+        "asset": "4eab1dddefcbdbd1-ACE210.BIN",
+        "sha256": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439"
       }
     ],
-    "archive": "IC-705-E140-v1.9.1-Install.zip"
+    "archive": "IC-705-E140-v1.9.2-Install.zip"
   }
 ]

@@ -20,6 +20,22 @@ extern void *sd_app_acars_take(void);
 extern unsigned sd_app_taken_epoch;
 static unsigned card_epoch,draw_attempt,quick_pending,quick_parent;
 static unsigned card_current(void) { return sd_app_card_ready() && card_epoch==sd_app_epoch(); }
+#ifdef ENTRY_START
+static unsigned function_page_open(void)
+{
+    return *(volatile uint8_t *)0x204bab5d==3 && *(volatile uint8_t *)0x203e8500==1 &&
+           !*(volatile uint16_t *)0x203e1a28;
+}
+
+/* A verified touch can complete after SD I/O, once its key sample is gone. */
+static __attribute__((noinline, section(".acars_pending_start"))) void
+finish_function_start(uint8_t *image)
+{
+    if (card_current() && function_page_open() && acars_airband_am() &&
+        ((unsigned (*)(void))(image+ENTRY_START))())
+        *(volatile uint8_t *)0x203806f7 |= 0x40;
+}
+#endif
 static __attribute__((noinline)) void cache_image(uint32_t *out)
 {
     for (uintptr_t p=(uintptr_t)out;p<(uintptr_t)out+ACARS_COPY_BYTES;p+=32)
@@ -157,6 +173,10 @@ unsigned acars_gate_poll(unsigned r0,unsigned r1,unsigned r2,unsigned r3)
 {
     unsigned result=acars_stock_poll(r0,r1,r2,r3);
 #ifdef ACARS_SD
+    extern unsigned sd_acars_start_pending;
+#ifdef ENTRY_START
+    if (sd_acars_start_pending && !function_page_open()) sd_acars_start_pending=0;
+#endif
     void *raw=sd_app_acars_take();
     if(raw) {
         uint32_t *out=(void *)((((uintptr_t)raw+31)&~31u)+32);
@@ -170,8 +190,11 @@ unsigned acars_gate_poll(unsigned r0,unsigned r1,unsigned r2,unsigned r3)
             extern void stock_chooser_close(void);
             stock_chooser_close();acars_gate_quick(1,quick_parent);
         }
-        extern unsigned sd_acars_start_pending;
+#ifdef ENTRY_START
+        if(sd_acars_start_pending) finish_function_start((uint8_t *)out);
+#else
         if(sd_acars_start_pending && card_current()) acars_gate_function_action(39);
+#endif
         sd_acars_start_pending=quick_pending=0;
     }
 #endif

@@ -1,7 +1,7 @@
 # IC-705 固件 · IC-705 Firmware
 
 
-**v1.9.1 · 2026-12-10 · 日版 J140 / 欧／美版 E140**
+**v1.9.2 · 2026-12-10 · 日版 J140 / 欧／美版 E140**
 
 **APRS 地图和 iGate 为试验功能。APRS maps and iGate are experimental features.**
 
@@ -9,16 +9,16 @@ BI1BIF 的非官方 IC-705 固件补丁。两区均支持 FT8／FT4、APRS 离�
 
 Unofficial IC-705 firmware patches for Japan J140 and Europe/US E140. Both regions support FT8/FT4, offline APRS maps and iGate, SSTV RX/TX history, CW, ACARS, digital-voice reception and long-POWER A/B slot switching.
 
-**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_9_1.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
+**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_9_2.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
 
-使用对应地区的 Icom **1.40 原厂 DAT** 转换，不能把旧补丁 DAT 当作输入。电台已安装原厂 1.41 或我们的 v1.8.1，网页输入仍为原厂 1.40。转换后下载包含 DAT 和四个配套 BIN 的安装 ZIP，解压到 TF 卡根目录，将 `IC-705` 与原目录合并；不要只替换 DAT。保留旧槽所需的原有 BIN、图片及日志。
+使用对应地区的 Icom **1.40 原厂 DAT** 转换，不能把旧补丁 DAT 当作输入。电台已安装原厂 1.41 或旧版补丁，网页输入仍为原厂 1.40。转换后下载包含 DAT 和四个配套 BIN 的安装 ZIP，解压到 TF 卡根目录，将 `IC-705` 与原目录合并；不要只替换 DAT。保留旧槽所需的原有 BIN、图片及日志。
 
-Use the matching original Icom **1.40 DAT**, not a previously patched DAT, including when the radio runs Icom 1.41 or our v1.8.1. The converter produces one installer ZIP with the DAT and four matching regional BIN files. Extract it to the card root and merge `IC-705/`; update the complete package. Keep resources used by the old slot.
+Use the matching original Icom **1.40 DAT**, not a previously patched DAT, including when the radio runs Icom 1.41 or an earlier project patch. The converter produces one installer ZIP with the DAT and four matching regional BIN files. Extract it to the card root and merge `IC-705/`; update the complete package. Keep resources used by the old slot.
 
 | 地区 / Radio region | 固件 / DAT | 配套 BIN / Matching BIN files |
 |---|---|---|
-| J140 | `IC-705/705J140V1-9-1.dat` | `FTJ130.BIN`, `ACJ130.BIN`, `ISNJ194.BIN`, `DVRX123.BIN` |
-| E140 | `IC-705/705E140V1-9-1.dat` | `FTE130.BIN`, `ACE130.BIN`, `ISNE194.BIN`, `DV123.BIN` |
+| J140 | `IC-705/705J140V1-9-2.dat` | `FTJ130.BIN`, `ACJ210.BIN`, `ISNJ194.BIN`, `DVRX123.BIN` |
+| E140 | `IC-705/705E140V1-9-2.dat` | `FTE130.BIN`, `ACE210.BIN`, `ISNE194.BIN`, `DV123.BIN` |
 
 BIN 均放在 `IC-705/`。地图单独转换，解压后将同包 `ATLAS.IDX`、`OVERVIEW.MAP` 及所有详情 MAP 保存在 `IC-705/MAPS/`。固件与地图均可在网页本地转换，无需安装桌面工具；地图支持多选 PBF、实时进度和一个区域合包。
 
@@ -28,7 +28,7 @@ The page also offers independent Chinese/English AI Agent prompts. Native Caoqia
 
 Place all BIN files in `IC-705/`. Maps are separate: keep the same atlas ZIP's `ATLAS.IDX`, `OVERVIEW.MAP` and all detail MAP files in `IC-705/MAPS/`. Firmware and multi-PBF map conversion both run locally in the webpage, with progress and one atlas ZIP. No desktop map tool is required.
 
-[下载补丁和源码 · Downloads](https://github.com/BI1BIF/IC-705-Firmware/releases/tag/v1.9.1) · [本次源码 · Release source](docs/converter/IC-705-v1.9.1-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
+[历史发行 · Previous releases](https://github.com/BI1BIF/IC-705-Firmware/releases) · [本次源码 · Release source](docs/converter/IC-705-v1.9.2-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
 
 ## 补丁使用与分发 · Patch use and distribution
 
@@ -48,7 +48,7 @@ This project’s IC-705 patches are available free of charge on the project webs
 | APRS | 普通 FM 下支持 1200 波特收发、台站和接收记录、双向短消息、手动及自动信标。通过 GPS → GPS TX Mode → APRS 选择仅接收或收发。 | In FM, use 1200-baud APRS RX/TX, station and packet lists, two-way messages and manual or automatic beacons. Select RX Only or RX & TX under GPS → GPS TX Mode → APRS. |
 | 数字语音接收 / Digital voice RX | 数字语音接收：支持明文 DMR、YSF（C4FM）和常规 P25 Phase 1。通过 MODE 的 DV 键循环切换，需保留安装 ZIP 中对应地区的数字语音 BIN。 | Digital voice reception covers clear DMR, YSF (C4FM) and conventional P25 Phase 1. Cycle through them with the MODE menu’s DV key. Keep the matching digital-voice BIN from the installation ZIP in IC-705/. |
 
-[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#sd-files) · [v1.9.1 安装 ZIP · Installation ZIP](https://bi1bif.github.io/IC-705-Firmware/#converter) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
+[安装说明 · Installation guide](https://bi1bif.github.io/IC-705-Firmware/#sd-files) · [v1.9.2 安装 ZIP · Installation ZIP](https://bi1bif.github.io/IC-705-Firmware/#converter) · [数字语音源码与许可 · Digital voice sources and licenses](docs/converter/digital-voice-source.zip)
 
 **23 种收发模式 / 23 RX and TX modes**
 
@@ -63,6 +63,20 @@ Operators have tested CW and SSTV on hardware with TX3. All 23 TX4 modes passed 
 补丁统一使用 **v主版本.功能版本.修订号**。重大升级递增第一位，新增功能递增第二位，修复递增第三位。日版 J140 和欧／美版 E140 的同一次更新共用一个版本号。
 
 Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixes increment the first, second and third numbers respectively. Regional builds of the same release share a version.
+
+**2026-12-10 · v1.9.2 · J140 / E140**
+
+修复｜航空波段 AM 下，FUNCTION 第 2 页点击 ACARS 可能卡死。SD 卡还在加载时，点一次即可在加载完成后启动。
+
+修复｜普通 FM 守听频率与 APRS 绑定频率不同时，地图和 iGate 文件可能反复读卡。
+
+升级｜请复制安装 ZIP 内的 DAT 和四个配套 BIN。保留旧槽依赖的 BIN。
+
+Fixed — A possible freeze when tapping ACARS on FUNCTION page 2 in airband AM. If the SD module is still loading, one tap now starts ACARS when it is ready.
+
+Fixed — Repeated SD card access by the APRS map and iGate module while monitoring an FM frequency other than the one assigned to APRS.
+
+Upgrade — Copy the DAT and all four matching BIN files from the installation ZIP. Keep the BIN files used by the other slot.
 
 **2026-12-10 · v1.9.1 · J140 / E140**
 

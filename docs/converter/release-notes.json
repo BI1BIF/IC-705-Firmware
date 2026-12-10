@@ -33,6 +33,16 @@
   },
   "history": [
     {
+      "version": "v1.9.2",
+      "date": "2026-12-10",
+      "regions": [
+        "J140",
+        "E140"
+      ],
+      "zh": "修复｜航空波段 AM 下，FUNCTION 第 2 页点击 ACARS 可能卡死。SD 卡还在加载时，点一次即可在加载完成后启动。\n\n修复｜普通 FM 守听频率与 APRS 绑定频率不同时，地图和 iGate 文件可能反复读卡。\n\n升级｜请复制安装 ZIP 内的 DAT 和四个配套 BIN。保留旧槽依赖的 BIN。",
+      "en": "Fixed — A possible freeze when tapping ACARS on FUNCTION page 2 in airband AM. If the SD module is still loading, one tap now starts ACARS when it is ready.\n\nFixed — Repeated SD card access by the APRS map and iGate module while monitoring an FM frequency other than the one assigned to APRS.\n\nUpgrade — Copy the DAT and all four matching BIN files from the installation ZIP. Keep the BIN files used by the other slot."
+    },
+    {
       "version": "v1.9.1",
       "date": "2026-12-10",
       "regions": [

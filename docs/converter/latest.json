@@ -1,12 +1,12 @@
 {
   "region": "J140",
-  "version": "v1.9.1",
+  "version": "v1.9.2",
   "size": 12259086,
   "stock": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
-  "target": "6f9caf7e9a06543cdb14270b36b5ac079a9c030eb3bc30cc096ca913e7441382",
-  "patch": "ebf7f57eb7b2c56d3d63d02d99dd9f74507c4f9a12ce022581be444d6442f112.xor.bin",
-  "patchHash": "ebf7f57eb7b2c56d3d63d02d99dd9f74507c4f9a12ce022581be444d6442f112",
-  "filename": "705J140V1-9-1.dat",
+  "target": "f4e30276a9236a455d5d9f2cdd375b01ce0842f3d6abc5918987eef0166ab67c",
+  "patch": "dc57366965e006e6feb1a21ed35dd4ba3c3b241a43e01b1723863cd8958d6c36.xor.bin",
+  "patchHash": "dc57366965e006e6feb1a21ed35dd4ba3c3b241a43e01b1723863cd8958d6c36",
+  "filename": "705J140V1-9-2.dat",
   "bins": [
     {
       "name": "DVRX123.BIN",
@@ -24,12 +24,12 @@
       "sha256": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77"
     },
     {
-      "name": "ACJ130.BIN",
-      "asset": "0da98109c8f13a10-ACJ130.BIN",
-      "sha256": "0da98109c8f13a107ce800038a9b32344f98f4b0b0dd5c5b92da7f5ae49384bc"
+      "name": "ACJ210.BIN",
+      "asset": "e48c7fb4dd780f37-ACJ210.BIN",
+      "sha256": "e48c7fb4dd780f3773311ce4bde346030c721eb53fde3c4e68e781d74e5df896"
     }
   ],
-  "archive": "IC-705-J140-v1.9.1-Install.zip",
+  "archive": "IC-705-J140-v1.9.2-Install.zip",
   "notes": {
     "features": {
       "zh": [
@@ -64,6 +64,16 @@
       ]
     },
     "history": [
+      {
+        "version": "v1.9.2",
+        "date": "2026-12-10",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "修复｜航空波段 AM 下，FUNCTION 第 2 页点击 ACARS 可能卡死。SD 卡还在加载时，点一次即可在加载完成后启动。\n\n修复｜普通 FM 守听频率与 APRS 绑定频率不同时，地图和 iGate 文件可能反复读卡。\n\n升级｜请复制安装 ZIP 内的 DAT 和四个配套 BIN。保留旧槽依赖的 BIN。",
+        "en": "Fixed — A possible freeze when tapping ACARS on FUNCTION page 2 in airband AM. If the SD module is still loading, one tap now starts ACARS when it is ready.\n\nFixed — Repeated SD card access by the APRS map and iGate module while monitoring an FM frequency other than the one assigned to APRS.\n\nUpgrade — Copy the DAT and all four matching BIN files from the installation ZIP. Keep the BIN files used by the other slot."
+      },
       {
         "version": "v1.9.1",
         "date": "2026-12-10",

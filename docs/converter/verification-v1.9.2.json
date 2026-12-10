@@ -1,0 +1,51 @@
+{
+  "version": "v1.9.2",
+  "date": "2026-12-10",
+  "regions": {
+    "J": {
+      "dat_sha256": "f4e30276a9236a455d5d9f2cdd375b01ce0842f3d6abc5918987eef0166ab67c",
+      "filename": "705J140V1-9-2.dat",
+      "install_zip": "IC-705-J140-v1.9.2-Install.zip",
+      "install_zip_sha256": "1d34ddb0896f7b046be8702ab1255919d19b2dc9515783db1e7a87c4c96aa319",
+      "matching_bins": {
+        "DVRX123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNJ194.BIN": "9b408bf627b1fc0740778f067780cb8efe7d1096ea748cc54157f83691935b11",
+        "FTJ130.BIN": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77",
+        "ACJ210.BIN": "e48c7fb4dd780f3773311ce4bde346030c721eb53fde3c4e68e781d74e5df896"
+      },
+      "upgrade_sources": [
+        "v1.9.1",
+        "beta v1.9.10"
+      ],
+      "verified_ab_slots": 2,
+      "preserved_factory_font_sectors": 59,
+      "fm_sd_opens_before_after": [
+        120,
+        1
+      ]
+    },
+    "E": {
+      "dat_sha256": "394f7f67daac154b8c3211521a821c61b8e14bcc22e7b3e3134eb3555e29543b",
+      "filename": "705E140V1-9-2.dat",
+      "install_zip": "IC-705-E140-v1.9.2-Install.zip",
+      "install_zip_sha256": "0bd98983749b505121eec7e403b48da2693d2852a5bea112066bdfc2bfb7ff2b",
+      "matching_bins": {
+        "DV123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNE194.BIN": "33bfbf47f1a16e324856a7abfb79e0615fc1d253a580205749c04881d6d32464",
+        "FTE130.BIN": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445",
+        "ACE210.BIN": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439"
+      },
+      "upgrade_sources": [
+        "v1.9.1",
+        "beta v1.9.10"
+      ],
+      "verified_ab_slots": 2,
+      "preserved_factory_font_sectors": 59,
+      "fm_sd_opens_before_after": [
+        120,
+        1
+      ]
+    }
+  },
+  "validation": "Emulated radio and local browser. Physical card, LCD timing and over-the-air reception remain field checks."
+}
