@@ -36,15 +36,14 @@ const city = setupPlacePicker(placeControls);
 const mapLanguage = form.elements.language;
 const labelFile = form.elements['garmin-labels'];
 const readyMap = document.querySelector('[data-ready-map]');
-const readyDownload = readyMap.querySelector('[data-download-url]');
-
-function updateReadyDownload() {
-  readyDownload.disabled = !readyMap.querySelector('input:checked');
+if (readyMap) {
+  const download = readyMap.querySelector('[data-download-url]');
+  const update = () => { download.disabled = !readyMap.querySelector('input:checked'); };
+  readyMap.addEventListener('change', update);
+  download.addEventListener('click', () => location.assign(download.dataset.downloadUrl));
+  window.addEventListener('pageshow', update);
+  update();
 }
-
-readyMap.addEventListener('change', updateReadyDownload);
-readyDownload.addEventListener('click', () => location.assign(readyDownload.dataset.downloadUrl));
-window.addEventListener('pageshow', updateReadyDownload);
 
 function render() {
   if (conversionPaused) stage = 'paused';
@@ -190,4 +189,3 @@ if (initialSource) {
 } else {
   render();
 }
-updateReadyDownload();
