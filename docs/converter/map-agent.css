@@ -1,6 +1,7 @@
 .map-method{border-top:1px solid var(--border);padding:17px 0 18px}
 .map-method h4{margin:0 0 8px;font-size:1.12rem}
 .map-method p{max-width:70ch;margin:0 0 12px}
+.map-file-tree{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 14px;border:1px solid var(--border,var(--line));border-radius:6px}
 .map-language{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .map-language select,#map-agent-prompt{min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
 #map-agent-prompt{width:100%}
@@ -8,6 +9,7 @@
 .map-format legend{margin-bottom:7px;font-weight:650}
 .map-format label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .map-format input{accent-color:var(--accent)}
+.map-recommendation{padding:0 5px;border:1px solid currentColor;border-radius:4px;color:var(--accent);font-size:.8em;white-space:nowrap}
 .map-method .map-detail,.tool .map-detail,#map-browser-form .map-detail{margin:14px 0 12px}
 .map-detail legend{font-weight:650}
 .map-detail .map-place-picker{margin:7px 0}

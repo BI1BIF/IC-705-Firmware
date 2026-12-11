@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>IC-705 APRS 地图转换</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="../converter/map-agent.css?v=193-pbf">
+  <link rel="stylesheet" href="../converter/map-agent.css?v=193-tf">
   <script src="app.js?v=193-pbf" type="module"></script>
   <script type="module" src="../converter/map-agent.js?v=193-e"></script>
 </head>
@@ -31,10 +31,10 @@
         <p id="file-limit" class="muted" data-en="Select one or more PBF files. The ZIP includes the actual map coverage.">可选多个 PBF。ZIP 内附实际覆盖范围。</p>
       <fieldset class="map-format">
         <legend data-en="Output format">转换格式</legend>
-        <label><input type="radio" name="map-output" value="pbf" checked> <span data-en="High-detail raster">高细节栅格</span></label>
-        <label><input type="radio" name="map-output" value="vector"> <span data-en="Smooth vector">流畅矢量</span></label>
+        <label><input type="radio" name="map-output" value="pbf"> <span data-en="High-detail raster">高细节栅格</span></label>
+        <label><input type="radio" name="map-output" value="vector" checked> <span data-en="Smooth vector">流畅矢量</span> <strong class="map-recommendation" data-en="Recommended">推荐</strong></label>
       </fieldset>
-      <p class="resource-note" data-en="J140 v1.9.3 and E140 v1.9.3 support both map formats. Earlier E140 builds use compatible raster.">日版 J140 v1.9.3 和欧／美版 E140 v1.9.3 均支持两种地图。欧／美版旧固件请选择兼容栅格。</p>
+      <p class="resource-note" data-en="Smooth vector is recommended on J140 and E140 v1.9.3 for smoother panning and zooming. Choose high-detail raster on older firmware.">日版 J140 和欧／美版 E140 的 v1.9.3 均推荐流畅矢量，平移和缩放更流畅。旧固件请选择高细节栅格。</p>
       <div class="map-language">
         <label class="label" for="map-language" data-en="Map labels">地图地名</label>
         <select id="map-language" name="language"><option value="local" data-en="Local names">当地名称</option>
@@ -73,6 +73,31 @@
     </details>
   </form>
 </section>
+  <section class="map-method" aria-labelledby="map-tf-title">
+    <h4 id="map-tf-title" data-en="Install the map ZIP on the TF card">将地图 ZIP 解压到 TF 卡</h4>
+    <p data-en="Extract the ZIP to the root of the TF card and merge the IC-705 folder.">将 ZIP 解压到 TF 卡根目录，并合并 IC-705 文件夹。</p>
+    <div data-map-format="pbf" hidden>
+      <p><strong data-en="High-detail raster layout">高细节栅格目录</strong></p>
+      <pre class="map-file-tree">TF/
+├── IC-705/
+│   └── MAPS/
+│       ├── ATLAS.IDX
+│       ├── OVERVIEW.MAP
+│       └── MAP01.MAP
+└── README.txt</pre>
+      <p data-en="Keep the index, overview and all detail MAP files from this ZIP together. A multi-area ZIP may also contain MAP02.MAP and later files.">请一起保留同一个 ZIP 的索引、概览和所有详情 MAP 文件。多区包还可能包含 MAP02.MAP 等文件。</p>
+    </div>
+    <div data-map-format="vector">
+      <p><strong data-en="Smooth vector layout">流畅矢量目录</strong></p>
+      <pre class="map-file-tree">TF/
+├── IC-705/
+│   └── MAPS/
+│       └── BJVEC.MAP
+└── README.txt</pre>
+      <p data-en="Use one BJVEC.MAP in IC-705/MAPS/. Existing raster maps can share this folder.">IC-705/MAPS/ 中放一份 BJVEC.MAP，同目录可以保留原来的栅格地图。</p>
+    </div>
+    <p data-en="Back up the existing MAPS folder before replacing map files. On the radio, open QUICK → APRS MAP.">替换地图文件前先备份原 MAPS 文件夹。装好后在电台打开 QUICK → APRS MAP。</p>
+  </section>
     <footer>
       <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames · CC BY 4.0</a>
       <span data-en="The browser processes your file locally.">在浏览器本地处理文件。</span>

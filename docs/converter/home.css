@@ -260,4 +260,3 @@ summary { cursor: pointer; }
 #map-detail-focus{margin:8px 0 12px}
 #map-detail-focus summary{cursor:pointer}
 #map-detail-focus .map-bounds{grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px}
-.map-file-tree{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 14px;border:1px solid var(--border);border-radius:6px}
