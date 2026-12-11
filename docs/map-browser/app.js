@@ -1,13 +1,15 @@
 import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=191';
+import {setupPlacePicker} from './places.js?v=1';
 const embedded = Boolean(document.getElementById('map-browser-form'));
 const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
 const translated = embedded ? [] : Array.from(document.querySelectorAll('[data-en]'));
 for (const element of translated) element.dataset.zh = element.textContent;
 const ui = {
   empty: ['尚未选择文件', 'No file selected'],
-  coordinates: ['请同时填写经纬度，或将两项都留空。', 'Fill in both coordinates or leave them blank.'],
   browser: ['当前浏览器缺少本地转图所需功能。', 'This browser is missing the APIs required for map conversion.'],
   pbf: ['请选择 1–32 个有效的 .osm.pbf 文件。', 'Choose 1–32 valid .osm.pbf files.'],
+  garmin: ['请选择一个 Garmin .zip 或 .img 文件。', 'Choose one Garmin .zip or .img file.'],
+  unpack: ['正在解压佳明地图', 'Unpacking Garmin map'],
   survey: ['正在查找选区和城市中心', 'Finding map areas and city centers'],
   nodes: ['正在读取地图节点', 'Reading map nodes'], roads: ['正在读取道路和水系', 'Reading roads and waterways'],
   draw: ['正在生成地图和地名', 'Building map tiles and place names'],
@@ -18,23 +20,49 @@ const ui = {
 };
 let english = new URLSearchParams(location.search).get('lang') === 'en';
 let worker, url;
+let cancelling = false;
+let chosenLanguage = false;
 let stage = '';
 let fault = '';
 let percent = 0;
 let fileNumber = 0;
 const form = byId('form');
 const input = byId('pbf');
+const pickers = [...document.querySelectorAll('[name="map-source"]')];
+const source = () => pickers.find(control => control.checked)?.value ?? 'pbf';
+const placeControls = document.querySelector('[data-place-picker]');
+const city = setupPlacePicker(placeControls);
+const mapLanguage = form.elements.language;
+const labelFile = form.elements['garmin-labels'];
 
 function render() {
   if (conversionPaused) stage = 'paused';
   if (embedded) {
     english = document.documentElement.lang === 'en';
   } else {
-    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    const locale = english ? 'en' : 'zh-CN';
+    if (document.documentElement.lang !== locale) document.documentElement.lang = locale;
     for (const element of translated) element.textContent = element.dataset[english ? 'en' : 'zh'];
     byId('language').textContent = english ? '中文' : 'English';
   }
   const running = Boolean(worker);
+  const garmin = source() === 'garmin';
+  const defaultLanguage = english ? 'en' : 'zh';
+  if (!chosenLanguage && mapLanguage.value !== defaultLanguage) {
+    mapLanguage.value = defaultLanguage;
+    mapLanguage.dispatchEvent(new Event('map-language-change'));
+  }
+  for (const node of document.querySelectorAll('[data-map-format]')) node.hidden = node.dataset.mapFormat !== source();
+  for (const control of pickers) control.disabled = running;
+  mapLanguage.disabled = running;
+  placeControls.inert = running;
+  input.accept = garmin ? '.zip,.img' : '.pbf';
+  input.multiple = !garmin;
+  byId('pick').textContent = garmin ? (english ? 'Choose Garmin ZIP or IMG' : '选择佳明 ZIP 或 IMG')
+    : (english ? 'Choose PBF files' : '选择 PBF 文件');
+  byId('file-limit').textContent = garmin
+    ? (english ? 'One Garmin file per conversion. A large ZIP may need several GB of temporary browser storage. You can extract the IMG first.' : '一次选择一个佳明文件。大型 ZIP 可能需要数 GB 的浏览器临时空间，也可先解压后选择 IMG。')
+    : (english ? 'Choose one or more PBF extracts. The ZIP includes a report of the map coverage.' : '可选多个 PBF。转换后的 ZIP 会附上实际覆盖范围。');
   const summary = byId('file-summary');
   const count = input.files.length;
   summary.textContent = count > 1 ? (english ? `${count} files selected` : `已选 ${count} 个文件`)
@@ -44,6 +72,7 @@ function render() {
   byId('start').hidden = running || Boolean(url);
   byId('start').disabled = conversionPaused || !input.files.length;
   byId('cancel').hidden = !running;
+  byId('cancel').disabled = cancelling;
   byId('download').hidden = !url;
   byId('card-tip').hidden = !url;
   byId('result').hidden = !stage;
@@ -58,6 +87,7 @@ function render() {
 function finish() {
   worker?.terminate();
   worker = undefined;
+  cancelling = false;
   render();
 }
 
@@ -67,42 +97,69 @@ if (embedded) {
   byId('language').onclick = () => { english = !english; render(); };
 }
 byId('pick').onclick = () => input.click();
-byId('cancel').onclick = () => { stage = 'cancelled'; finish(); };
-byId('options').onchange = () => {
+byId('cancel').onclick = () => {
+  stage = 'cancelled';
+  if (source() === 'garmin') {
+    cancelling = true;
+    worker.postMessage({cancel:true});
+    render();
+  } else finish();
+};
+function resetResult() {
   if (url) URL.revokeObjectURL(url);
   url = undefined;
   stage = fault = '';
   render();
-};
+}
+byId('options').onchange = event => { if (event.target !== mapLanguage) resetResult(); };
+mapLanguage.addEventListener('change', () => {
+  chosenLanguage = true;
+  resetResult();
+  mapLanguage.dispatchEvent(new Event('map-language-change'));
+});
+for (const control of pickers) control.addEventListener('change', () => {
+  input.value = '';
+  labelFile.value = '';
+  resetResult();
+});
+document.addEventListener('map-city-change', () => { if (!worker) resetResult(); });
 
 form.onsubmit = (event) => {
   event.preventDefault();
   if (conversionPaused) return render();
   if (worker) return;
+  if (!city.validate()) return;
   const files = Array.from(input.files);
-  const data = new FormData(form);
-  const longitude = data.get('longitude');
-  const latitude = data.get('latitude');
-  stage = !files.length || files.length > 32 || files.some(file => !/\.pbf$/i.test(file.name)) ? 'pbf' : '';
-  if (Boolean(longitude) !== Boolean(latitude)) stage = 'coordinates';
+  const format = source();
+  const isGarmin = format === 'garmin';
+  stage = isGarmin ? (files.length === 1 && /\.(zip|img)$/i.test(files[0].name) ? '' : 'garmin')
+    : (!files.length || files.length > 32 || files.some(file => !/\.pbf$/i.test(file.name)) ? 'pbf' : '');
   if (!(globalThis.Worker && globalThis.OffscreenCanvas && globalThis.DecompressionStream && globalThis.CompressionStream)) stage = 'browser';
   fault = '';
   if (stage) return render();
   percent = 0;
   fileNumber = 1;
-  stage = 'survey';
-  worker = new Worker(new URL('./worker.js?v=7-density1', import.meta.url), {type: 'module'});
+  stage = isGarmin ? 'unpack' : 'survey';
+  worker = new Worker(new URL('./worker.js?v=8-garmin', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
+    if (cancelling && !data.cancelled && !data.zip && !data.error) return;
+    if (cancelling || data.cancelled) return finish();
     if (data.zip) {
       url = URL.createObjectURL(data.zip);
       byId('download').href = url;
+      byId('download').download = isGarmin ? 'IC-705-Garmin-Map.zip' : 'IC-705-APRS-Maps.zip';
       stage = 'done';
       percent = 100;
       form.dispatchEvent(new CustomEvent('atlas-ready', {detail: data.evidence}));
       finish();
     } else if (data.error) {
       stage = 'error';
-      fault = data.code === 'density' ? 'density' : data.error;
+      const errors = {
+        'Choose a city for this country or regional Garmin map':'此佳明源图范围较大，请选择一个城市。',
+        'The selected city is outside this Garmin map':'所选城市不在这份佳明地图内。',
+        'No supported Garmin road or water lines were found near the selected area':'这份源图在所选区域附近没有可用的道路或水系线条。',
+      };
+      fault = data.code === 'density' ? 'density' : (!english && errors[data.error]) || data.error;
       finish();
     } else {
       ({stage, percent, fileNumber} = data);
@@ -110,7 +167,8 @@ form.onsubmit = (event) => {
     }
   };
   worker.onerror = ({message}) => { stage = 'error'; fault = message; finish(); };
-  worker.postMessage({files, center: longitude ? [Number(longitude), Number(latitude)] : null, language: data.get('language')});
+  worker.postMessage({files,format,center:city.selection?.point ?? null,language:mapLanguage.value,
+    labelFile:isGarmin ? labelFile.files[0] : undefined});
   render();
 };
 

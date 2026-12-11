@@ -1,11 +1,20 @@
 .map-method{border-top:1px solid var(--border);padding:17px 0 18px}
 .map-method h4{margin:0 0 8px;font-size:1.12rem}
 .map-method p{max-width:70ch;margin:0 0 12px}
-.map-agent-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(114px,1fr);gap:12px;max-width:520px}
-.map-agent-fields label{display:grid;gap:6px;font-weight:650}
-.map-agent-fields input,.map-agent-fields select,#map-agent-prompt{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
-.map-agent-fields input,.map-agent-fields select{min-height:40px}
-#map-agent-example{margin-top:7px}
+.map-language{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.map-language select,#map-agent-prompt{min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
+#map-agent-prompt{width:100%}
+.map-format{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;padding:0;border:0}
+.map-format legend{margin-bottom:7px;font-weight:650}
+.map-format label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.map-format input{accent-color:var(--accent)}
+.map-place-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin:12px 0}
+.map-place-picker label{display:grid;align-content:start;gap:5px;font-weight:650}
+.map-place-picker input,.map-place-picker select{width:100%;min-width:0;min-height:40px;padding:6px 8px;border:1px solid var(--border,var(--line));border-radius:6px;background:var(--surface);color:var(--text,var(--ink));font:inherit}
+.map-place-picker [data-place-status]{grid-column:1/-1}
+.map-place-picker [data-place-status]:empty{display:none}
+[data-map-format][hidden]{display:none!important}
+[data-map-format="garmin"] input[type="file"]{display:block;max-width:100%;margin:8px 0}
 .map-agent-copy{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
 .map-guide .map-agent-copy .primary{background:var(--accent);color:var(--accent-text);border-color:transparent;font-size:.95rem;padding:9px 16px}
 .map-agent-copy #map-agent-status{font-size:.88rem;color:var(--muted)}
@@ -24,12 +33,9 @@
 #map-browser-form select{min-height:36px;padding:4px 10px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--text);font:inherit}
 #map-browser-form details{margin:12px 0}
 #map-browser-form summary{width:fit-content;cursor:pointer}
-#map-browser-form .coordinates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
-#map-browser-form .coordinates label{display:grid;gap:4px}
-#map-browser-form .coordinates input{width:100%;min-width:0}
 #map-browser-form .result{margin:10px 0;font-size:.9rem}
 #map-browser-form .result[data-state=error]{color:var(--warn)}
 #map-browser-progress{width:100%;accent-color:var(--accent)}
 #map-browser-form .primary{min-height:40px;padding:9px 16px;background:var(--accent);color:var(--accent-text);border-color:transparent;font-size:.95rem}
 #map-browser-form button:disabled{opacity:.55;cursor:default}
-@media(max-width:480px){.map-agent-fields{grid-template-columns:1fr}}
+@media(max-width:480px){.map-place-picker{grid-template-columns:1fr}}

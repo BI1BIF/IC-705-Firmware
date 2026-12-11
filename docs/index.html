@@ -12,9 +12,9 @@
   <script type="module" src="converter/app.js?v=192"></script>
   <script type="module" src="converter/support.js?v=3"></script>
   <link rel="stylesheet" href="converter/support-dialog.css?v=2">
-  <link rel="stylesheet" href="converter/map-agent.css?v=2">
-  <script type="module" src="converter/map-agent.js?v=9"></script>
-  <script type="module" src="map-browser/app.js?v=192-density1"></script>
+  <link rel="stylesheet" href="converter/map-agent.css?v=4-garmin">
+  <script type="module" src="converter/map-agent.js?v=10-garmin"></script>
+  <script type="module" src="map-browser/app.js?v=193-garmin"></script>
 
 
 
@@ -113,15 +113,32 @@
 
 <section id="map-convert" class="map-workflow" aria-labelledby="map-convert-title">
   <h3 id="map-convert-title" data-en="Convert a map for the IC-705">转换 IC-705 离线地图</h3>
+<fieldset class="map-format">
+      <legend data-en="Map type">地图类型</legend>
+      <label><input type="radio" name="map-source" value="pbf" checked> <span data-en="Classic map · richer visuals">旧版地图 · 画面细节更丰富</span></label>
+      <label><input type="radio" name="map-source" value="garmin"> <span data-en="Garmin map · lighter and smoother">佳明地图 · 轻量、缩放平移更流畅</span></label>
+    </fieldset>
+    <p class="resource-note" data-en="Public v1.9.2 uses the classic map. Japanese test firmware v1.9.26 supports both. Garmin map support on the Europe/USA build is pending validation.">公开版 v1.9.2 使用旧版地图。日版测试固件 v1.9.26 支持两种格式。欧／美版佳明地图支持仍待验证。</p>
+  <div class="map-place-picker" data-place-picker>
+      <label><span data-en="Country or region">国家或地区</span><select name="map-country" disabled></select></label>
+      <label><span data-en="Province or state">省份或州</span><select name="map-region" disabled></select></label>
+      <label><span data-en="City (optional)">城市（可选）</span><input name="map-city" list="map-cities-public" autocomplete="off" disabled><datalist id="map-cities-public"></datalist></label>
+      <span class="muted" data-place-status role="status"></span>
+    </div>
+  <p class="resource-note" data-en="The city sets the center for the finest detail. Without a city, a classic map uses an automatic center, up to Z15. A selected city can add nearby Z16. Garmin conversion uses the selected city to limit the area.">选城市可在该市附近生成 Z16。旧版留空会从源图自动选中心，局部最高 Z15。佳明地图按所选城市裁出周边区域。</p>
+  <p class="resource-note"><span data-en="City directory">城市目录</span> · <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames · CC BY 4.0</a></p>
+        <div class="map-language">
+          <label class="label" for="map-browser-map-language" data-en="Map labels">地图地名</label>
+          <select id="map-browser-map-language" name="language" form="map-browser-form">
+            <option value="local" data-en="Local names">当地名称</option>
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+          </select>
+        </div>
 <section class="map-method" id="map-agent" aria-labelledby="map-agent-title">
   <h4 id="map-agent-title" data-en="Use an AI Agent">交给 AI Agent</h4>
   <p data-en="Fill in the area and map language, then copy the prompt into an AI Agent that can download files, run commands and return a ZIP.">填好地区和地图语言，复制到能下载文件、运行命令并交付 ZIP 的 AI Agent。</p>
   <form id="map-agent-form">
-    <div class="map-agent-fields">
-      <label for="map-agent-area"><span data-en="Map area">地图地区</span><input id="map-agent-area" type="text" maxlength="240" aria-describedby="map-agent-example" required></label>
-      <label for="map-agent-language"><span data-en="Map language">地图语言</span><select id="map-agent-language"><option value="zh">中文</option><option value="en">English</option></select></label>
-    </div>
-    <p class="resource-note" id="map-agent-example" data-en="Enter a city and country, or latitude and longitude. Separate multiple regions with semicolons.">可填城市及国家，或先纬度后经度。多个地区可用分号分开。</p>
     <div class="map-agent-copy"><button class="primary" type="submit" data-en="Copy Agent prompt">复制 Agent 提示词</button><span id="map-agent-status" role="status"></span></div>
     <details id="map-agent-preview">
       <summary data-en="Preview the prompt">查看提示词</summary>
@@ -131,11 +148,16 @@
 </section>
 <section class="map-method" id="map-manual" aria-labelledby="map-manual-title">
   <h4 id="map-manual-title" data-en="Download and convert yourself">自行下载并转换</h4>
+<div data-map-format="garmin" hidden>
+    <p data-en="Choose the Garmin download for your region. Upload its ZIP or classic IMG. The vector package covers one area at a time. Choose a city for large files.">在下载站选择所在地区的 Garmin 地图，将 ZIP 或经典 IMG 导入。一次转换一个矢量选区，源文件范围较大时请选择城市。</p>
+    <div class="map-source-actions"><a href="https://garmin.opentopomap.org/#asia" target="_blank" rel="noopener noreferrer" data-en="OpenTopoMap Garmin downloads ↗">OpenTopoMap 佳明地图下载 ↗</a></div>
+  </div>
+<div data-map-format="pbf">
 <div class="map-source-actions" aria-label="地图源数据 / Map sources">
   <a href="#china-map-downloads" data-en="China province downloads">中国省级地图下载</a>
   <a href="https://download.geofabrik.de/" target="_blank" rel="noopener noreferrer" data-en="World map downloads ↗">世界地图下载 ↗</a>
 </div>
-<p data-en="Download the .osm.pbf files you need, then select them below. For world maps, choose a country or region in Geofabrik.">先下载所需的 .osm.pbf，再到下方选择文件转换。世界地图请在 Geofabrik 选择国家或地区。</p>
+<p data-en="Download one or more .osm.pbf files. Classic maps have richer image detail and may pan and zoom more slowly.">先下载所需的 .osm.pbf，再到下方选择文件转换。旧版地图细节丰富，平移和缩放可能稍慢。</p>
 <details class="map-directory" id="china-map-downloads">
   <summary data-en="34 provincial-level regions">34 个省级地区</summary>
   <ul class="map-region-directory"><li><a href="https://pan.qzyun.net/f/zXaGSw/beijing-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Beijing">北京</span><small>PBF</small></a></li>
@@ -174,6 +196,7 @@
 <li><a href="https://download.geofabrik.de/asia/taiwan/taiwan-latest.osm.pbf" target="_blank" rel="noopener noreferrer"><span data-en="Taiwan, China">中国台湾</span><small>PBF</small></a></li></ul>
   <p class="resource-note" data-en="Sources are OSM.Asia and Geofabrik (Hong Kong and Taiwan).">源数据来自 OSM.Asia，以及 Geofabrik 的中国香港、中国台湾下载。</p>
 </details>
+</div>
   <form id="map-browser-form">
       <fieldset id="map-browser-options">
         <legend class="visually-hidden" data-en="Map settings">地图设置</legend>
@@ -184,22 +207,10 @@
           <span id="map-browser-file-summary" aria-live="polite"></span>
         </div>
         <p id="map-browser-file-limit" class="muted" data-en="Choose one or more PBF extracts. Z9–Z10 cover each extract’s area, and progressively finer tiles cover the main city. The ZIP includes a coverage report.">可选多个 PBF。各选区铺满 Z9–Z10，主要城市周边逐级生成更细的地图。ZIP 内附实际覆盖范围。</p>
-        <div class="setting">
-          <label class="label" for="map-browser-map-language" data-en="Map labels">地图地名</label>
-          <select id="map-browser-map-language" name="language">
-            <option value="local" data-en="Local names">当地名称</option>
-            <option value="zh">中文</option>
-            <option value="en">English</option>
-          </select>
+        <div data-map-format="garmin" hidden>
+          <label class="label"><span data-en="Optional PBF for street names">补充街道名的 PBF（可选）</span> <input name="garmin-labels" type="file" accept=".pbf"></label>
+          <p class="resource-note" data-en="Garmin downloads may contain romanized names. Chinese adds available Chinese place names. A PBF for the same area can also add Chinese street names.">佳明源图可能只有罗马字地名。选中文可补充已有中文地名，如需中文街道名，可加选同一区域的 PBF。</p>
         </div>
-        <details>
-          <summary data-en="Map center (optional)">地图中心（可选）</summary>
-          <div class="coordinates">
-            <label><span data-en="Longitude">经度</span><input name="longitude" type="number" min="-180" max="179.999999" step="any"></label>
-            <label><span data-en="Latitude">纬度</span><input name="latitude" type="number" min="-85.05112878" max="85.05112878" step="any"></label>
-          </div>
-          <p class="muted" data-en="Leave both fields blank for automatic city selection and detail up to Z15. A specified center can reach Z16 in its immediate area.">留空会自动选主要城市，局部详情最高 Z15。填写坐标可在指定位置附近生成 Z16。</p>
-        </details>
       </fieldset>
       <section class="result" id="map-browser-result" hidden>
         <div class="progress-line"><span id="map-browser-status" role="status"></span><span id="map-browser-percentage" aria-hidden="true"></span></div>
@@ -213,14 +224,15 @@
 </section>
   <section class="map-method" aria-labelledby="map-tf-title">
     <h4 id="map-tf-title" data-en="Install the ZIP on the TF card">将 ZIP 解压到 TF 卡</h4>
-      <p data-en="Extract the ZIP to the root of the card. The ZIP already includes ATLAS.IDX. Keep it together with all the MAP files. Firmware v1.9.2 uses the index to select a map by location.">将 ZIP 解压到 TF 卡根目录。包内已带 ATLAS.IDX，请和所有 MAP 文件一起保留。v1.9.2 用索引按位置选择地图。</p>
+      <p data-en="Extract the ZIP to the root of the card. For the classic map, keep the included ATLAS.IDX and its MAP files together. Firmware v1.9.2 uses the index to select a map by location.">将 ZIP 解压到 TF 卡根目录。旧版地图请保留包内的 ATLAS.IDX 和配套 MAP 文件。公开版 v1.9.2 用索引按位置选择地图。</p>
+      <p data-en="On firmware with Garmin map support, put BJVEC.MAP in IC-705/MAPS/. Keep one Garmin map there at a time. The classic files can share the folder.">支持佳明地图的固件从 IC-705/MAPS/ 读取 BJVEC.MAP。目录内一次放一份矢量地图，可同时保留旧版地图文件。</p>
       <pre class="map-file-tree">TF/
 └── IC-705/
     └── MAPS/
         ├── ATLAS.IDX
         ├── OVERVIEW.MAP
         └── *.MAP</pre>
-      <p data-en="If the card already has ATLAS.IDX, back up its MAPS folder before installing another atlas. Each ZIP has its own index. Open QUICK → APRS MAP on the radio.">如果卡里已经有 ATLAS.IDX，换地图包前先备份 MAPS 文件夹。每个 ZIP 都有自己的索引。装好后在电台打开 QUICK → APRS MAP。</p>
+      <p data-en="If the card already has ATLAS.IDX, back up its MAPS folder before installing another atlas. Each classic-map ZIP has its own index. Open QUICK → APRS MAP on the radio.">如果卡里已经有 ATLAS.IDX，换地图包前先备份 MAPS 文件夹。每个旧版地图 ZIP 都有自己的索引。装好后在电台打开 QUICK → APRS MAP。</p>
   </section>
   <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a></p>
 </section>

@@ -154,7 +154,7 @@ function mapTiles(canvas, width, height) {
   return output;
 }
 
-function bitmap(ctx, name) {
+export function bitmap(ctx, name) {
   while (name.length > 1 && ctx.measureText(name).width > 75) name = name.replace(/.\u2026?$/u, '…');
   const masks = new Uint8Array(280);
   for (const stroke of [true, false]) {

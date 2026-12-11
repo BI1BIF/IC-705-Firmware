@@ -1,13 +1,71 @@
 import {MapDensityError} from './node-references.js?v=1';
 import {readBounds, readMap, unproject, within} from './osm.js?v=6';
-import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=7-density1';
+import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=8-garmin';
 import {atlasEntry, atlasZip} from './zip.js?v=4';
+import {unpackGarmin} from './garmin-archive.js?v=1';
+import {openGarminImg} from './garmin-img.js?v=1';
+import {buildGarminVector} from './garmin-vector.js?v=1';
 
 const tfPath = 'IC-705/MAPS/';
 const coordinates = (x, y) => unproject([x, y]).map(number => number.toFixed(5)).join(', ');
 const area = ([w, s, e, n]) => (e - w) * (n - s);
 
-self.onmessage = async ({data: {files, center, language}}) => {
+let activeGarmin;
+
+async function convertGarmin({files:[file], center, language, labelFile}) {
+  const controller = new AbortController();
+  const {signal} = controller;
+  activeGarmin = controller;
+  const start = performance.now();
+  let lastPercent = -1;
+  const notify = (stage, value) => {
+    const [min,max] = {unpack:[0,24],survey:[24,40],nodes:[40,49],roads:[49,59],draw:[60,96],zip:[96,99]}[stage];
+    const percent = Math.floor(min+(max-min)*value);
+    if (percent <= lastPercent) return;
+    lastPercent = percent;
+    self.postMessage({stage,percent,fileNumber:1});
+  };
+  try {
+    const result = await unpackGarmin(file,signal,value=>notify('unpack',value), async image => {
+      notify('survey',0);
+      const source = await openGarminImg(image,signal);
+      let labels;
+      if (labelFile) {
+        let highWater = 0;
+        labels = await readMap(labelFile, center, language, (stage,value)=>{
+          highWater = Math.max(highWater,value*.12);
+          notify('survey',highWater);
+          signal.throwIfAborted();
+        }, []);
+      }
+      return buildGarminVector(source,center,language,labels,notify,signal);
+    });
+    signal.throwIfAborted();
+    notify('zip',.3);
+    const {map, details, coverage, center: resolvedCenter} = result;
+    const readme = new Blob([`IC-705 APRS Garmin vector map\nSource: ${file.name} · https://garmin.opentopomap.org/\nLanguage: ${language}\nCenter (longitude, latitude): ${resolvedCenter.join(', ')}\n` +
+      details.map(({zoom,bounds,roads,omitted})=>`Z${zoom}: ${bounds.map(v=>v.toFixed(5)).join(', ')} · ${roads} line commands · ${omitted} commands omitted for strip limits`).join('\n') +
+      '\n\nExtract to the TF card root. Firmware must support BJVEC.MAP (tested with Japanese beta v1.9.26). Keep the legacy ATLAS.IDX and its map files for use outside vector coverage.\n' +
+      'Map geometry: OpenTopoMap (CC BY-NC-SA 4.0), based on © OpenStreetMap contributors (ODbL) and SRTM.\nCity names: GeoNames (CC BY 4.0), https://www.geonames.org/\nOSM attribution: https://www.openstreetmap.org/copyright\n']);
+    const entries = await Promise.all([atlasEntry(tfPath+'BJVEC.MAP',map),atlasEntry('README.txt',readme)]);
+    signal.throwIfAborted();
+    const zip = atlasZip(entries);
+    self.postMessage({zip,percent:100,evidence:{format:'garmin',source:file.name,inputBytes:file.size,
+      outputBytes:zip.size, mapBytes:map.size,center:resolvedCenter,coverage,levels:details,seconds:(performance.now()-start)/1000}});
+  } catch (error) {
+    if (signal.aborted) self.postMessage({cancelled:true});
+    else self.postMessage({error:error.message,code:error instanceof MapDensityError ? 'density' : undefined});
+  } finally {
+    activeGarmin = undefined;
+  }
+}
+
+self.onmessage = ({data}) => {
+  if (data.cancel) return activeGarmin?.abort();
+  return data.format === 'garmin' ? convertGarmin(data) : convertPbf(data);
+};
+
+async function convertPbf({files, center, language}) {
   const start = performance.now();
   const stages = {parsed: 0, drawn: 0, compressed: 0};
   const regions = [];
@@ -95,4 +153,4 @@ self.onmessage = async ({data: {files, center, language}}) => {
   } catch (error) {
     self.postMessage({error: error.message, code: error instanceof MapDensityError ? 'density' : undefined});
   }
-};
+}

@@ -6,7 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>IC-705 APRS 地图转换</title>
   <link rel="stylesheet" href="style.css">
-  <script src="app.js?v=192-density1" type="module"></script>
+  <link rel="stylesheet" href="../converter/map-agent.css?v=4-garmin">
+  <script src="app.js?v=193-garmin" type="module"></script>
 </head>
 <body>
   <main class="tool">
@@ -16,6 +17,24 @@
     </header>
     <h1 data-en="APRS map converter">APRS 地图转换</h1>
     <p class="muted" data-en="APRS maps and iGate are experimental features and remain under active refinement.">APRS 地图和 iGate 为试验功能，仍在持续优化。</p>
+    <fieldset class="map-format">
+      <legend data-en="Map type">地图类型</legend>
+      <label><input type="radio" name="map-source" value="pbf" checked> <span data-en="Classic map · richer visuals">旧版地图 · 画面细节更丰富</span></label>
+      <label><input type="radio" name="map-source" value="garmin"> <span data-en="Garmin map · lighter and smoother">佳明地图 · 轻量、缩放平移更流畅</span></label>
+    </fieldset>
+    <p class="resource-note" data-en="Public v1.9.2 uses the classic map. Japanese test firmware v1.9.26 supports both. Garmin map support on the Europe/USA build is pending validation.">公开版 v1.9.2 使用旧版地图。日版测试固件 v1.9.26 支持两种格式。欧／美版佳明地图支持仍待验证。</p>
+    <div data-map-format="garmin" hidden>
+    <p data-en="Choose the Garmin download for your region. Upload its ZIP or classic IMG. The vector package covers one area at a time. Choose a city for large files.">在下载站选择所在地区的 Garmin 地图，将 ZIP 或经典 IMG 导入。一次转换一个矢量选区，源文件范围较大时请选择城市。</p>
+    <div class="map-source-actions"><a href="https://garmin.opentopomap.org/#asia" target="_blank" rel="noopener noreferrer" data-en="OpenTopoMap Garmin downloads ↗">OpenTopoMap 佳明地图下载 ↗</a></div>
+  </div>
+    <p class="map-source-actions" data-map-format="pbf"><a href="../#china-map-downloads" data-en="China province downloads">中国省级地图下载</a> <a href="https://download.geofabrik.de/" target="_blank" rel="noopener noreferrer" data-en="World map downloads ↗">世界地图下载 ↗</a></p>
+    <div class="map-place-picker" data-place-picker>
+      <label><span data-en="Country or region">国家或地区</span><select name="map-country" disabled></select></label>
+      <label><span data-en="Province or state">省份或州</span><select name="map-region" disabled></select></label>
+      <label><span data-en="City (optional)">城市（可选）</span><input name="map-city" list="map-cities-standalone" autocomplete="off" disabled><datalist id="map-cities-standalone"></datalist></label>
+      <span class="muted" data-place-status role="status"></span>
+    </div>
+    <p class="resource-note" data-en="The city sets the center for the finest detail. Without a city, a classic map uses an automatic center, up to Z15. A selected city can add nearby Z16. Garmin conversion uses the selected city to limit the area.">选城市可在该市附近生成 Z16。旧版留空会从源图自动选中心，局部最高 Z15。佳明地图按所选城市裁出周边区域。</p>
     <form id="form">
       <fieldset id="options">
         <legend class="visually-hidden" data-en="Map settings">地图设置</legend>
@@ -34,14 +53,10 @@
             <option value="en">English</option>
           </select>
         </div>
-        <details>
-          <summary data-en="Map center (optional)">地图中心（可选）</summary>
-          <div class="coordinates">
-            <label><span data-en="Longitude">经度</span><input name="longitude" type="number" min="-180" max="179.999999" step="any"></label>
-            <label><span data-en="Latitude">纬度</span><input name="latitude" type="number" min="-85.05112878" max="85.05112878" step="any"></label>
-          </div>
-          <p class="muted" data-en="Leave both fields blank for automatic city selection and detail up to Z15. A specified center can reach Z16 in its immediate area.">留空会自动选主要城市，局部详情最高 Z15。填写坐标可在指定位置附近生成 Z16。</p>
-        </details>
+        <div data-map-format="garmin" hidden>
+          <label class="label"><span data-en="Optional PBF for street names">补充街道名的 PBF（可选）</span> <input name="garmin-labels" type="file" accept=".pbf"></label>
+          <p class="resource-note" data-en="Garmin downloads may contain romanized names. Chinese adds available Chinese place names. A PBF for the same area can also add Chinese street names.">佳明源图可能只有罗马字地名。选中文可补充已有中文地名，如需中文街道名，可加选同一区域的 PBF。</p>
+        </div>
       </fieldset>
       <section class="result" id="result" hidden>
         <div class="progress-line"><span id="status" role="status"></span><span id="percentage" aria-hidden="true"></span></div>
@@ -53,6 +68,7 @@
       <p id="card-tip" class="muted" hidden data-en="Back up MAPS, then extract the ZIP to the TF card root.">先备份原 MAPS，再将 ZIP 解压到 TF 卡根目录。</p>
     </form>
     <footer>
+      <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames · CC BY 4.0</a>
       <span data-en="The browser processes your file locally.">在浏览器本地处理文件。</span>
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
     </footer>
