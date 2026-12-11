@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>IC-705 APRS 地图转换</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="../converter/map-agent.css?v=193-tf">
+  <link rel="stylesheet" href="../converter/map-agent.css?v=193-tf2">
   <script src="app.js?v=193-pbf" type="module"></script>
   <script type="module" src="../converter/map-agent.js?v=193-e"></script>
 </head>
@@ -32,7 +32,7 @@
       <fieldset class="map-format">
         <legend data-en="Output format">转换格式</legend>
         <label><input type="radio" name="map-output" value="pbf"> <span data-en="High-detail raster">高细节栅格</span></label>
-        <label><input type="radio" name="map-output" value="vector" checked> <span data-en="Smooth vector">流畅矢量</span> <strong class="map-recommendation" data-en="Recommended">推荐</strong></label>
+        <label><input type="radio" name="map-output" value="vector" checked> <span><span data-en="Smooth vector">流畅矢量</span><strong class="map-recommendation" data-en=" (Recommended)">（推荐）</strong></span></label>
       </fieldset>
       <p class="resource-note" data-en="Smooth vector is recommended on J140 and E140 v1.9.3 for smoother panning and zooming. Choose high-detail raster on older firmware.">日版 J140 和欧／美版 E140 的 v1.9.3 均推荐流畅矢量，平移和缩放更流畅。旧固件请选择高细节栅格。</p>
       <div class="map-language">
