@@ -74,6 +74,8 @@ Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixe
 
 修复｜航空 AM 下启用 ACARS 后打开 QUICK 可能卡死，以及 SSTV 历史字样和数字语音模式标识偶发显示异常。
 
+修复｜回复第一条 APRS 短消息后，同一台站再次发来新消息时可继续使用 Reply。TF 卡保存收发历史，重启后可回看。
+
 说明｜日版 J140 更新至 v1.9.3，欧／美版 E140 沿用 v1.9.2。APRS 地图和 APRS-IS 联网为试验功能。升级请复制 DAT 和四个配套 BIN，保留旧槽使用的 BIN。
 
 Added — Fast PBF-derived vector maps for J140 alongside compatible raster maps. Improved place names, station markers, scale and position popups.
@@ -83,6 +85,8 @@ Improved — First map frame, panning and zooming. Wide views prioritize major r
 Fixed — SSTV receive could be unavailable when APRS-IS and maps held the necessary memory. Normal network module loading resumes on leaving SSTV.
 
 Fixed — A possible QUICK menu freeze after enabling ACARS in airband AM, and intermittent SSTV history captions and digital voice mode labels.
+
+Fixed — Reply stays available when the same APRS station sends a new message after your first reply. Received and sent message history is saved to the TF card and can be viewed after restarting.
 
 Note — J140 is updated to v1.9.3. E140 remains on v1.9.2. APRS maps and APRS-IS connectivity are experimental. Copy the DAT and all four matching BIN files and keep files used by the other slot.
 
