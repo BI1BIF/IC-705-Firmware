@@ -18,7 +18,8 @@ const ui = {
   error: ['转换未完成', 'Conversion failed'], cancelled: ['转换已取消', 'Conversion cancelled'],
   paused: [pausedMessage(false), pausedMessage(true)],
 };
-let english = new URLSearchParams(location.search).get('lang') === 'en';
+const params = new URLSearchParams(location.search);
+let english = params.get('lang') === 'en';
 let worker, url;
 let cancelling = false;
 let chosenLanguage = false;
@@ -34,6 +35,16 @@ const placeControls = document.querySelector('[data-place-picker]');
 const city = setupPlacePicker(placeControls);
 const mapLanguage = form.elements.language;
 const labelFile = form.elements['garmin-labels'];
+const readyMap = document.querySelector('[data-ready-map]');
+const readyDownload = readyMap.querySelector('[data-download-url]');
+
+function updateReadyDownload() {
+  readyDownload.disabled = !readyMap.querySelector('input:checked');
+}
+
+readyMap.addEventListener('change', updateReadyDownload);
+readyDownload.addEventListener('click', () => location.assign(readyDownload.dataset.downloadUrl));
+window.addEventListener('pageshow', updateReadyDownload);
 
 function render() {
   if (conversionPaused) stage = 'paused';
@@ -172,4 +183,11 @@ form.onsubmit = (event) => {
   render();
 };
 
-render();
+const initialSource = pickers.find(control => control.value === params.get('map'));
+if (initialSource) {
+  initialSource.checked = true;
+  initialSource.dispatchEvent(new Event('change'));
+} else {
+  render();
+}
+updateReadyDownload();
