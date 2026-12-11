@@ -1,12 +1,12 @@
 {
   "region": "E140",
-  "version": "v1.9.2",
+  "version": "v1.9.3",
   "size": 12279020,
   "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-  "target": "394f7f67daac154b8c3211521a821c61b8e14bcc22e7b3e3134eb3555e29543b",
-  "patch": "bca950a6c7481c6466b7a151ac5bbf030fb60b4706a379e6feaa98967cb0213b.xor.bin",
-  "patchHash": "bca950a6c7481c6466b7a151ac5bbf030fb60b4706a379e6feaa98967cb0213b",
-  "filename": "705E140V1-9-2.dat",
+  "target": "4f666b91ec4a4d28e10dc2b033353be230dddb4973e93f0758ee0de10ecd6b7b",
+  "patch": "5107e9793089adcd08eec8a292686a79387fca31081308f8ed2a37756e6d7e5a.xor.bin",
+  "patchHash": "5107e9793089adcd08eec8a292686a79387fca31081308f8ed2a37756e6d7e5a",
+  "filename": "705E140V1-9-3.dat",
   "bins": [
     {
       "name": "DV123.BIN",
@@ -14,9 +14,9 @@
       "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
     },
     {
-      "name": "ISNE194.BIN",
-      "asset": "33bfbf47f1a16e32-ISNE194.BIN",
-      "sha256": "33bfbf47f1a16e324856a7abfb79e0615fc1d253a580205749c04881d6d32464"
+      "name": "ISNEVEC.BIN",
+      "asset": "6a015bddabed6f89-ISNEVEC.BIN",
+      "sha256": "6a015bddabed6f89b60e50409adc2044698712f464c3fd41d532fd532f1d472c"
     },
     {
       "name": "FTE130.BIN",
@@ -29,7 +29,7 @@
       "sha256": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439"
     }
   ],
-  "archive": "IC-705-E140-v1.9.2-Install.zip",
+  "archive": "IC-705-E140-v1.9.3-Install.zip",
   "notes": {
     "features": {
       "zh": [
@@ -43,9 +43,9 @@
         "日版 J140 和欧／美版 E140 均支持航空波段 AM 的 ACARS 接收、长按 POWER 切换有效启动槽，以及 FT8／FT4 中英文切换。",
         "FT8／FT4 可在操作模式第 2 页开启 DX 标记，突出显示 3,000 公里及以上的距离。",
         "APRS 离线地图：全屏与弹窗小地图，触屏／旋钮缩放和平移，按位置选择区域，街道／地名及 iGate 标记。",
-        "APRS-IS／iGate：WLAN 设置、状态和独立网关信标提醒。",
+        "APRS-IS 联网：通过 WLAN 接收附近台站，开启本站位置上传后可报告本机位置。",
         "SSTV 两区收发历史：回看与放大，RE TX 选图，SEND 才发射。",
-        "APRS 地图和 iGate 为试验功能，仍在持续优化。"
+        "APRS 地图和 APRS-IS 联网为试验功能。日版 J140 v1.9.3 和欧／美版 E140 v1.9.3 均支持流畅矢量及兼容栅格地图。"
       ],
       "en": [
         "CW decoding: read decoded text, speed and waveform on the radio.",
@@ -58,12 +58,22 @@
         "J140 and E140 support airband AM ACARS reception, slot switching by holding POWER at startup, and Chinese or English FT8/FT4 screens.",
         "FT8/FT4 can highlight distances of 3,000 km or more. Enable DX MARKER on operating settings page 2.",
         "Offline APRS maps: full-screen and popup views, touch/dial zoom and pan, regional selection, street/place names and iGate markers.",
-        "APRS-IS/iGate: WLAN settings, status and independent gateway beacon alerts.",
+        "APRS-IS connectivity: receive nearby stations over WLAN and optionally report your own position.",
         "SSTV RX/TX history on both regions: browse and zoom, select with RE TX and transmit with SEND.",
-        "APRS maps and iGate are experimental features and remain under active refinement."
+        "APRS maps and APRS-IS connectivity are experimental. J140 v1.9.3 and E140 v1.9.3 both support smooth vector and compatible raster maps."
       ]
     },
     "history": [
+      {
+        "version": "v1.9.3",
+        "date": "2026-12-11",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "日版 J140 · 2026-12-11\n\n新增｜日版支持 PBF 生成的快速矢量地图，保留兼容栅格地图。加强地名、台站标记、比例尺和位置弹窗显示。\n\n优化｜地图首帧、平移和缩放。远景保留主要道路和地名，减少标签与道路重叠。转换页和 Agent 提示词使用同一套远景规则。\n\n修复｜APRS-IS 与地图占用内存时，SSTV 接收可能提示不可用。退出 SSTV 后恢复网络模块的常规加载。\n\n修复｜航空 AM 下启用 ACARS 后打开 QUICK 可能卡死，以及 SSTV 历史字样和数字语音模式标识偶发显示异常。\n\n修复｜回复第一条 APRS 短消息后，同一台站再次发来新消息时可继续使用 Reply。TF 卡保存收发历史，重启后可回看。\n\n欧／美版 E140 · 2026-12-12\n\n新增｜欧／美版 E140 支持流畅矢量 APRS 离线地图，可以直接使用与日版相同的 BJVEC.MAP。保留兼容栅格地图。\n\n优化｜同步日版的远景道路与地名、全屏平移缩放及台站位置小地图。矢量覆盖之外可使用同卡的兼容栅格。\n\n修复｜APRS-IS 与地图占用内存时，SSTV 接收可能提示不可用。接收启动时按需交还内存，退出后恢复联网模块。\n\n说明｜两区正式版本均为 v1.9.3。APRS 地图和 APRS-IS 联网为试验功能。升级请复制 DAT 和四个匹配 BIN，并保留旧槽使用的 BIN。",
+        "en": "Japan J140 · 2026-12-11\n\nAdded — Fast PBF-derived vector maps for J140 alongside compatible raster maps. Improved place names, station markers, scale and position popups.\n\nImproved — First map frame, panning and zooming. Wide views prioritize major roads and place names to reduce clutter. The web converter and Agent prompt use the same overview rules.\n\nFixed — SSTV receive could be unavailable when APRS-IS and maps held the necessary memory. Normal network module loading resumes on leaving SSTV.\n\nFixed — A possible QUICK menu freeze after enabling ACARS in airband AM, and intermittent SSTV history captions and digital voice mode labels.\n\nFixed — Reply stays available when the same APRS station sends a new message after your first reply. Received and sent message history is saved to the TF card and can be viewed after restarting.\n\nEurope/US E140 · 2026-12-12\n\nAdded — E140 now reads smooth offline APRS vector maps and shares the same BJVEC.MAP as J140. Compatible raster maps remain available.\n\nImproved — Overview roads and place names, full-screen panning and zoom, and the station position inset now follow the J140 map behavior. Raster maps on the same card can cover areas outside the vector map.\n\nFixed — SSTV receive could be unavailable while APRS-IS and maps held the required memory. Memory is released as needed when receive starts, and normal network module loading resumes when SSTV closes.\n\nNote — Both regions are on v1.9.3. APRS maps and APRS-IS connectivity are experimental. Copy the DAT and all four matching BIN files and keep files used by the other slot."
+      },
       {
         "version": "v1.9.2",
         "date": "2026-12-10",

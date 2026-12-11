@@ -34,13 +34,13 @@
   },
   {
     "region": "E140",
-    "version": "v1.9.2",
+    "version": "v1.9.3",
     "size": 12279020,
     "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-    "target": "394f7f67daac154b8c3211521a821c61b8e14bcc22e7b3e3134eb3555e29543b",
-    "patch": "bca950a6c7481c6466b7a151ac5bbf030fb60b4706a379e6feaa98967cb0213b.xor.bin",
-    "patchHash": "bca950a6c7481c6466b7a151ac5bbf030fb60b4706a379e6feaa98967cb0213b",
-    "filename": "705E140V1-9-2.dat",
+    "target": "4f666b91ec4a4d28e10dc2b033353be230dddb4973e93f0758ee0de10ecd6b7b",
+    "patch": "5107e9793089adcd08eec8a292686a79387fca31081308f8ed2a37756e6d7e5a.xor.bin",
+    "patchHash": "5107e9793089adcd08eec8a292686a79387fca31081308f8ed2a37756e6d7e5a",
+    "filename": "705E140V1-9-3.dat",
     "bins": [
       {
         "name": "DV123.BIN",
@@ -48,9 +48,9 @@
         "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
       },
       {
-        "name": "ISNE194.BIN",
-        "asset": "33bfbf47f1a16e32-ISNE194.BIN",
-        "sha256": "33bfbf47f1a16e324856a7abfb79e0615fc1d253a580205749c04881d6d32464"
+        "name": "ISNEVEC.BIN",
+        "asset": "6a015bddabed6f89-ISNEVEC.BIN",
+        "sha256": "6a015bddabed6f89b60e50409adc2044698712f464c3fd41d532fd532f1d472c"
       },
       {
         "name": "FTE130.BIN",
@@ -63,6 +63,6 @@
         "sha256": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439"
       }
     ],
-    "archive": "IC-705-E140-v1.9.2-Install.zip"
+    "archive": "IC-705-E140-v1.9.3-Install.zip"
   }
 ]

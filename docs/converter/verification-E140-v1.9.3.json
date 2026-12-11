@@ -1,0 +1,57 @@
+{
+  "version": "v1.9.3",
+  "date": "2026-12-12",
+  "updated_region": "E140",
+  "regions": {
+    "J": {
+      "version": "v1.9.3",
+      "dat": "b4bec754490ee2e7855c6da50b14a513caa84e218245b74a44796775db009bcd",
+      "filename": "705J140V1-9-3.dat",
+      "archive": "IC-705-J140-v1.9.3-Install.zip",
+      "sha256": "a829d5f815d69a449039e77c05a2f993aba0bebf171ef2293079d81960ea5643",
+      "bins": {
+        "DVRX123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNJG25.BIN": "2aec1ceddd2248c3bc1fef2b188486a9ad6e4962f2a87730b317aae49816cf68",
+        "FTJ130.BIN": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77",
+        "ACJ219.BIN": "c850ee6eb3c1f57ff1e0db8566856b6a4ed9d5f6d8b1035a2e2ab296b21a0f93"
+      }
+    },
+    "E": {
+      "version": "v1.9.3",
+      "dat": "4f666b91ec4a4d28e10dc2b033353be230dddb4973e93f0758ee0de10ecd6b7b",
+      "filename": "705E140V1-9-3.dat",
+      "archive": "IC-705-E140-v1.9.3-Install.zip",
+      "sha256": "745a3559b368b5b7dc5eb79731d5e97f0bccb8ae2704513a16f5cd6428dbd365",
+      "bins": {
+        "DV123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNEVEC.BIN": "6a015bddabed6f89b60e50409adc2044698712f464c3fd41d532fd532f1d472c",
+        "FTE130.BIN": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445",
+        "ACE210.BIN": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439"
+      }
+    }
+  },
+  "formalization": {
+    "version": "v1.9.3",
+    "beta": "1c39f81d693bd1adff1211bcd8c5cd419e56fa0dd351025eb78d23d017a3efe1",
+    "formal": "4f666b91ec4a4d28e10dc2b033353be230dddb4973e93f0758ee0de10ecd6b7b",
+    "application_badge_changed_bytes": 46,
+    "bootstrap": "fe2e93aa95faa9a139d052460d13335041eef94ff48bf22da000d46b72236b6c",
+    "protected_factory_font_sectors": 59,
+    "bins": {
+      "DV123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+      "FTE130.BIN": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445",
+      "ACE210.BIN": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439",
+      "ISNEVEC.BIN": "6a015bddabed6f89b60e50409adc2044698712f464c3fd41d532fd532f1d472c"
+    }
+  },
+  "scope": "Bench verification of the final DAT. No physical E140 radio was tested.",
+  "upgrade_sources": [
+    "public E140 v1.9.2",
+    "E140 beta v1.9.27"
+  ],
+  "verified_slots": 2,
+  "factory_font_sectors": 59,
+  "regression_checks": 17,
+  "sstv_pressure_checks": 8,
+  "map_checks": 7
+}
