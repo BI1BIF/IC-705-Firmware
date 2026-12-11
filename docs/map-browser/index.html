@@ -7,7 +7,7 @@
   <title>IC-705 APRS 地图转换</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../converter/map-agent.css?v=5-ready-maps">
-  <script src="app.js?v=193-ready-maps" type="module"></script>
+  <script src="app.js?v=193-region-maps" type="module"></script>
 </head>
 <body>
   <main class="tool">
@@ -30,13 +30,13 @@
     <p class="map-source-actions" data-map-format="pbf"><a href="../#china-map-downloads" data-en="China province downloads">中国省级地图下载</a> <a href="https://download.geofabrik.de/" target="_blank" rel="noopener noreferrer" data-en="World map downloads ↗">世界地图下载 ↗</a></p>
     <fieldset class="ready-map" data-ready-map data-map-format="garmin" hidden>
       <legend data-en="Download a ready-made map">下载区域成品地图</legend>
-      <p data-en="Select any of these regions to download one Chinese vector map covering Beijing, Tianjin and Hebei.">勾选所需地区，下载覆盖北京、天津、河北的同一份中文矢量地图。</p>
+      <p data-en="Select one region to download its Chinese vector map, or select several to download one combined map for the selected regions.">单选下载该地区的中文矢量地图，多选下载一份对应的合并图。</p>
       <div class="ready-map-regions">
-        <label><input type="checkbox" value="beijing"> <span data-en="Beijing">北京</span></label>
-        <label><input type="checkbox" value="tianjin"> <span data-en="Tianjin">天津</span></label>
-        <label><input type="checkbox" value="hebei"> <span data-en="Hebei">河北</span></label>
+        <label><input type="checkbox" value="1"> <span data-en="Beijing">北京</span></label>
+        <label><input type="checkbox" value="2"> <span data-en="Tianjin">天津</span></label>
+        <label><input type="checkbox" value="4"> <span data-en="Hebei">河北</span></label>
       </div>
-      <button class="primary" type="button" disabled data-download-url="https://github.com/BI1BIF/IC-705-Firmware/releases/download/aprs-maps-20261211/IC-705-JingJinJi-Vector-CN.zip" data-en="Download Jing-Jin-Ji map · 235 MB">下载京津冀地图 · 235 MB</button>
+      <button class="primary" type="button" disabled data-ready-download><span data-en="Download selected map">下载所选地图</span><span data-ready-size aria-live="polite"></span></button>
       <p class="resource-note" data-en="Extract the ZIP to the TF card root. A radio firmware with BJVEC.MAP support is required.">解压到 TF 卡根目录。机身固件需支持 BJVEC.MAP。</p>
     </fieldset>
     <div class="map-place-picker" data-place-picker>

@@ -1,5 +1,6 @@
 import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=191';
 import {setupPlacePicker} from './places.js?v=2';
+import {setupReadyMaps} from './ready-maps.js?v=1';
 const embedded = Boolean(document.getElementById('map-browser-form'));
 const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
 const translated = embedded ? [] : Array.from(document.querySelectorAll('[data-en]'));
@@ -35,15 +36,7 @@ const placeControls = document.querySelector('[data-place-picker]');
 const city = setupPlacePicker(placeControls);
 const mapLanguage = form.elements.language;
 const labelFile = form.elements['garmin-labels'];
-const readyMap = document.querySelector('[data-ready-map]');
-if (readyMap) {
-  const download = readyMap.querySelector('[data-download-url]');
-  const update = () => { download.disabled = !readyMap.querySelector('input:checked'); };
-  readyMap.addEventListener('change', update);
-  download.addEventListener('click', () => location.assign(download.dataset.downloadUrl));
-  window.addEventListener('pageshow', update);
-  update();
-}
+setupReadyMaps(document.querySelector('[data-ready-map]'));
 
 function render() {
   if (conversionPaused) stage = 'paused';
