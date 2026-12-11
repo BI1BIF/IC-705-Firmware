@@ -1,5 +1,5 @@
 import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=191';
-import {setupPlacePicker} from './places.js?v=1';
+import {setupPlacePicker} from './places.js?v=2';
 const embedded = Boolean(document.getElementById('map-browser-form'));
 const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
 const translated = embedded ? [] : Array.from(document.querySelectorAll('[data-en]'));

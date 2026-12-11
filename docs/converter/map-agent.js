@@ -1,5 +1,5 @@
 import {ROAD_COLORS} from '../map-browser/road-palette.js?v=1';
-import {setupPlacePicker} from '../map-browser/places.js?v=1';
+import {setupPlacePicker} from '../map-browser/places.js?v=2';
 
 const byId = id => document.getElementById(id);
 const form = byId('map-agent-form');

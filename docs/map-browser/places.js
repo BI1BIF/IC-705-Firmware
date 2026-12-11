@@ -1,9 +1,11 @@
-const mainChineseRegions = {
+const chineseRegions = {
   1:'安徽', 2:'浙江', 3:'江西', 4:'江苏', 5:'吉林', 6:'青海', 7:'福建', 8:'黑龙江',
   9:'河南', 10:'河北', 11:'湖南', 12:'湖北', 13:'新疆', 14:'西藏', 15:'甘肃', 16:'广西',
   18:'贵州', 19:'辽宁', 20:'内蒙古', 21:'宁夏', 22:'北京', 23:'上海', 24:'山西',
   25:'山东', 26:'陕西', 28:'天津', 29:'云南', 30:'广东', 31:'海南', 32:'四川', 33:'重庆',
+  HK:'香港', MO:'澳门', TW:'台湾',
 };
+const chinaSubregions = {HK:'Hong Kong', MO:'Macao', TW:'Taiwan'};
 
 let catalog;
 const pickers = new WeakMap();
@@ -29,9 +31,11 @@ export function setupPlacePicker(section) {
   const status = section.querySelector('[data-place-status]');
   let data, selected, manualCountry = false;
   const english = () => document.documentElement.lang === 'en';
-  const regionName = (code, admin) => (!english() && code === 'CN' && mainChineseRegions[Number(admin)])
+  const regionName = (code, admin) => (!english() && code === 'CN' && chineseRegions[admin.replace(/^0/, '')])
     || data[code]?.[1][admin] || admin;
   const international = () => new Intl.DisplayNames([english() ? 'en' : 'zh-CN'], {type: 'region'});
+  const countryName = (code, display = international()) =>
+    code === 'CN' ? (english() ? 'China' : '中国') : display.of(code) || data[code][0];
   const changed = () => section.dispatchEvent(new CustomEvent('map-city-change', {bubbles:true}));
   const clean = value => value.trim().normalize('NFKC').toLowerCase();
   const recordNames = row => [...row.slice(1,4), row[3]?.replace(/市$/u,'')].filter(Boolean);
@@ -70,8 +74,8 @@ export function setupPlacePicker(section) {
     const display = international();
     const current = manualCountry ? country.value : english() ? '' : 'CN';
     const previousCity = selected;
-    const entries = Object.keys(data).filter(code => data[code][2].length);
-    const title = code => display.of(code) || data[code][0];
+    const entries = Object.keys(data).filter(code => data[code][2].length && !Object.hasOwn(chinaSubregions, code));
+    const title = code => countryName(code, display);
     entries.sort((a,b) => title(a).localeCompare(title(b), english() ? 'en' : 'zh-CN'));
     country.replaceChildren(new Option(english() ? 'Select country or region' : '选择国家或地区', ''),
       ...entries.map(code => new Option(title(code), code)));
@@ -88,7 +92,14 @@ export function setupPlacePicker(section) {
   const visibility = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     visibility.disconnect();
-    mapPlaces().then(value => { data = value; country.disabled = false; translate(); }).catch(() => {
+    mapPlaces().then(value => {
+      const [name, regions, cityRows] = value.CN;
+      const extraCities = Object.keys(chinaSubregions).flatMap(code =>
+        value[code][2].map(row => [...row.slice(0, 4), code, ...row.slice(5)]));
+      data = {...value, CN:[name, {...regions, ...chinaSubregions}, [...cityRows, ...extraCities]]};
+      country.disabled = false;
+      translate();
+    }).catch(() => {
       status.textContent = english() ? 'City directory unavailable. Refresh the page to retry.' : '城市目录加载失败，刷新后可重试。';
     });
   }, {rootMargin:'700px'});
@@ -97,7 +108,7 @@ export function setupPlacePicker(section) {
     get selection() {
       const code = country.value;
       if (!code) return null;
-      const title = international().of(code) || data[code][0];
+      const title = countryName(code);
       const subdivision = selected?.[4] || region.value;
       return {region: subdivision ? regionName(code, subdivision) : '', country:title, code,
         city:selected ? placeName(selected, english() ? 'en' : 'zh') : '',
