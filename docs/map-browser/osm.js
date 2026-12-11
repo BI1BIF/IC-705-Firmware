@@ -145,7 +145,8 @@ function tags(keys, values, strings) {
 }
 
 
-export async function readMap(file, center, language, notify, smallerRegions) {
+export async function readMap(file, center, language, notify, smallerRegions, countryOverview = false) {
+  if (countryOverview) return readFeatures(file, center, language, notify, smallerRegions, true, true);
   try {
     return await readFeatures(file, center, language, notify, smallerRegions, false);
   } catch (error) {
@@ -154,7 +155,7 @@ export async function readMap(file, center, language, notify, smallerRegions) {
   }
 }
 
-async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince) {
+async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince, countryOverview = false) {
   const nodes = new Map();
   const regionalRefs = new Set();
   const detailRefs = new NodeReferences();
@@ -221,6 +222,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
         }
       };
       const addPlace = (t, point) => {
+        if (countryOverview && !['city','town'].includes(t.place)) return;
         if (places.has(t.place) && (!bounds || within(point, bounds))) {
           const name = label(t);
           if (name) localNames.push({name, point: project(...point), kind: t.place,
@@ -270,6 +272,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
             const water = ['river', 'canal', 'stream'].includes(t.waterway);
             const area = t.natural === 'water' ? '#355665' : t.leisure === 'park' || t.landuse === 'forest' ? '#304137' : '';
             if (!(refs && (rank || water || area))) return;
+            if (countryOverview && rank !== 6 && t.waterway !== 'river') return;
             let id = 0;
             if (phase === 'survey') {
               if (rank >= 4 || t.waterway === 'river' ||
@@ -290,7 +293,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
               for (const point of [...points, undefined]) {
                 if (point) segment.push(point);
                 else {
-                  if (segment.length > 1) paths.push({points: segment, rank: rank || 0, name});
+                if (segment.length > 1) paths.push({points: segment, rank: rank || 0, name, highway:t.highway, waterway:t.waterway});
                   segment = [];
                 }
               }

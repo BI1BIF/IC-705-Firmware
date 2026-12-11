@@ -30,7 +30,7 @@ let percent = 0;
 let fileNumber = 0;
 const form = byId('form');
 const input = byId('pbf');
-const pickers = [...document.querySelectorAll('[name="map-source"]')];
+const pickers = [...document.querySelectorAll('[name="map-output"],[name="map-source"]')];
 const source = () => pickers.find(control => control.checked)?.value ?? 'pbf';
 const placeControls = document.querySelector('[data-place-picker]');
 const city = setupPlacePicker(placeControls);
@@ -80,7 +80,8 @@ function render() {
   byId('card-tip').hidden = !url;
   byId('result').hidden = !stage;
   byId('result').dataset.state = fault ? 'error' : stage;
-  const batch = running && count > 1 && stage !== 'zip' ? ` · ${fileNumber}/${count}` : '';
+  const batch = running && count > 1 && stage !== 'zip' && !(source()==='vector' && stage==='draw')
+    ? ` · ${fileNumber}/${count}` : '';
   byId('status').textContent = stage ? ui[stage][Number(english)] + batch + (fault ? ` · ${fault === 'density' ? ui.density[Number(english)] : fault}` : '') : '';
   byId('percentage').textContent = running ? `${percent}%` : '';
   byId('progress').value = percent;
@@ -121,8 +122,10 @@ mapLanguage.addEventListener('change', () => {
   mapLanguage.dispatchEvent(new Event('map-language-change'));
 });
 for (const control of pickers) control.addEventListener('change', () => {
-  input.value = '';
-  labelFile.value = '';
+  if (control.name === 'map-source') {
+    input.value = '';
+    if (labelFile) labelFile.value = '';
+  }
   resetResult();
 });
 document.addEventListener('map-city-change', () => { if (!worker) resetResult(); });
@@ -143,14 +146,15 @@ form.onsubmit = (event) => {
   percent = 0;
   fileNumber = 1;
   stage = isGarmin ? 'unpack' : 'survey';
-  worker = new Worker(new URL('./worker.js?v=8-garmin', import.meta.url), {type: 'module'});
+  worker = new Worker(new URL('./worker.js?v=193-pbf', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
     if (cancelling && !data.cancelled && !data.zip && !data.error) return;
     if (cancelling || data.cancelled) return finish();
     if (data.zip) {
       url = URL.createObjectURL(data.zip);
       byId('download').href = url;
-      byId('download').download = isGarmin ? 'IC-705-Garmin-Map.zip' : 'IC-705-APRS-Maps.zip';
+      byId('download').download = format === 'vector' ? 'IC-705-APRS-Vector.zip'
+        : isGarmin ? 'IC-705-Garmin-Map.zip' : 'IC-705-APRS-Maps.zip';
       stage = 'done';
       percent = 100;
       form.dispatchEvent(new CustomEvent('atlas-ready', {detail: data.evidence}));
@@ -161,6 +165,10 @@ form.onsubmit = (event) => {
         'Choose a city for this country or regional Garmin map':'此佳明源图范围较大，请选择一个城市。',
         'The selected city is outside this Garmin map':'所选城市不在这份佳明地图内。',
         'No supported Garmin road or water lines were found near the selected area':'这份源图在所选区域附近没有可用的道路或水系线条。',
+        'The selected city is outside the uploaded PBF areas':'所选城市不在上传的地图范围内。',
+        'Map center is outside the known bounds of the selected files':'所选城市不在上传的地图范围内。',
+        'Map center is outside the source file':'所选城市不在上传的地图范围内。',
+        'No supported roads or waterways were found in the uploaded PBF areas':'上传的地图范围内没有可用道路或水系。',
       };
       fault = data.code === 'density' ? 'density' : (!english && errors[data.error]) || data.error;
       finish();
@@ -171,7 +179,7 @@ form.onsubmit = (event) => {
   };
   worker.onerror = ({message}) => { stage = 'error'; fault = message; finish(); };
   worker.postMessage({files,format,center:city.selection?.point ?? null,language:mapLanguage.value,
-    labelFile:isGarmin ? labelFile.files[0] : undefined});
+    labelFile:isGarmin ? labelFile?.files[0] : undefined});
   render();
 };
 

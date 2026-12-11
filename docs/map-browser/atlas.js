@@ -1,5 +1,6 @@
-import {project} from './osm.js?v=6';
+import {project} from './osm.js?v=193-pbf';
 import {ROAD_COLORS} from './road-palette.js?v=1';
+import {overviewArea, overviewRoad, overviewPlace, overviewPriority} from './overview-policy.js?v=1';
 
 const TILE = 256;
 const TILE_BYTES = TILE * TILE * 2;
@@ -70,12 +71,13 @@ function gridBounds([west, north, east, south]) {
 
 function paintLevel(features, level) {
   const {zoom, left, top, width, height} = level;
+  const overview = zoom <= 10;
   const scale = (2 ** zoom) * TILE;
   const canvas = new OffscreenCanvas(width * TILE, height * TILE);
   const ctx = canvas.getContext('2d', {willReadFrequently: true});
   ctx.fillStyle = '#232e31';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.font = FONT;
+  ctx.font = overview ? FONT.replace('12px','15px') : FONT;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = ctx.lineCap = 'round';
@@ -90,15 +92,17 @@ function paintLevel(features, level) {
   };
   const labels = [];
   const visiblePaths = features.paths.filter(visible);
-  for (const {points, area} of visiblePaths) {
-    if (!area) continue;
+  for (const path of visiblePaths) {
+    const {points, area} = path;
+    if (!area || (overview && !overviewArea(path,zoom))) continue;
     trace(points);
     ctx.fillStyle = area;
     ctx.fill();
   }
-  const minRank = zoom < 11 ? 5 : zoom < 13 ? 4 : zoom < 14 ? 3 : zoom < 15 ? 2 : 1;
-  for (const {points, rank, name} of visiblePaths) {
-    if (rank === undefined || (rank && rank < minRank)) continue;
+  const minRank = zoom < 13 ? 4 : zoom < 14 ? 3 : zoom < 15 ? 2 : 1;
+  for (const path of visiblePaths) {
+    const {points, rank, name} = path;
+    if (rank === undefined || (overview ? !overviewRoad(path,zoom) : rank && rank < minRank)) continue;
     trace(points);
     ctx.strokeStyle = rank ? ROAD_COLORS[rank - 1] : WATER_COLOR;
     ctx.lineWidth = rank ? Math.max(1, rank - (zoom < 15 ? 3 : 1)) : 2;
@@ -119,19 +123,29 @@ function paintLevel(features, level) {
     const half = Math.ceil(ctx.measureText(name).width / 2);
     if (x - half < 3 || x + half >= canvas.width - 3) return;
     const cells = [];
-    const row = Math.floor(y / 16);
-    for (let col = Math.floor((x - half - 3) / 16); col <= Math.floor((x + half + 3) / 16); col++) cells.push(`${row},${col}`);
+    const yPad = overview ? 15 : 0;
+    const xPad = overview ? 7 : 3;
+    const cell = overview ? 24 : 16;
+    for (let row=Math.floor((y-yPad)/cell); row<=Math.floor((y+yPad)/cell); row++) {
+      for (let col=Math.floor((x-half-xPad)/cell); col<=Math.floor((x+half+xPad)/cell); col++) cells.push(`${row},${col}`);
+    }
     if (cells.some(cell => occupied.has(cell))) return;
     cells.forEach(cell => occupied.add(cell));
     recent.add(name);
+    if (overview) {
+      ctx.fillStyle = '#202a30';
+      ctx.fillRect(x-half-2,y-9,(half+2)*2,18);
+    }
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#151d20';
     ctx.fillStyle = color;
     ctx.strokeText(name, x, y);
     ctx.fillText(name, x, y);
   };
-  for (const {name, point, kind} of features.places) {
-    if (zoom >= 14 || ['city', 'town', 'suburb'].includes(kind)) label(name, ...pixels(point), '#e1ecd3');
+  const places = overview ? features.places.filter(place=>overviewPlace(place,zoom))
+    .sort((a,b)=>Number(b.kind==='city')*10-Number(a.kind==='city')*10+overviewPriority(b)-overviewPriority(a)) : features.places;
+  for (const {name, point, kind} of places) {
+    if (overview || zoom >= 14 || ['city', 'town', 'suburb'].includes(kind)) label(name, ...pixels(point), '#e1ecd3');
   }
   labels.sort((a, b) => b[3] - a[3]);
   for (const [name, x, y] of labels) label(name, x, y, '#e4dac6');

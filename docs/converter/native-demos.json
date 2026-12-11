@@ -623,5 +623,9 @@
         "tx": false
       }
     ]
-  }
+  },
+  "compatible_versions": [
+    "v1.9.2",
+    "v1.9.3"
+  ]
 }

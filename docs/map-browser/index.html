@@ -6,8 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>IC-705 APRS 地图转换</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="../converter/map-agent.css?v=5-ready-maps">
-  <script src="app.js?v=193-region-maps" type="module"></script>
+  <link rel="stylesheet" href="../converter/map-agent.css?v=193-pbf">
+  <script src="app.js?v=193-pbf" type="module"></script>
+  <script type="module" src="../converter/map-agent.js?v=193-pbf"></script>
 </head>
 <body>
   <main class="tool">
@@ -16,36 +17,8 @@
       <div class="tools"><button id="language" type="button">English</button></div>
     </header>
     <h1 data-en="APRS map converter">APRS 地图转换</h1>
-    <p class="muted" data-en="APRS maps and iGate are experimental features and remain under active refinement.">APRS 地图和 iGate 为试验功能，仍在持续优化。</p>
-    <fieldset class="map-format">
-      <legend data-en="Map type">地图类型</legend>
-      <label><input type="radio" name="map-source" value="pbf" checked> <span data-en="Classic map · richer visuals">旧版地图 · 画面细节更丰富</span></label>
-      <label><input type="radio" name="map-source" value="garmin"> <span data-en="Garmin map · lighter and smoother">佳明地图 · 轻量、缩放平移更流畅</span></label>
-    </fieldset>
-    <p class="resource-note" data-en="Public v1.9.2 uses the classic map. Japanese test firmware v1.9.26 supports both. Garmin map support on the Europe/USA build is pending validation.">公开版 v1.9.2 使用旧版地图。日版测试固件 v1.9.26 支持两种格式。欧／美版佳明地图支持仍待验证。</p>
-    <div data-map-format="garmin" hidden>
-    <p data-en="Choose the Garmin download for your region. Upload its ZIP or classic IMG. The vector package covers one area at a time. Choose a city for large files.">在下载站选择所在地区的 Garmin 地图，将 ZIP 或经典 IMG 导入。一次转换一个矢量选区，源文件范围较大时请选择城市。</p>
-    <div class="map-source-actions"><a href="https://garmin.opentopomap.org/#asia" target="_blank" rel="noopener noreferrer" data-en="OpenTopoMap Garmin downloads ↗">OpenTopoMap 佳明地图下载 ↗</a></div>
-  </div>
-    <p class="map-source-actions" data-map-format="pbf"><a href="../#china-map-downloads" data-en="China province downloads">中国省级地图下载</a> <a href="https://download.geofabrik.de/" target="_blank" rel="noopener noreferrer" data-en="World map downloads ↗">世界地图下载 ↗</a></p>
-    <fieldset class="ready-map" data-ready-map data-map-format="garmin" hidden>
-      <legend data-en="Download a ready-made map">下载区域成品地图</legend>
-      <p data-en="Select one region to download its Chinese vector map, or select several to download one combined map for the selected regions.">单选下载该地区的中文矢量地图，多选下载一份对应的合并图。</p>
-      <div class="ready-map-regions">
-        <label><input type="checkbox" value="1"> <span data-en="Beijing">北京</span></label>
-        <label><input type="checkbox" value="2"> <span data-en="Tianjin">天津</span></label>
-        <label><input type="checkbox" value="4"> <span data-en="Hebei">河北</span></label>
-      </div>
-      <button class="primary" type="button" disabled data-ready-download><span data-en="Download selected map">下载所选地图</span><span data-ready-size aria-live="polite"></span></button>
-      <p class="resource-note" data-en="Extract the ZIP to the TF card root. A radio firmware with BJVEC.MAP support is required.">解压到 TF 卡根目录。机身固件需支持 BJVEC.MAP。</p>
-    </fieldset>
-    <div class="map-place-picker" data-place-picker>
-      <label><span data-en="Country or region">国家或地区</span><select name="map-country" disabled></select></label>
-      <label><span data-en="Province or state">省份或州</span><select name="map-region" disabled></select></label>
-      <label><span data-en="City (optional)">城市（可选）</span><input name="map-city" list="map-cities-standalone" autocomplete="off" disabled><datalist id="map-cities-standalone"></datalist></label>
-      <span class="muted" data-place-status role="status"></span>
-    </div>
-    <p class="resource-note" data-en="The city sets the center for the finest detail. Without a city, a classic map uses an automatic center, up to Z15. A selected city can add nearby Z16. Garmin conversion uses the selected city to limit the area.">选城市可在该市附近生成 Z16。旧版留空会从源图自动选中心，局部最高 Z15。佳明地图按所选城市裁出周边区域。</p>
+    <p class="muted" data-en="APRS maps and APRS-IS connectivity are experimental.">APRS 地图和 APRS-IS 联网为试验功能。</p>
+    <p class="map-source-actions"><a href="../#china-map-downloads" data-en="China province downloads">中国省级地图下载</a> <a href="https://download.geofabrik.de/" target="_blank" rel="noopener noreferrer" data-en="World map downloads ↗">世界地图下载 ↗</a></p>
     <form id="form">
       <fieldset id="options">
         <legend class="visually-hidden" data-en="Map settings">地图设置</legend>
@@ -55,19 +28,30 @@
           <button id="pick" class="secondary" type="button" aria-describedby="file-summary file-limit" data-en="Choose PBF files">选择 PBF 文件</button>
           <span id="file-summary" aria-live="polite"></span>
         </div>
-        <p id="file-limit" class="muted" data-en="Choose one or more PBF extracts. Z9–Z10 cover each extract’s area, and progressively finer tiles cover the main city. The ZIP includes a coverage report.">可选多个 PBF。各选区铺满 Z9–Z10，主要城市周边逐级生成更细的地图。ZIP 内附实际覆盖范围。</p>
-        <div class="setting">
-          <label class="label" for="map-language" data-en="Map labels">地图地名</label>
-          <select id="map-language" name="language">
-            <option value="local" data-en="Local names">当地名称</option>
-            <option value="zh">中文</option>
-            <option value="en">English</option>
-          </select>
-        </div>
-        <div data-map-format="garmin" hidden>
-          <label class="label"><span data-en="Optional PBF for street names">补充街道名的 PBF（可选）</span> <input name="garmin-labels" type="file" accept=".pbf"></label>
-          <p class="resource-note" data-en="Garmin downloads may contain romanized names. Chinese adds available Chinese place names. A PBF for the same area can also add Chinese street names.">佳明源图可能只有罗马字地名。选中文可补充已有中文地名，如需中文街道名，可加选同一区域的 PBF。</p>
-        </div>
+        <p id="file-limit" class="muted" data-en="Select one or more PBF files. The ZIP includes the actual map coverage.">可选多个 PBF。ZIP 内附实际覆盖范围。</p>
+      <fieldset class="map-format">
+        <legend data-en="Output format">转换格式</legend>
+        <label><input type="radio" name="map-output" value="pbf" checked> <span data-en="High-detail raster">高细节栅格</span></label>
+        <label><input type="radio" name="map-output" value="vector"> <span data-en="Smooth vector">流畅矢量</span></label>
+      </fieldset>
+      <p class="resource-note" data-en="J140 v1.9.3 supports both map formats. Choose compatible raster for E140 v1.9.2.">日版 J140 v1.9.3 支持两种地图。欧／美版 E140 v1.9.2 请选择兼容栅格。</p>
+      <div class="map-language">
+        <label class="label" for="map-language" data-en="Map labels">地图地名</label>
+        <select id="map-language" name="language"><option value="local" data-en="Local names">当地名称</option>
+          <option value="zh">中文</option>
+          <option value="en">English</option></select>
+      </div>
+      <fieldset class="map-detail">
+        <legend data-en="Where should the map show the most detail?">想让哪里显示得更清楚？</legend>
+        <div class="map-place-picker" data-place-picker>
+      <label><span data-en="Country or region">国家或地区</span><select name="map-country" disabled></select></label>
+      <label><span data-en="Province or state">省份或州</span><select name="map-region" disabled></select></label>
+      <label><span data-en="Detail city (optional)">地级市（可选）</span><input name="map-city" list="map-cities-standalone" autocomplete="off" aria-describedby="detail-city-help" disabled><datalist id="map-cities-standalone"></datalist></label>
+      <span class="muted" data-place-status role="status"></span>
+    </div>
+        <p id="detail-city-help" class="resource-note" data-en="Choose a city in your uploaded area for Z16 nearby. Leave blank for automatic detail up to Z15.">选原始地图覆盖范围内的地级市，可在附近生成 Z16。留空则自动选择中心，最高 Z15。</p>
+        <p class="resource-note"><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames · CC BY 4.0</a></p>
+      </fieldset>
       </fieldset>
       <section class="result" id="result" hidden>
         <div class="progress-line"><span id="status" role="status"></span><span id="percentage" aria-hidden="true"></span></div>
@@ -78,6 +62,17 @@
       <a id="download" class="primary" hidden download="IC-705-APRS-Maps.zip" data-en="Download map ZIP">下载地图 ZIP</a>
       <p id="card-tip" class="muted" hidden data-en="Back up MAPS, then extract the ZIP to the TF card root.">先备份原 MAPS，再将 ZIP 解压到 TF 卡根目录。</p>
     </form>
+<section class="map-method" id="map-agent" aria-labelledby="map-agent-title">
+  <h4 id="map-agent-title" data-en="Use an AI Agent">交给 AI Agent</h4>
+  <p data-en="Choose the area, output format and label language above. Copy the prompt to an Agent that can download source data and return a ZIP.">选好上方的地区、输出格式和地名语言，再复制提示词给能下载数据并交付 ZIP 的 AI Agent。</p>
+  <form id="map-agent-form">
+    <div class="map-agent-copy"><button class="primary" type="submit" data-en="Copy Agent prompt">复制 Agent 提示词</button><span id="map-agent-status" role="status"></span></div>
+    <details id="map-agent-preview">
+      <summary data-en="Preview the prompt">查看提示词</summary>
+      <textarea id="map-agent-prompt" readonly rows="10" aria-labelledby="map-agent-title"></textarea>
+    </details>
+  </form>
+</section>
     <footer>
       <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames · CC BY 4.0</a>
       <span data-en="The browser processes your file locally.">在浏览器本地处理文件。</span>

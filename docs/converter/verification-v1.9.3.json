@@ -1,0 +1,56 @@
+{
+  "version": "v1.9.3",
+  "date": "2026-12-11",
+  "updated_regions": [
+    "J140"
+  ],
+  "regions": {
+    "J": {
+      "version": "v1.9.3",
+      "dat_sha256": "b4bec754490ee2e7855c6da50b14a513caa84e218245b74a44796775db009bcd",
+      "filename": "705J140V1-9-3.dat",
+      "install_zip": "IC-705-J140-v1.9.3-Install.zip",
+      "install_zip_sha256": "a829d5f815d69a449039e77c05a2f993aba0bebf171ef2293079d81960ea5643",
+      "matching_bins": {
+        "DVRX123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNJG25.BIN": "2aec1ceddd2248c3bc1fef2b188486a9ad6e4962f2a87730b317aae49816cf68",
+        "FTJ130.BIN": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77",
+        "ACJ219.BIN": "c850ee6eb3c1f57ff1e0db8566856b6a4ed9d5f6d8b1035a2e2ab296b21a0f93"
+      },
+      "verified_ab_slots": 2,
+      "upgrade_sources": [
+        "v1.9.2",
+        "beta v1.9.26"
+      ],
+      "preserved_factory_font_sectors": 59,
+      "integrated_checks": 21,
+      "sstv_memory_checks": 8
+    },
+    "E": {
+      "version": "v1.9.2",
+      "dat_sha256": "394f7f67daac154b8c3211521a821c61b8e14bcc22e7b3e3134eb3555e29543b",
+      "filename": "705E140V1-9-2.dat",
+      "install_zip": "IC-705-E140-v1.9.2-Install.zip",
+      "install_zip_sha256": "0bd98983749b505121eec7e403b48da2693d2852a5bea112066bdfc2bfb7ff2b",
+      "matching_bins": {
+        "DV123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNE194.BIN": "33bfbf47f1a16e324856a7abfb79e0615fc1d253a580205749c04881d6d32464",
+        "FTE130.BIN": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445",
+        "ACE210.BIN": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439"
+      }
+    }
+  },
+  "visual": {
+    "native_frames_unchanged": 447,
+    "badge_frames_reviewed": [
+      "startup/J/0x18010000/2.png",
+      "startup/J/0x18010000/3.png",
+      "startup/J/0x18600000/2.png",
+      "startup/J/0x18600000/3.png",
+      "surfaces/J/version/A.png",
+      "surfaces/J/version/B.png"
+    ],
+    "rollback_frames": 60
+  },
+  "validation": "Emulated radio and browser. RF, long hardware sessions and real card/LCD timing remain field checks."
+}

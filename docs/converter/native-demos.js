@@ -1,4 +1,4 @@
-const names = {ftx:"FT8",ft4:"FT4",aprs:"APRS",aprsmap:"APRS Map / iGate",sstv:"SSTV",radio:"CW",digital:"DMR / YSF / P25"};
+const names = {ftx:"FT8",ft4:"FT4",aprs:"APRS",aprsmap:"APRS Map / APRS-IS",sstv:"SSTV",radio:"CW",digital:"DMR / YSF / P25"};
 
 export async function initNativeDemos() {
   const screen = document.getElementById("demo-screen");
@@ -23,8 +23,8 @@ export async function initNativeDemos() {
   function controls() {
     const badge=document.getElementById("demo-version-note");
     if(badge) badge.textContent=document.documentElement.lang==="en"
-      ?"Native-screen replay"+(current.key==="aprsmap"?" · APRS maps and iGate are experimental features":"")
-      :"原生界面演示"+(current.key==="aprsmap"?" · APRS 地图和 iGate 为试验功能":"");
+      ?"Native-screen replay"+(current.key==="aprsmap"?" · APRS maps and APRS-IS connectivity are experimental":"")
+      :"原生界面演示"+(current.key==="aprsmap"?" · APRS 地图和 APRS-IS 联网为试验功能":"");
     toggle.dataset.playing = String(playing);
     toggle.ariaLabel = playing ? "暂停演示 / Pause demo" : "播放演示 / Play demo";
     document.getElementById("demo-play").hidden = playing;
@@ -34,7 +34,7 @@ export async function initNativeDemos() {
     }
   }
   function checkVersion() {
-    compatible=!manifest || !releaseVersion || releaseVersion===manifest.version;
+    compatible=!manifest || !releaseVersion || (manifest.compatible_versions||[manifest.version]).includes(releaseVersion);
     toggle.disabled=unavailable || !compatible;screen.hidden=!compatible;
     if (unavailable) {
       document.querySelector(".demo-note").textContent=document.documentElement.lang==="en"
@@ -95,7 +95,7 @@ export async function initNativeDemos() {
     checkVersion();
   });
   try {
-    const response=await fetch(new URL("native-demos.json?v=192",import.meta.url));
+    const response=await fetch(new URL("native-demos.json?v=193",import.meta.url));
     if (!response.ok) throw Error("demo manifest");
     manifest=await response.json();
     checkVersion();

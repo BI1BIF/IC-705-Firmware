@@ -1,10 +1,11 @@
 import {MapDensityError} from './node-references.js?v=1';
-import {readBounds, readMap, unproject, within} from './osm.js?v=6';
-import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=8-garmin';
+import {readBounds, readMap, unproject, within} from './osm.js?v=193-pbf';
+import {buildAtlas, buildIndex, mapParts, preparePaths} from './atlas.js?v=193-pbf';
 import {atlasEntry, atlasZip} from './zip.js?v=4';
 import {unpackGarmin} from './garmin-archive.js?v=1';
 import {openGarminImg} from './garmin-img.js?v=1';
-import {buildGarminVector} from './garmin-vector.js?v=1';
+import {buildGarminVector} from './garmin-vector.js?v=193-pbf';
+import {buildPbfVector} from './pbf-vector.js?v=193-pbf';
 
 const tfPath = 'IC-705/MAPS/';
 const coordinates = (x, y) => unproject([x, y]).map(number => number.toFixed(5)).join(', ');
@@ -62,8 +63,40 @@ async function convertGarmin({files:[file], center, language, labelFile}) {
 
 self.onmessage = ({data}) => {
   if (data.cancel) return activeGarmin?.abort();
+  if (data.format === 'vector') return convertVector(data);
   return data.format === 'garmin' ? convertGarmin(data) : convertPbf(data);
 };
+
+async function convertVector({files,center,language}) {
+  const start = performance.now();
+  const signal = new AbortController().signal;
+  let lastPercent = -1;
+  const notify = (stage,fraction,index=0) => {
+    const ranges = {survey:[0,20],nodes:[20,43],roads:[43,100],draw:[60,96],zip:[96,99]};
+    const [min,max] = ranges[stage];
+    const value = min+(max-min)*fraction;
+    const percentage = Math.floor(stage==='draw' || stage==='zip' ? value : (100*index+value)*.6/files.length);
+    if (percentage <= lastPercent) return;
+    lastPercent = percentage;
+    self.postMessage({stage,percent:percentage,fileNumber:index+1});
+  };
+  try {
+    const {map,details,extent,inputs,center:resolved} = await buildPbfVector(files,center,language,notify,signal);
+    notify('zip',.3);
+    const readme = new Blob([`IC-705 APRS PBF vector map\nLanguage: ${language}\nSource files: ${files.map(file=>file.name).join(', ')}\n` +
+      `Detail center (longitude, latitude): ${resolved.join(', ')}\n` +
+      details.map(({zoom,bounds})=>`Z${zoom}: ${bounds.map(v=>v.toFixed(5)).join(', ')}`).join('\n') +
+      '\n\nZ9–Z10 cover the selected extracts. The finest local roads are clustered near the source cities and selected detail center.\n' +
+      'Extract to the TF card root. IC-705 J140 v1.9.3 supports BJVEC.MAP. Back up and replace any existing BJVEC.MAP.\n' +
+      'Map data © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright\n']);
+    const entries = await Promise.all([atlasEntry(tfPath+'BJVEC.MAP',map),atlasEntry('README.txt',readme)]);
+    const zip = atlasZip(entries);
+    self.postMessage({zip,percent:100,evidence:{format:'vector',inputs,extent,center:resolved,levels:details,
+      mapBytes:map.size,outputBytes:zip.size,seconds:(performance.now()-start)/1000}});
+  } catch (error) {
+    self.postMessage({error:error.message,code:error instanceof MapDensityError ? 'density' : undefined});
+  }
+}
 
 async function convertPbf({files, center, language}) {
   const start = performance.now();
