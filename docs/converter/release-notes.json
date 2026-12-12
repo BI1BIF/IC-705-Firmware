@@ -13,7 +13,7 @@
       "APRS 离线地图：全屏与弹窗小地图，触屏／旋钮缩放和平移，按位置选择区域，街道／地名及 iGate 标记。",
       "APRS-IS 联网：通过 WLAN 接收附近台站，开启本站位置上传后可报告本机位置。",
       "SSTV 两区收发历史：回看与放大，RE TX 选图，SEND 才发射。",
-      "APRS 地图和 APRS-IS 联网为试验功能。日版 J140 v1.9.3 和欧／美版 E140 v1.9.3 均支持流畅矢量及兼容栅格地图。"
+      "APRS 地图和 APRS-IS 联网为试验功能。日版 J140 和欧／美版 E140 均支持全屏拖动地图，网页生成流畅矢量地图。"
     ],
     "en": [
       "CW decoding: read decoded text, speed and waveform on the radio.",
@@ -28,10 +28,20 @@
       "Offline APRS maps: full-screen and popup views, touch/dial zoom and pan, regional selection, street/place names and iGate markers.",
       "APRS-IS connectivity: receive nearby stations over WLAN and optionally report your own position.",
       "SSTV RX/TX history on both regions: browse and zoom, select with RE TX and transmit with SEND.",
-      "APRS maps and APRS-IS connectivity are experimental. J140 v1.9.3 and E140 v1.9.3 both support smooth vector and compatible raster maps."
+      "APRS maps and APRS-IS connectivity are experimental. J140 and E140 support full-screen map dragging. The converter creates smooth vector maps."
     ]
   },
   "history": [
+    {
+      "version": "v1.9.4",
+      "date": "2026-12-12",
+      "regions": [
+        "J140",
+        "E140"
+      ],
+      "zh": "优化｜APRS 全屏地图支持单指拖动。短按定位回到本机，长按约半秒展开方向键。侧栏更简洁，指北和比例尺常显。\n\n优化｜矢量道路改用灰蓝配色并加入抗锯齿。台站呼号随缩放和密度调整，优先显示选中和近期台站。拖动时预绘边缘，缩放时提前读取地图数据。\n\n修复｜FT8／FT4 自动找台和回复时，减少因报文稍晚到达而错过下一时隙的情况。改善通联查重，修复部分读卡异常导致日志重复写入的问题。\n\n修复｜欧／美版补齐 APRS 同一消息编号的新内容可再次回复、重启后恢复发件历史，以及 SSTV 收发历史和数字模式标识的显示修复。\n\n安装｜将安装 ZIP 内的 DAT 和四个 BIN 一起复制到 IC-705 目录，保留旧槽使用的 BIN。原有地图无需重转。网页统一生成流畅矢量地图。APRS 地图和 APRS-IS 联网为试验功能。",
+      "en": "Improved — Drag the full-screen APRS map with one finger. Tap the location button to recenter or hold it for about half a second to show the arrow keys. A simpler sidebar leaves the north arrow and scale visible.\n\nImproved — Vector roads now use anti-aliased blue-gray lines. Callsign placement follows zoom and station density, favoring selected and recent stations. The radio pre-draws map edges when panning and prefetches data when zooming.\n\nFixed — FT8/FT4 automatic station selection and replies are less likely to miss the next slot when a decode arrives slightly late. Duplicate checks are faster for recent contacts. A partial card read could cause a contact to be logged twice.\n\nFixed — E140 now lets you reply to new APRS messages that reuse a message ID and restores sent history after restart. Display fixes cover SSTV RX/TX history and digital mode labels.\n\nInstallation — Copy the DAT and all four BIN files from the installer ZIP into IC-705. Keep the BIN files used by the other slot. Existing maps work without reconversion. The website now generates smooth vector maps exclusively. APRS maps and APRS-IS connectivity are experimental."
+    },
     {
       "version": "v1.9.3",
       "date": "2026-12-11",

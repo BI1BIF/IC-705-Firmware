@@ -1,7 +1,7 @@
 # IC-705 固件 · IC-705 Firmware
 
 
-**v1.9.3 · 日版 J140 / 欧／美版 E140**
+**v1.9.4 · 日版 J140 / 欧／美版 E140 · 2026-12-12**
 
 **APRS 地图和 APRS-IS 联网为试验功能。APRS maps and APRS-IS connectivity are experimental.**
 
@@ -9,7 +9,7 @@ BI1BIF 的非官方 IC-705 固件补丁。两区均支持 FT8／FT4、APRS 离�
 
 Unofficial IC-705 firmware patches for Japan J140 and Europe/US E140. Both regions support FT8/FT4, offline APRS maps and APRS-IS connectivity, SSTV RX/TX history, CW, ACARS, digital-voice reception and long-POWER A/B slot switching.
 
-**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [日版发布 · J140 release](docs/RELEASE_V1_9_3.md) · [欧／美版发布 · E140 release](docs/RELEASE_V1_9_3_E140.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
+**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_9_4.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
 
 使用对应地区的 Icom **1.40 原厂 DAT** 转换，不能把旧补丁 DAT 当作输入。电台已安装原厂 1.41 或旧版补丁，网页输入仍为原厂 1.40。转换后下载包含 DAT 和四个配套 BIN 的安装 ZIP，解压到 TF 卡根目录，将 `IC-705` 与原目录合并；不要只替换 DAT。保留旧槽所需的原有 BIN、图片及日志。
 
@@ -17,18 +17,14 @@ Use the matching original Icom **1.40 DAT**, not a previously patched DAT, inclu
 
 | 地区 / Radio region | 固件 / DAT | 配套 BIN / Matching BIN files |
 |---|---|---|
-| J140 | `IC-705/705J140V1-9-3.dat` | `FTJ130.BIN`, `ACJ219.BIN`, `ISNJG25.BIN`, `DVRX123.BIN` |
-| E140 | `IC-705/705E140V1-9-3.dat` | `FTE130.BIN`, `ACE210.BIN`, `ISNEVEC.BIN`, `DV123.BIN` |
+| J140 | `IC-705/705J140V1-9-4.dat` | `DVRX123.BIN`, `ISNJG32.BIN`, `FTJ194.BIN`, `ACJ219.BIN` |
+| E140 | `IC-705/705E140V1-9-4.dat` | `DV123.BIN`, `ISNEG32.BIN`, `FTE194.BIN`, `ACE219.BIN` |
 
-BIN 放在 `IC-705/`。地图单独转换并解压到 TF 卡根目录。日版 v1.9.3 和欧／美版 v1.9.3 均可选择流畅矢量 `IC-705/MAPS/BJVEC.MAP` 或兼容栅格地图。栅格包的 `ATLAS.IDX`、`OVERVIEW.MAP` 和详情 MAP 一起存放。两种地图可由网页使用原始 OSM PBF 生成。
+网页将一个或多个 OSM PBF 合并为一份流畅矢量地图，提供中英文 Agent 提示词。解压后应有 `IC-705/MAPS/BJVEC.MAP`。已装地图可以继续使用。全屏地图可单指拖动，轻点定位回中，长按约半秒展开方向键。
 
-网页也提供独立的中英文 AI Agent 提示词。首页默认播放草桥地图／iGate 原生演示，Ko-fi 主按钮直达赞助页，微信次按钮独立显示赞赏码，两处均有飘散爱心。
+The converter combines one or more OSM PBF files into a single smooth vector map at `IC-705/MAPS/BJVEC.MAP`. Agent prompts are available in Chinese and English. Existing maps still work. Drag the full-screen map with one finger, tap the location button to recenter or hold it for about half a second to show the arrow keys.
 
-The page also offers independent Chinese/English AI Agent prompts. Native Caoqiao map/iGate scenes open the homepage; the primary Ko-fi link and separate WeChat button both show floating hearts.
-
-Place all BIN files in `IC-705/`. Extract map ZIPs separately to the card root. J140 v1.9.3 and E140 v1.9.3 accept smooth vector `IC-705/MAPS/BJVEC.MAP` or compatible raster maps. Keep `ATLAS.IDX`, `OVERVIEW.MAP` and the detail MAP files together for a raster atlas. Both map formats are generated locally from OSM PBF files.
-
-[历史发行 · Previous releases](https://github.com/BI1BIF/IC-705-Firmware/releases) · [日版源码 · J140 source](docs/converter/IC-705-v1.9.3-Source.zip) · [欧／美版源码 · E140 source](docs/converter/IC-705-E140-v1.9.3-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
+[历史发行 · Previous releases](https://github.com/BI1BIF/IC-705-Firmware/releases) · [本次源码 · Release source](docs/converter/IC-705-v1.9.4-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
 
 ## 补丁使用与分发 · Patch use and distribution
 
@@ -63,6 +59,28 @@ Operators have tested CW and SSTV on hardware with TX3. All 23 TX4 modes passed 
 补丁统一使用 **v主版本.功能版本.修订号**。重大升级递增第一位，新增功能递增第二位，修复递增第三位。日版 J140 和欧／美版 E140 的同一次更新共用一个版本号。
 
 Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixes increment the first, second and third numbers respectively. Regional builds of the same release share a version.
+
+**2026-12-12 · v1.9.4 · J140 / E140**
+
+优化｜APRS 全屏地图支持单指拖动。短按定位回到本机，长按约半秒展开方向键。侧栏更简洁，指北和比例尺常显。
+
+优化｜矢量道路改用灰蓝配色并加入抗锯齿。台站呼号随缩放和密度调整，优先显示选中和近期台站。拖动时预绘边缘，缩放时提前读取地图数据。
+
+修复｜FT8／FT4 自动找台和回复时，减少因报文稍晚到达而错过下一时隙的情况。改善通联查重，修复部分读卡异常导致日志重复写入的问题。
+
+修复｜欧／美版补齐 APRS 同一消息编号的新内容可再次回复、重启后恢复发件历史，以及 SSTV 收发历史和数字模式标识的显示修复。
+
+安装｜将安装 ZIP 内的 DAT 和四个 BIN 一起复制到 IC-705 目录，保留旧槽使用的 BIN。原有地图无需重转。网页统一生成流畅矢量地图。APRS 地图和 APRS-IS 联网为试验功能。
+
+Improved — Drag the full-screen APRS map with one finger. Tap the location button to recenter or hold it for about half a second to show the arrow keys. A simpler sidebar leaves the north arrow and scale visible.
+
+Improved — Vector roads now use anti-aliased blue-gray lines. Callsign placement follows zoom and station density, favoring selected and recent stations. The radio pre-draws map edges when panning and prefetches data when zooming.
+
+Fixed — FT8/FT4 automatic station selection and replies are less likely to miss the next slot when a decode arrives slightly late. Duplicate checks are faster for recent contacts. A partial card read could cause a contact to be logged twice.
+
+Fixed — E140 now lets you reply to new APRS messages that reuse a message ID and restores sent history after restart. Display fixes cover SSTV RX/TX history and digital mode labels.
+
+Installation — Copy the DAT and all four BIN files from the installer ZIP into IC-705. Keep the BIN files used by the other slot. Existing maps work without reconversion. The website now generates smooth vector maps exclusively. APRS maps and APRS-IS connectivity are experimental.
 
 **v1.9.3 · J140 / E140**
 

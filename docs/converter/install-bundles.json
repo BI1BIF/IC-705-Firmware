@@ -1,13 +1,13 @@
 [
   {
     "region": "J140",
-    "version": "v1.9.3",
+    "version": "v1.9.4",
     "size": 12259086,
     "stock": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
-    "target": "b4bec754490ee2e7855c6da50b14a513caa84e218245b74a44796775db009bcd",
-    "patch": "f424df57f7a16f268368091b9017d34ac3fa5ddf1f6399a5db0e1b8845f13490.xor.bin",
-    "patchHash": "f424df57f7a16f268368091b9017d34ac3fa5ddf1f6399a5db0e1b8845f13490",
-    "filename": "705J140V1-9-3.dat",
+    "target": "f1a5a4976965cfb50f79ca931d784ad954d0dda21208be43de7bbecba250fc0d",
+    "patch": "acb57513f90b3ef4e2c70e9824faad01b1450b17619a1028d718e92159bc6db2.xor.bin",
+    "patchHash": "acb57513f90b3ef4e2c70e9824faad01b1450b17619a1028d718e92159bc6db2",
+    "filename": "705J140V1-9-4.dat",
     "bins": [
       {
         "name": "DVRX123.BIN",
@@ -15,14 +15,14 @@
         "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
       },
       {
-        "name": "ISNJG25.BIN",
-        "asset": "2aec1ceddd2248c3-ISNJG25.BIN",
-        "sha256": "2aec1ceddd2248c3bc1fef2b188486a9ad6e4962f2a87730b317aae49816cf68"
+        "name": "ISNJG32.BIN",
+        "asset": "d119c30dee3be2ee-ISNJG32.BIN",
+        "sha256": "d119c30dee3be2eec3957c2a6e93502deec412fd2e18398836e671f47ae47db1"
       },
       {
-        "name": "FTJ130.BIN",
-        "asset": "48d75327f5fe4e98-FTJ130.BIN",
-        "sha256": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77"
+        "name": "FTJ194.BIN",
+        "asset": "03ac6200edb01dc0-FTJ194.BIN",
+        "sha256": "03ac6200edb01dc0edfc72a428bbc69084a5499b6e96d236e0880ee0d0f05021"
       },
       {
         "name": "ACJ219.BIN",
@@ -30,17 +30,17 @@
         "sha256": "c850ee6eb3c1f57ff1e0db8566856b6a4ed9d5f6d8b1035a2e2ab296b21a0f93"
       }
     ],
-    "archive": "IC-705-J140-v1.9.3-Install.zip"
+    "archive": "IC-705-J140-v1.9.4-Install.zip"
   },
   {
     "region": "E140",
-    "version": "v1.9.3",
+    "version": "v1.9.4",
     "size": 12279020,
     "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-    "target": "4f666b91ec4a4d28e10dc2b033353be230dddb4973e93f0758ee0de10ecd6b7b",
-    "patch": "5107e9793089adcd08eec8a292686a79387fca31081308f8ed2a37756e6d7e5a.xor.bin",
-    "patchHash": "5107e9793089adcd08eec8a292686a79387fca31081308f8ed2a37756e6d7e5a",
-    "filename": "705E140V1-9-3.dat",
+    "target": "9084801ea5a1da67d73f61a1286766902b9627d1117212167edfcd9af4ad18d2",
+    "patch": "5a9cd6a92345401a4b454c3f8ff918fd78c6b2262bd79988223e294dc5e03efa.xor.bin",
+    "patchHash": "5a9cd6a92345401a4b454c3f8ff918fd78c6b2262bd79988223e294dc5e03efa",
+    "filename": "705E140V1-9-4.dat",
     "bins": [
       {
         "name": "DV123.BIN",
@@ -48,21 +48,21 @@
         "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
       },
       {
-        "name": "ISNEVEC.BIN",
-        "asset": "6a015bddabed6f89-ISNEVEC.BIN",
-        "sha256": "6a015bddabed6f89b60e50409adc2044698712f464c3fd41d532fd532f1d472c"
+        "name": "ISNEG32.BIN",
+        "asset": "bee9dfe67589c0c7-ISNEG32.BIN",
+        "sha256": "bee9dfe67589c0c7f034972a1591971ac682546c6daa64f0004c33604a47965a"
       },
       {
-        "name": "FTE130.BIN",
-        "asset": "b395bd0d135a2435-FTE130.BIN",
-        "sha256": "b395bd0d135a2435348930401e88cf3285fc2e53ebe0cdfc89ccba2d7a03b445"
+        "name": "FTE194.BIN",
+        "asset": "354b975c341c44ac-FTE194.BIN",
+        "sha256": "354b975c341c44ac7a8f71070a61590a5031ec1af395a562ca34f0d8842f36ce"
       },
       {
-        "name": "ACE210.BIN",
-        "asset": "4eab1dddefcbdbd1-ACE210.BIN",
-        "sha256": "4eab1dddefcbdbd15a9675efb94200c0338dedc3c3814fd22d573f75fa42b439"
+        "name": "ACE219.BIN",
+        "asset": "550f1d765e13dd65-ACE219.BIN",
+        "sha256": "550f1d765e13dd652fcea1e57df77a75959565e4b90b1f25bc5f8f53153bc1be"
       }
     ],
-    "archive": "IC-705-E140-v1.9.3-Install.zip"
+    "archive": "IC-705-E140-v1.9.4-Install.zip"
   }
 ]

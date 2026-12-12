@@ -1,12 +1,12 @@
 {
   "region": "J140",
-  "version": "v1.9.3",
+  "version": "v1.9.4",
   "size": 12259086,
   "stock": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
-  "target": "b4bec754490ee2e7855c6da50b14a513caa84e218245b74a44796775db009bcd",
-  "patch": "f424df57f7a16f268368091b9017d34ac3fa5ddf1f6399a5db0e1b8845f13490.xor.bin",
-  "patchHash": "f424df57f7a16f268368091b9017d34ac3fa5ddf1f6399a5db0e1b8845f13490",
-  "filename": "705J140V1-9-3.dat",
+  "target": "f1a5a4976965cfb50f79ca931d784ad954d0dda21208be43de7bbecba250fc0d",
+  "patch": "acb57513f90b3ef4e2c70e9824faad01b1450b17619a1028d718e92159bc6db2.xor.bin",
+  "patchHash": "acb57513f90b3ef4e2c70e9824faad01b1450b17619a1028d718e92159bc6db2",
+  "filename": "705J140V1-9-4.dat",
   "bins": [
     {
       "name": "DVRX123.BIN",
@@ -14,14 +14,14 @@
       "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
     },
     {
-      "name": "ISNJG25.BIN",
-      "asset": "2aec1ceddd2248c3-ISNJG25.BIN",
-      "sha256": "2aec1ceddd2248c3bc1fef2b188486a9ad6e4962f2a87730b317aae49816cf68"
+      "name": "ISNJG32.BIN",
+      "asset": "d119c30dee3be2ee-ISNJG32.BIN",
+      "sha256": "d119c30dee3be2eec3957c2a6e93502deec412fd2e18398836e671f47ae47db1"
     },
     {
-      "name": "FTJ130.BIN",
-      "asset": "48d75327f5fe4e98-FTJ130.BIN",
-      "sha256": "48d75327f5fe4e981ba863db44eac3f074655d021c57710cfff385b97647ee77"
+      "name": "FTJ194.BIN",
+      "asset": "03ac6200edb01dc0-FTJ194.BIN",
+      "sha256": "03ac6200edb01dc0edfc72a428bbc69084a5499b6e96d236e0880ee0d0f05021"
     },
     {
       "name": "ACJ219.BIN",
@@ -29,7 +29,7 @@
       "sha256": "c850ee6eb3c1f57ff1e0db8566856b6a4ed9d5f6d8b1035a2e2ab296b21a0f93"
     }
   ],
-  "archive": "IC-705-J140-v1.9.3-Install.zip",
+  "archive": "IC-705-J140-v1.9.4-Install.zip",
   "notes": {
     "features": {
       "zh": [
@@ -45,7 +45,7 @@
         "APRS 离线地图：全屏与弹窗小地图，触屏／旋钮缩放和平移，按位置选择区域，街道／地名及 iGate 标记。",
         "APRS-IS 联网：通过 WLAN 接收附近台站，开启本站位置上传后可报告本机位置。",
         "SSTV 两区收发历史：回看与放大，RE TX 选图，SEND 才发射。",
-        "APRS 地图和 APRS-IS 联网为试验功能。日版 v1.9.3 支持矢量地图及兼容栅格图，欧／美版 v1.9.2 使用栅格图。"
+        "APRS 地图和 APRS-IS 联网为试验功能。日版 J140 和欧／美版 E140 均支持全屏拖动地图，网页生成流畅矢量地图。"
       ],
       "en": [
         "CW decoding: read decoded text, speed and waveform on the radio.",
@@ -60,18 +60,29 @@
         "Offline APRS maps: full-screen and popup views, touch/dial zoom and pan, regional selection, street/place names and iGate markers.",
         "APRS-IS connectivity: receive nearby stations over WLAN and optionally report your own position.",
         "SSTV RX/TX history on both regions: browse and zoom, select with RE TX and transmit with SEND.",
-        "APRS maps and APRS-IS connectivity are experimental. J140 v1.9.3 supports vector and compatible raster maps; E140 v1.9.2 uses raster maps."
+        "APRS maps and APRS-IS connectivity are experimental. J140 and E140 support full-screen map dragging. The converter creates smooth vector maps."
       ]
     },
     "history": [
       {
+        "version": "v1.9.4",
+        "date": "2026-12-12",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "优化｜APRS 全屏地图支持单指拖动。短按定位回到本机，长按约半秒展开方向键。侧栏更简洁，指北和比例尺常显。\n\n优化｜矢量道路改用灰蓝配色并加入抗锯齿。台站呼号随缩放和密度调整，优先显示选中和近期台站。拖动时预绘边缘，缩放时提前读取地图数据。\n\n修复｜FT8／FT4 自动找台和回复时，减少因报文稍晚到达而错过下一时隙的情况。改善通联查重，修复部分读卡异常导致日志重复写入的问题。\n\n修复｜欧／美版补齐 APRS 同一消息编号的新内容可再次回复、重启后恢复发件历史，以及 SSTV 收发历史和数字模式标识的显示修复。\n\n安装｜将安装 ZIP 内的 DAT 和四个 BIN 一起复制到 IC-705 目录，保留旧槽使用的 BIN。原有地图无需重转。网页统一生成流畅矢量地图。APRS 地图和 APRS-IS 联网为试验功能。",
+        "en": "Improved — Drag the full-screen APRS map with one finger. Tap the location button to recenter or hold it for about half a second to show the arrow keys. A simpler sidebar leaves the north arrow and scale visible.\n\nImproved — Vector roads now use anti-aliased blue-gray lines. Callsign placement follows zoom and station density, favoring selected and recent stations. The radio pre-draws map edges when panning and prefetches data when zooming.\n\nFixed — FT8/FT4 automatic station selection and replies are less likely to miss the next slot when a decode arrives slightly late. Duplicate checks are faster for recent contacts. A partial card read could cause a contact to be logged twice.\n\nFixed — E140 now lets you reply to new APRS messages that reuse a message ID and restores sent history after restart. Display fixes cover SSTV RX/TX history and digital mode labels.\n\nInstallation — Copy the DAT and all four BIN files from the installer ZIP into IC-705. Keep the BIN files used by the other slot. Existing maps work without reconversion. The website now generates smooth vector maps exclusively. APRS maps and APRS-IS connectivity are experimental."
+      },
+      {
         "version": "v1.9.3",
         "date": "2026-12-11",
         "regions": [
-          "J140"
+          "J140",
+          "E140"
         ],
-        "zh": "新增｜日版支持 PBF 生成的快速矢量地图，保留兼容栅格地图。加强地名、台站标记、比例尺和位置弹窗显示。\n\n优化｜地图首帧、平移和缩放。远景保留主要道路和地名，减少标签与道路重叠。转换页和 Agent 提示词使用同一套远景规则。\n\n修复｜APRS-IS 与地图占用内存时，SSTV 接收可能提示不可用。退出 SSTV 后恢复网络模块的常规加载。\n\n修复｜航空 AM 下启用 ACARS 后打开 QUICK 可能卡死，以及 SSTV 历史字样和数字语音模式标识偶发显示异常。\n\n说明｜日版 J140 更新至 v1.9.3，欧／美版 E140 沿用 v1.9.2。APRS 地图和 APRS-IS 联网为试验功能。升级请复制 DAT 和四个配套 BIN，保留旧槽使用的 BIN。",
-        "en": "Added — Fast PBF-derived vector maps for J140 alongside compatible raster maps. Improved place names, station markers, scale and position popups.\n\nImproved — First map frame, panning and zooming. Wide views prioritize major roads and place names to reduce clutter. The web converter and Agent prompt use the same overview rules.\n\nFixed — SSTV receive could be unavailable when APRS-IS and maps held the necessary memory. Normal network module loading resumes on leaving SSTV.\n\nFixed — A possible QUICK menu freeze after enabling ACARS in airband AM, and intermittent SSTV history captions and digital voice mode labels.\n\nNote — J140 is updated to v1.9.3. E140 remains on v1.9.2. APRS maps and APRS-IS connectivity are experimental. Copy the DAT and all four matching BIN files and keep files used by the other slot."
+        "zh": "日版 J140 · 2026-12-11\n\n新增｜日版支持 PBF 生成的快速矢量地图，保留兼容栅格地图。加强地名、台站标记、比例尺和位置弹窗显示。\n\n优化｜地图首帧、平移和缩放。远景保留主要道路和地名，减少标签与道路重叠。转换页和 Agent 提示词使用同一套远景规则。\n\n修复｜APRS-IS 与地图占用内存时，SSTV 接收可能提示不可用。退出 SSTV 后恢复网络模块的常规加载。\n\n修复｜航空 AM 下启用 ACARS 后打开 QUICK 可能卡死，以及 SSTV 历史字样和数字语音模式标识偶发显示异常。\n\n修复｜回复第一条 APRS 短消息后，同一台站再次发来新消息时可继续使用 Reply。TF 卡保存收发历史，重启后可回看。\n\n欧／美版 E140 · 2026-12-12\n\n新增｜欧／美版 E140 支持流畅矢量 APRS 离线地图，可以直接使用与日版相同的 BJVEC.MAP。保留兼容栅格地图。\n\n优化｜同步日版的远景道路与地名、全屏平移缩放及台站位置小地图。矢量覆盖之外可使用同卡的兼容栅格。\n\n修复｜APRS-IS 与地图占用内存时，SSTV 接收可能提示不可用。接收启动时按需交还内存，退出后恢复联网模块。\n\n说明｜两区正式版本均为 v1.9.3。APRS 地图和 APRS-IS 联网为试验功能。升级请复制 DAT 和四个匹配 BIN，并保留旧槽使用的 BIN。",
+        "en": "Japan J140 · 2026-12-11\n\nAdded — Fast PBF-derived vector maps for J140 alongside compatible raster maps. Improved place names, station markers, scale and position popups.\n\nImproved — First map frame, panning and zooming. Wide views prioritize major roads and place names to reduce clutter. The web converter and Agent prompt use the same overview rules.\n\nFixed — SSTV receive could be unavailable when APRS-IS and maps held the necessary memory. Normal network module loading resumes on leaving SSTV.\n\nFixed — A possible QUICK menu freeze after enabling ACARS in airband AM, and intermittent SSTV history captions and digital voice mode labels.\n\nFixed — Reply stays available when the same APRS station sends a new message after your first reply. Received and sent message history is saved to the TF card and can be viewed after restarting.\n\nEurope/US E140 · 2026-12-12\n\nAdded — E140 now reads smooth offline APRS vector maps and shares the same BJVEC.MAP as J140. Compatible raster maps remain available.\n\nImproved — Overview roads and place names, full-screen panning and zoom, and the station position inset now follow the J140 map behavior. Raster maps on the same card can cover areas outside the vector map.\n\nFixed — SSTV receive could be unavailable while APRS-IS and maps held the required memory. Memory is released as needed when receive starts, and normal network module loading resumes when SSTV closes.\n\nNote — Both regions are on v1.9.3. APRS maps and APRS-IS connectivity are experimental. Copy the DAT and all four matching BIN files and keep files used by the other slot."
       },
       {
         "version": "v1.9.2",

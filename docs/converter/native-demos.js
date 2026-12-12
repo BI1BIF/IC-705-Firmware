@@ -95,7 +95,7 @@ export async function initNativeDemos() {
     checkVersion();
   });
   try {
-    const response=await fetch(new URL("native-demos.json?v=193",import.meta.url));
+    const response=await fetch(new URL("native-demos.json?v=194",import.meta.url));
     if (!response.ok) throw Error("demo manifest");
     manifest=await response.json();
     checkVersion();

@@ -5,11 +5,6 @@
 .map-language{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .map-language select,#map-agent-prompt{min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
 #map-agent-prompt{width:100%}
-.map-format{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;padding:0;border:0}
-.map-format legend{margin-bottom:7px;font-weight:650}
-.map-format label{display:flex;align-items:center;gap:6px;cursor:pointer}
-.map-format input{accent-color:var(--accent)}
-.map-recommendation{color:var(--accent);font-size:.8em;white-space:nowrap}
 .map-method .map-detail,.tool .map-detail,#map-browser-form .map-detail{margin:14px 0 12px}
 .map-detail legend{font-weight:650}
 .map-detail .map-place-picker{margin:7px 0}
@@ -28,8 +23,6 @@
 .map-place-picker input,.map-place-picker select{width:100%;min-width:0;min-height:40px;padding:6px 8px;border:1px solid var(--border,var(--line));border-radius:6px;background:var(--surface);color:var(--text,var(--ink));font:inherit}
 .map-place-picker [data-place-status]{grid-column:1/-1}
 .map-place-picker [data-place-status]:empty{display:none}
-[data-map-format][hidden]{display:none!important}
-[data-map-format="garmin"] input[type="file"]{display:block;max-width:100%;margin:8px 0}
 .map-agent-copy{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
 .map-guide .map-agent-copy .primary{background:var(--accent);color:var(--accent-text);border-color:transparent;font-size:.95rem;padding:9px 16px}
 .map-agent-copy #map-agent-status{font-size:.88rem;color:var(--muted)}

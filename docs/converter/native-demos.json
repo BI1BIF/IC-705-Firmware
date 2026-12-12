@@ -598,34 +598,71 @@
     ],
     "aprsmap": [
       {
-        "src": "images/aprs-v191/caoqiao-full-z13.png",
+        "src": "images/aprs-v194/entry.png",
         "duration": 1600,
         "tx": false
       },
       {
-        "src": "images/aprs-v191/caoqiao-full-z14.png",
-        "duration": 1500,
+        "src": "images/aprs-v194/progress-2.png",
+        "duration": 180,
         "tx": false
       },
       {
-        "src": "images/aprs-v191/caoqiao-full-z15.png",
-        "duration": 1800,
+        "src": "images/aprs-v194/progress-4.png",
+        "duration": 180,
         "tx": false
       },
       {
-        "src": "images/aprs-v191/caoqiao-popup-caoqiao.png",
-        "duration": 2400,
+        "src": "images/aprs-v194/progress-6.png",
+        "duration": 180,
         "tx": false
       },
       {
-        "src": "images/aprs-v191/caoqiao-full-igates.png",
-        "duration": 2400,
+        "src": "images/aprs-v194/progress-8.png",
+        "duration": 180,
         "tx": false
+      },
+      {
+        "src": "images/aprs-v194/progress-10.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v194/progress-12.png",
+        "duration": 180,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v194/end.png",
+        "duration": 1100,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v194/pad.png",
+        "duration": 1650,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v194/fold.png",
+        "duration": 700,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v194/in.png",
+        "duration": 1600,
+        "tx": false
+      },
+      {
+        "src": "images/aprs-v194/back.png",
+        "duration": 2100,
+        "tx": true
       }
     ]
   },
   "compatible_versions": [
     "v1.9.2",
-    "v1.9.3"
-  ]
+    "v1.9.3",
+    "v1.9.4"
+  ],
+  "aprsmap_capture_dat_sha256": "f1a5a4976965cfb50f79ca931d784ad954d0dda21208be43de7bbecba250fc0d"
 }

@@ -4,18 +4,14 @@
 
 [打开地图转换 / Open map converter](https://bi1bif.github.io/IC-705-Firmware/#map-convert)
 
-1. 下载所需地区的 OpenStreetMap `.osm.pbf`，在转换页选择一个或多个文件。地图数据在当前浏览器处理。
-2. 日版 J140 v1.9.3 和欧／美版 E140 v1.9.3 可选流畅矢量或兼容栅格。欧／美版旧固件请选择兼容栅格。
-3. 选择地图语言。需要城市附近的精细地图时，在转换步骤选择国家或地区、省州和城市。网页会按覆盖报告说明实际缩放范围。
-4. 备份旧 `MAPS`，把下载的地图 ZIP 解压到 TF 卡根目录。栅格包的索引、概览和各张详情图应一起存放。矢量图固定为 `IC-705/MAPS/BJVEC.MAP`，同卡可保留一套栅格地图。
+1. 在浏览器中选择一个或多个所需地区的 OpenStreetMap `.osm.pbf` 文件。网页会在本机生成一份流畅矢量地图。
+2. 选择地名语言和可选的细节城市。留空时自动选中心，最高 Z15。选中源图范围内的城市可在附近生成 Z16。
+3. 备份当前地图，将 ZIP 解压到 TF 卡根目录，确认文件位于 `IC-705/MAPS/BJVEC.MAP`。日版 J140 和欧／美版 E140 升级到 v1.9.4 后，原有地图可继续使用。
+4. 在电台打开 QUICK → APRS MAP。用一根手指拖动地图，点加减号缩放。轻点定位回到本机，长按约半秒展开方向键。点击空白处收起方向键。
 
-1. Download the OpenStreetMap `.osm.pbf` extracts for the required area and select them in the converter. They stay in the browser.
-2. J140 v1.9.3 and E140 v1.9.3 support smooth vector and compatible raster maps. Choose compatible raster on earlier E140 builds.
-3. Set the map-label language. To focus fine detail around a city, choose its country or region, province or state, and city in the conversion step. The ZIP describes its actual coverage.
-4. Back up the old `MAPS` folder, then extract the map ZIP at the card root. Keep the raster atlas index, overview and detail maps together. The vector file is `IC-705/MAPS/BJVEC.MAP` and can share the card with a raster atlas.
+1. Choose one or more OpenStreetMap `.osm.pbf` files. The browser creates one smooth vector map locally.
+2. Choose the label language and optionally a detail city. Automatic centering provides up to Z15. A city inside the selected area adds Z16 nearby.
+3. Back up the existing map and extract the ZIP to the TF card root. Check for `IC-705/MAPS/BJVEC.MAP`. Existing maps continue to work after upgrading J140 or E140 to v1.9.4.
+4. Open QUICK → APRS MAP on the radio. Drag with one finger and use + or − to zoom. Tap the location button to recenter or hold it for about half a second to show the arrow keys. Tap the map to hide the arrows.
 
-在电台打开 QUICK → APRS Map。触屏和旋钮可平移、缩放，台站位置弹窗可显示小地图。远景优先绘制主要道路以及城市和区县，近景保留更详细的道路和地名。使用“交给 AI Agent”时，网页会按所选格式和语言生成同一套规则的提示词。
-
-Open QUICK → APRS Map on the radio. Use the touchscreen or dials to pan and zoom. Station position popups can show a mini-map. Wide views prioritize major roads and places, with finer detail available closer in. The Agent prompt follows the chosen format and language and uses the same overview rules.
-
-地图 © OpenStreetMap contributors（ODbL）。源数据由 Geofabrik 和 OSM.Asia 提供，兼容栅格的概览使用 Natural Earth 公有领域数据。 [OpenStreetMap 数据许可](https://www.openstreetmap.org/copyright) · [Geofabrik](https://download.geofabrik.de/) · [OSM.Asia](https://osm.asia/)。
+地图数据 © OpenStreetMap contributors (ODbL). [OpenStreetMap](https://www.openstreetmap.org/copyright) · [Geofabrik](https://download.geofabrik.de/) · [OSM.Asia](https://osm.asia/)
