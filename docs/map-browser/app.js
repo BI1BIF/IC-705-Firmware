@@ -1,5 +1,5 @@
 import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=191';
-import {setupPlacePicker} from './places.js?v=2';
+import {setupPlacePicker} from './places.js?v=195';
 import {setupReadyMaps} from './ready-maps.js?v=1';
 const embedded = Boolean(document.getElementById('map-browser-form'));
 const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
@@ -20,7 +20,6 @@ const ui = {
 const params = new URLSearchParams(location.search);
 let english = params.get('lang') === 'en';
 let worker, url;
-let chosenLanguage = false;
 let stage = '';
 let fault = '';
 let percent = 0;
@@ -30,6 +29,8 @@ const input = byId('pbf');
 const placeControls = document.querySelector('[data-place-picker]');
 const city = setupPlacePicker(placeControls);
 const mapLanguage = form.elements.language;
+mapLanguage.value = (embedded ? document.documentElement.lang === 'en' : english) ? 'en' : 'zh';
+mapLanguage.dispatchEvent(new Event('map-language-change'));
 setupReadyMaps(document.querySelector('[data-ready-map]'));
 
 function render() {
@@ -43,11 +44,6 @@ function render() {
     byId('language').textContent = english ? '中文' : 'English';
   }
   const running = Boolean(worker);
-  const defaultLanguage = english ? 'en' : 'zh';
-  if (!chosenLanguage && mapLanguage.value !== defaultLanguage) {
-    mapLanguage.value = defaultLanguage;
-    mapLanguage.dispatchEvent(new Event('map-language-change'));
-  }
   mapLanguage.disabled = running;
   placeControls.inert = running;
   const summary = byId('file-summary');
@@ -93,13 +89,17 @@ function resetResult() {
   stage = fault = '';
   render();
 }
-byId('options').onchange = event => { if (event.target !== mapLanguage) resetResult(); };
+input.addEventListener('change', resetResult);
 mapLanguage.addEventListener('change', () => {
-  chosenLanguage = true;
   resetResult();
   mapLanguage.dispatchEvent(new Event('map-language-change'));
 });
-document.addEventListener('map-city-change', () => { if (!worker) resetResult(); });
+let lastCenter = '';
+document.addEventListener('map-city-change', () => {
+  const center = city.selection?.point?.join(',') ?? '';
+  if (!worker && center !== lastCenter) resetResult();
+  lastCenter = center;
+});
 
 form.onsubmit = (event) => {
   event.preventDefault();
@@ -114,7 +114,7 @@ form.onsubmit = (event) => {
   percent = 0;
   fileNumber = 1;
   stage = 'survey';
-  worker = new Worker(new URL('./worker.js?v=194', import.meta.url), {type: 'module'});
+  worker = new Worker(new URL('./worker.js?v=195', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
     if (data.zip) {
       url = URL.createObjectURL(data.zip);

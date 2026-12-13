@@ -1,6 +1,6 @@
-import {project, unproject, readBounds, readMap, within} from './osm.js?v=193-pbf';
+import {project, unproject, readBounds, inferBounds, readMap, within} from './osm.js?v=195';
 import {preparePaths} from './atlas.js?v=193-pbf';
-import {captionBlock, levelBox, packVector} from './garmin-vector.js?v=193-pbf';
+import {captionBlock, levelBox, packVector} from './garmin-vector.js?v=195';
 import {MapDensityError} from './node-references.js?v=1';
 import {overviewRoad, overviewArea, overviewPriority} from './overview-policy.js?v=1';
 
@@ -60,6 +60,12 @@ const density = () => new MapDensityError('The selected PBF area is too large fo
 
 export async function buildPbfVector(files, center, language, notify, signal) {
   const headers = await Promise.all(files.map(readBounds));
+  // Resolve missing extents sequentially before choosing the smallest matching file.
+  if (center) {
+    for (let i=0; i<headers.length; ++i) {
+      if (!headers[i]) headers[i] = await inferBounds(files[i], (phase,fraction)=>notify(phase,fraction,i));
+    }
+  }
   const focusIndex = center ? headers.map((bounds,i)=>({bounds,i}))
     .filter(({bounds})=>bounds && within(center,bounds)).sort((a,b)=>area(a.bounds)-area(b.bounds))[0]?.i : -1;
   if (center && focusIndex === undefined) throw new Error('The selected city is outside the uploaded PBF areas');

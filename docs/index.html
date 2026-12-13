@@ -9,12 +9,12 @@
   <title>IC-705 固件转换器 · BI1BIF</title>
   <link rel="stylesheet" href="converter/home.css?v=190">
   <script src="converter/theme.js"></script>
-  <script type="module" src="converter/app.js?v=194"></script>
+  <script type="module" src="converter/app.js?v=195"></script>
   <script type="module" src="converter/support.js?v=3"></script>
   <link rel="stylesheet" href="converter/support-dialog.css?v=2">
-  <link rel="stylesheet" href="converter/map-agent.css?v=194">
-  <script type="module" src="converter/map-agent.js?v=194"></script>
-  <script type="module" src="map-browser/app.js?v=194"></script>
+  <link rel="stylesheet" href="converter/map-agent.css?v=195">
+  <script type="module" src="converter/map-agent.js?v=195"></script>
+  <script type="module" src="map-browser/app.js?v=195"></script>
 
 
 
@@ -72,7 +72,7 @@
     <figure class="radio-demo" aria-labelledby="demo-heading">
       <div class="radio-model">
         <img class="radio-shell" src="images/ic705-front.png" width="1500" height="1500" alt="IC-705" fetchpriority="high">
-        <img id="demo-screen" src="images/aprs-v194/entry.png" width="480" height="272" alt="APRS Map / APRS-IS · IC-705">
+        <img id="demo-screen" src="images/aprs-v195/entry.png" width="480" height="272" alt="APRS Map / APRS-IS · IC-705">
         <span class="native-radio-lamp" data-state="rx" aria-hidden="true"></span>
       </div>
       <figcaption>
@@ -168,9 +168,9 @@
           <button id="map-browser-pick" class="secondary" type="button" aria-describedby="map-browser-file-summary map-browser-file-limit" data-en="Choose PBF files">选择 PBF 文件</button>
           <span id="map-browser-file-summary" aria-live="polite"></span>
         </div>
-        <p id="map-browser-file-limit" class="muted" data-en="Choose one or more PBF files to create a single smooth vector map. Existing maps still work with v1.9.4.">可将一个或多个 PBF 合并为一份流畅矢量地图。升级 v1.9.4 后，原有地图可继续使用。</p>
+        <p id="map-browser-file-limit" class="muted" data-en="Merge one or more PBF files into one vector map. New maps require v1.9.5 and the matching BIN files. Older maps still work. Reconvert for clearer labels on the full map and in popups.">可将一个或多个 PBF 合并为一份流畅矢量地图。新图需先升级到 v1.9.5 并复制配套 BIN。旧图仍可用，重新转换后全屏和弹窗地名会更清晰。</p>
       <div class="map-language">
-        <label class="label" for="map-browser-map-language" data-en="Map labels">地图地名</label>
+        <label class="label" for="map-browser-map-language" data-en="Map and popup language">地图与弹窗地名语言</label>
         <select id="map-browser-map-language" name="language"><option value="local" data-en="Local names">当地名称</option>
           <option value="zh">中文</option>
           <option value="en">English</option></select>
@@ -180,10 +180,13 @@
         <div class="map-place-picker" data-place-picker>
       <label><span data-en="Country or region">国家或地区</span><select name="map-country" disabled></select></label>
       <label><span data-en="Province or state">省份或州</span><select name="map-region" disabled></select></label>
-      <label><span data-en="Detail city (optional)">地级市（可选）</span><input name="map-city" list="map-cities-public" autocomplete="off" aria-describedby="detail-city-help" disabled><datalist id="map-cities-public"></datalist></label>
+      <div class="map-city-controls">
+        <label><span data-en="Detail city (optional)">地级市（可选）</span><select name="map-city" aria-describedby="detail-city-help" disabled><option>正在加载城市目录…</option></select></label>
+        <input type="search" name="map-city-search" autocomplete="off" aria-label="搜索城市名" placeholder="搜索城市名" disabled>
+      </div>
       <span class="muted" data-place-status role="status"></span>
     </div>
-        <p id="detail-city-help" class="resource-note" data-en="Choose a city in your uploaded area for Z16 nearby. Leave blank for automatic detail up to Z15.">选原始地图覆盖范围内的地级市，可在附近生成 Z16。留空则自动选择中心，最高 Z15。</p>
+        <p id="detail-city-help" class="resource-note" data-en="Select a city in your map area for Z16 nearby. Type to filter the list. Automatic selection goes up to Z15.">从下拉列表中选地图范围内的城市，附近可生成 Z16。也可以先搜索再选择。自动选择最高 Z15。</p>
         <p class="resource-note"><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames · CC BY 4.0</a></p>
       </fieldset>
       </fieldset>

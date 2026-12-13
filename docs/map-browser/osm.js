@@ -126,9 +126,29 @@ export async function readBounds(file) {
 }
 
 const nameKeys = {
-  local: ['name', 'name:en'], en: ['name:en', 'int_name', 'name:latin', 'name'],
+  local: ['name', 'name:en'], en: ['name:en', 'int_name', 'name:latin', 'name:zh-Latn', 'name:zh_pinyin', 'name:zh-Latn-pinyin', 'name'],
   zh: ['name:zh-Hans', 'name:zh', 'name:zh-Hant', 'name', 'name:en'],
 };
+// A language tag alone is not a guarantee, even name:en may be bilingual.
+const latinText = /^[\p{Script=Latin}\p{M}0-9 .,'’ʻʼ&+#:/()–—-]+$/u;
+const usable = value => latinText.test(value) && /[\p{Script=Latin}0-9]/u.test(value);
+export function englishLabel(tags) {
+  for (const key of nameKeys.en) {
+    if (!tags[key]) continue;
+    const value = tags[key].normalize('NFKC').trim();
+    if (usable(value)) return value;
+    // Only separate explicitly delimited alternatives, never splice partial names.
+    for (const field of value.split(/[;|/]/u)) {
+      const parts = /^([^()]*)\(([^()]*)\)$/u.exec(field.trim());
+      for (const part of parts ? parts.slice(1) : [field]) {
+        const candidate = part.trim();
+        if (usable(candidate) && /\p{Script=Latin}/u.test(candidate)) return candidate;
+      }
+    }
+  }
+  return '';
+}
+
 const ranks = {motorway: 6, trunk: 6, primary: 5, secondary: 4, tertiary: 3,
   unclassified: 2, residential: 2, living_street: 2, service: 1, pedestrian: 1};
 const places = new Set(['city', 'town', 'suburb', 'quarter', 'village', 'hamlet', 'neighbourhood']);
@@ -155,13 +175,18 @@ export async function readMap(file, center, language, notify, smallerRegions, co
   }
 }
 
-async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince, countryOverview = false) {
+// PBF permits an absent HeaderBBox. Only scan node coordinates in that case.
+export function inferBounds(file, notify) {
+  return readFeatures(file, null, 'local', notify, [], false, false, true);
+}
+
+async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince, countryOverview = false, boundsOnly = false) {
   const nodes = new Map();
   const regionalRefs = new Set();
   const detailRefs = new NodeReferences();
   const localNames = [];
   const paths = [];
-  const label = t => nameKeys[language].map(key => t[key]).find(Boolean) || '';
+  const label = language === 'en' ? englishLabel : t => nameKeys[language].map(key => t[key]).find(Boolean) || '';
   let detailCenter;
   let observed;
   let bounds;
@@ -223,9 +248,10 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
       };
       const addPlace = (t, point) => {
         if (countryOverview && !['city','town'].includes(t.place)) return;
-        if (places.has(t.place) && (!bounds || within(point, bounds))) {
+        if (!boundsOnly && places.has(t.place) && (!bounds || within(point, bounds))) {
           const name = label(t);
-          if (name) localNames.push({name, point: project(...point), kind: t.place,
+          // Retain untranslated places for automatic centre selection only.
+          if (name || (language === 'en' && t.name)) localNames.push({name, point: project(...point), kind: t.place,
             population: Number(t.population?.replace(/[,. ]/g, '')) || 0,
             capital: t.capital === 'yes' ? 1 : Number(t.capital) || Infinity,
             overlaps: smallerRegions.some(region => within(point, region))});
@@ -263,7 +289,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
             if (lats.more || lons.more || labels.more) throw new Error('Mismatched PBF node columns');
           },
           } : {}),
-          ...(phase !== 'nodes' ? {
+          ...(!boundsOnly && phase !== 'nodes' ? {
           3: p => {
             let keys = new Proto([]), values = new Proto([]), refs;
             select(p.data(), {2: q => keys = new Proto(q.data()), 3: q => values = new Proto(q.data()), 8: q => refs = new Proto(q.data())});
@@ -311,6 +337,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
       bounds ??= observed;
       if (!bounds || bounds[2] <= bounds[0] || bounds[3] <= bounds[1]) throw new Error('The PBF has no usable area');
       if (bounds[2] - bounds[0] > 180) throw new Error('Choose separate extracts on each side of the date line or smaller regions.');
+      if (boundsOnly) return bounds;
       if (center && !within(center, bounds)) throw new Error('Map center is outside the source file');
       const midpoint = project((bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2);
       const candidates = localNames.filter(({kind}) => ['city', 'town', 'village', 'suburb'].includes(kind));
@@ -323,7 +350,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
     if (phase === 'nodes') {regionalRefs.clear(); detailRefs.clear();}
   }
   if (!headerSeen || !nodes.size) throw new Error('The selected area has no usable map data');
-  return {origin: unproject(detailCenter), bounds, paths, places: localNames, nodeCount: nodes.size, lighterProvince};
+  return {origin: unproject(detailCenter), bounds, paths, places: language === 'en' ? localNames.filter(p => p.name) : localNames, nodeCount: nodes.size, lighterProvince};
 }
 
 export const within = ([x, y], [w, s, e, n]) => x >= w && x <= e && y >= s && y <= n;

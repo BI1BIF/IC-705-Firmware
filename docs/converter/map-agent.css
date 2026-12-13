@@ -47,3 +47,5 @@
 #map-browser-form .primary{min-height:40px;padding:9px 16px;background:var(--accent);color:var(--accent-text);border-color:transparent;font-size:.95rem}
 #map-browser-form button:disabled{opacity:.55;cursor:default}
 @media(max-width:480px){.map-place-picker{grid-template-columns:1fr}}
+.map-city-controls{display:grid;align-content:start;gap:5px;min-width:0}
+.map-city-controls :is(input,select){width:100%;min-width:0;box-sizing:border-box}

@@ -1,10 +1,10 @@
 import {MapDensityError} from './node-references.js?v=1';
-import {readMap} from './osm.js?v=193-pbf';
+import {readMap} from './osm.js?v=195';
 import {atlasEntry, atlasZip} from './zip.js?v=4';
 import {unpackGarmin} from './garmin-archive.js?v=1';
 import {openGarminImg} from './garmin-img.js?v=1';
-import {buildGarminVector} from './garmin-vector.js?v=193-pbf';
-import {buildPbfVector} from './pbf-vector.js?v=193-pbf';
+import {buildGarminVector} from './garmin-vector.js?v=195';
+import {buildPbfVector} from './pbf-vector.js?v=195';
 
 const tfPath = 'IC-705/MAPS/';
 
@@ -48,7 +48,7 @@ async function convertGarmin({files:[file], center, language, labelFile}) {
     const entries = await Promise.all([atlasEntry(tfPath+'BJVEC.MAP',map),atlasEntry('README.txt',readme)]);
     signal.throwIfAborted();
     const zip = atlasZip(entries);
-    self.postMessage({zip,percent:100,evidence:{format:'garmin',source:file.name,inputBytes:file.size,
+    self.postMessage({zip,percent:100,evidence:{language,format:'garmin',source:file.name,inputBytes:file.size,
       outputBytes:zip.size, mapBytes:map.size,center:resolvedCenter,coverage,levels:details,seconds:(performance.now()-start)/1000}});
   } catch (error) {
     if (signal.aborted) self.postMessage({cancelled:true});
@@ -83,11 +83,11 @@ async function convertVector({files,center,language}) {
       `Detail center (longitude, latitude): ${resolved.join(', ')}\n` +
       details.map(({zoom,bounds})=>`Z${zoom}: ${bounds.map(v=>v.toFixed(5)).join(', ')}`).join('\n') +
       '\n\nZ9–Z10 cover the selected extracts. The finest local roads are clustered near the source cities and selected detail center.\n' +
-      'Extract to the TF card root. IC-705 J140 and E140 support BJVEC.MAP from v1.9.3 onward. Back up and replace any existing BJVEC.MAP.\n' +
+      'Extract to the TF card root. Use IC-705 J140 or E140 v1.9.5 with its matching BIN files for this map (M705 variant 3, MPN2). Back up and replace any existing BJVEC.MAP.\n' +
       'Map data © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright\n']);
     const entries = await Promise.all([atlasEntry(tfPath+'BJVEC.MAP',map),atlasEntry('README.txt',readme)]);
     const zip = atlasZip(entries);
-    self.postMessage({zip,percent:100,evidence:{format:'vector',inputs,extent,center:resolved,levels:details,
+    self.postMessage({zip,percent:100,evidence:{language,format:'vector',inputs,extent,center:resolved,levels:details,
       mapBytes:map.size,outputBytes:zip.size,seconds:(performance.now()-start)/1000}});
   } catch (error) {
     self.postMessage({error:error.message,code:error instanceof MapDensityError ? 'density' : undefined});

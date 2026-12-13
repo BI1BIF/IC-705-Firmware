@@ -27,7 +27,7 @@ export function setupPlacePicker(section) {
   const country = section.querySelector('[name="map-country"]');
   const region = section.querySelector('[name="map-region"]');
   const city = section.querySelector('[name="map-city"]');
-  const cities = section.querySelector('datalist');
+  const search = section.querySelector('[name="map-city-search"]');
   const status = section.querySelector('[data-place-status]');
   let data, selected, manualCountry = false;
   const english = () => document.documentElement.lang === 'en';
@@ -45,16 +45,28 @@ export function setupPlacePicker(section) {
   };
   const group = () => (data?.[country.value]?.[2] || []).filter(row => !region.value || row[4] === region.value);
 
-  function updateCity() {
-    const query = clean(city.value);
+  function updateCities() {
+    const query = clean(search.value);
     const matches = query ? group().filter(row => recordNames(row).some(name => clean(name).includes(query)) ||
-      clean(label(row)) === query) : group();
-    const exact = matches.filter(row => clean(label(row)) === query);
-    const byName = matches.filter(row => recordNames(row).some(name => clean(name) === query));
-    selected = exact.length === 1 ? exact[0] : byName.length === 1 ? byName[0] : undefined;
-    cities.replaceChildren(...[...new Set(matches.slice(0, 120).map(label))].map(name => new Option(name, name)));
-    city.setCustomValidity(query && !selected ? (english() ? 'Choose a city from the list.' : '请选择列表里的城市。') : '');
-    changed();
+      clean(label(row)).includes(query)) : group();
+    const visible = matches.slice(0, 120);
+    if (selected && !visible.includes(selected)) visible.unshift(selected);
+    const initial = country.value ? (english() ? 'Automatic (up to Z15)' : '自动选择（最高 Z15）')
+      : (english() ? 'Choose a country or region first' : '请先选择国家或地区');
+    const options = visible.map(row => new Option(label(row), row[0]));
+    if (query && !matches.length) {
+      const empty = new Option(english() ? 'No matching cities' : '没有找到匹配的城市', '');
+      empty.disabled = true;
+      options.push(empty);
+    }
+    city.replaceChildren(new Option(initial, ''), ...options);
+    city.value = selected ? String(selected[0]) : '';
+    city.disabled = search.disabled = !country.value;
+  }
+
+  function resetCity() {
+    selected = undefined;
+    search.value = '';
   }
 
   function updateRegions(keep = false) {
@@ -65,29 +77,42 @@ export function setupPlacePicker(section) {
       ...available.map(code => new Option(regionName(country.value, code), code)));
     if (keep && available.includes(prior)) region.value = prior;
     region.disabled = !available.length;
-    city.disabled = !country.value;
-    updateCity();
+    updateCities();
+    changed();
   }
 
   function translate() {
-    if (!data) return;
+    search.placeholder = english() ? 'Search city names' : '搜索城市名';
+    search.setAttribute('aria-label', search.placeholder);
+    if (!data) {
+      city.options[0].text = english() ? 'Loading city directory…' : '正在加载城市目录…';
+      return;
+    }
     const display = international();
     const current = manualCountry ? country.value : english() ? '' : 'CN';
-    const previousCity = selected;
     const entries = Object.keys(data).filter(code => data[code][2].length && !Object.hasOwn(chinaSubregions, code));
     const title = code => countryName(code, display);
     entries.sort((a,b) => title(a).localeCompare(title(b), english() ? 'en' : 'zh-CN'));
     country.replaceChildren(new Option(english() ? 'Select country or region' : '选择国家或地区', ''),
       ...entries.map(code => new Option(title(code), code)));
     country.value = current;
-    if (!manualCountry && current !== 'CN') city.value = '';
-    if (previousCity && current) city.value = label(previousCity);
+    if (!current) resetCity();
     updateRegions(true);
   }
 
-  country.addEventListener('change', () => { manualCountry = true; city.value = ''; updateRegions(); });
-  region.addEventListener('change', () => { manualCountry = true; city.value = ''; updateCity(); });
-  city.addEventListener('input', () => { manualCountry = true; updateCity(); });
+  country.addEventListener('change', () => { manualCountry = true; resetCity(); updateRegions(); });
+  region.addEventListener('change', () => { manualCountry = true; resetCity(); updateCities(); changed(); });
+  city.addEventListener('change', () => {
+    manualCountry = true;
+    selected = city.value ? group().find(row => String(row[0]) === city.value) : undefined;
+    changed();
+  });
+  search.addEventListener('input', () => { manualCountry = true; updateCities(); });
+  search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    city.focus();
+  });
   new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   const visibility = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
@@ -103,6 +128,7 @@ export function setupPlacePicker(section) {
       status.textContent = english() ? 'City directory unavailable. Refresh the page to retry.' : '城市目录加载失败，刷新后可重试。';
     });
   }, {rootMargin:'700px'});
+  translate();
   visibility.observe(section);
   const picker = {
     get selection() {

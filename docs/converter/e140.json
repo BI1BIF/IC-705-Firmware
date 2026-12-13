@@ -1,12 +1,12 @@
 {
   "region": "E140",
-  "version": "v1.9.4",
+  "version": "v1.9.5",
   "size": 12279020,
   "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-  "target": "9084801ea5a1da67d73f61a1286766902b9627d1117212167edfcd9af4ad18d2",
-  "patch": "5a9cd6a92345401a4b454c3f8ff918fd78c6b2262bd79988223e294dc5e03efa.xor.bin",
-  "patchHash": "5a9cd6a92345401a4b454c3f8ff918fd78c6b2262bd79988223e294dc5e03efa",
-  "filename": "705E140V1-9-4.dat",
+  "target": "86964e16169af589071148507f29770de4bfe97b58f64c6900078832966e2997",
+  "patch": "00c3ffd0bd46b8bdafbe519e4b6d9904104bf28ccec5dd74ec9c372a38abda72.xor.bin",
+  "patchHash": "00c3ffd0bd46b8bdafbe519e4b6d9904104bf28ccec5dd74ec9c372a38abda72",
+  "filename": "705E140V1-9-5.dat",
   "bins": [
     {
       "name": "DV123.BIN",
@@ -14,9 +14,9 @@
       "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
     },
     {
-      "name": "ISNEG32.BIN",
-      "asset": "bee9dfe67589c0c7-ISNEG32.BIN",
-      "sha256": "bee9dfe67589c0c7f034972a1591971ac682546c6daa64f0004c33604a47965a"
+      "name": "ISNEG41.BIN",
+      "asset": "0859ba5d7e9e6b45-ISNEG41.BIN",
+      "sha256": "0859ba5d7e9e6b4536ddf7766f834abeb2deb95fa82063410b8e7c997cbab350"
     },
     {
       "name": "FTE194.BIN",
@@ -29,7 +29,7 @@
       "sha256": "550f1d765e13dd652fcea1e57df77a75959565e4b90b1f25bc5f8f53153bc1be"
     }
   ],
-  "archive": "IC-705-E140-v1.9.4-Install.zip",
+  "archive": "IC-705-E140-v1.9.5-Install.zip",
   "notes": {
     "features": {
       "zh": [
@@ -64,6 +64,16 @@
       ]
     },
     "history": [
+      {
+        "version": "v1.9.5",
+        "date": "2026-12-13",
+        "regions": [
+          "J140",
+          "E140"
+        ],
+        "zh": "优化｜APRS 地图平移时复用已绘区域，优先补画边缘。优化连续拖动、反向拖动和旋钮缩放时的读卡与重绘。\n\n新增｜全屏地图和位置弹窗的地名改用灰度细描边。转换页可选中文、英文或当地名称，支持搜索和下拉选择城市。修复部分 PBF 未写入范围信息时误报城市越界的问题。\n\n修复｜WLAN 启动时短暂中断后，已启用的 APRS-IS 可重新连接。手动位置变化后更新附近台站的订阅范围。修复 ACARS 飞机图标缺失和切换时 APRS／BCN 顶栏残影。\n\n安装｜将安装包中的 DAT 和四个 BIN 一起放入 IC-705，保留旧槽所需的 BIN。旧地图仍可用。要显示新版地名，请先升级固件和卡件，再用原 PBF 转图并备份替换 IC-705/MAPS/BJVEC.MAP。APRS 地图和 APRS-IS 联网为试验功能。",
+        "en": "Improved | APRS maps reuse the visible area and redraw exposed edges first. This reduces work during continuous panning, direction changes and zooming with the dial.\n\nAdded | Full-screen maps and location popups now use outlined grayscale labels. Choose Chinese, English or local names and search or select a city from the dropdown. The converter now checks node coordinates when a PBF lacks bounds, avoiding false out-of-area errors.\n\nFixed | APRS-IS can reconnect after a brief WLAN interruption at startup when enabled. Changing your manual position refreshes the nearby-station filter. The ACARS aircraft icon now appears correctly and switching modes clears stale APRS/BCN indicators.\n\nInstall | Copy the DAT and all four BIN files from the installation ZIP into IC-705. Keep the other slot’s BIN files. Existing maps still work. For clearer labels, upgrade the firmware and BIN files first, reconvert the original PBF, then back up and replace IC-705/MAPS/BJVEC.MAP. APRS maps and APRS-IS connectivity are experimental."
+      },
       {
         "version": "v1.9.4",
         "date": "2026-12-12",

@@ -1,7 +1,7 @@
 # IC-705 固件 · IC-705 Firmware
 
 
-**v1.9.4 · 日版 J140 / 欧／美版 E140 · 2026-12-12**
+**v1.9.5 · 日版 J140 / 欧／美版 E140 · 2026-12-13**
 
 **APRS 地图和 APRS-IS 联网为试验功能。APRS maps and APRS-IS connectivity are experimental.**
 
@@ -9,7 +9,7 @@ BI1BIF 的非官方 IC-705 固件补丁。两区均支持 FT8／FT4、APRS 离�
 
 Unofficial IC-705 firmware patches for Japan J140 and Europe/US E140. Both regions support FT8/FT4, offline APRS maps and APRS-IS connectivity, SSTV RX/TX history, CW, ACARS, digital-voice reception and long-POWER A/B slot switching.
 
-**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_9_4.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
+**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_9_5.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
 
 使用对应地区的 Icom **1.40 原厂 DAT** 转换，不能把旧补丁 DAT 当作输入。电台已安装原厂 1.41 或旧版补丁，网页输入仍为原厂 1.40。转换后下载包含 DAT 和四个配套 BIN 的安装 ZIP，解压到 TF 卡根目录，将 `IC-705` 与原目录合并；不要只替换 DAT。保留旧槽所需的原有 BIN、图片及日志。
 
@@ -17,14 +17,14 @@ Use the matching original Icom **1.40 DAT**, not a previously patched DAT, inclu
 
 | 地区 / Radio region | 固件 / DAT | 配套 BIN / Matching BIN files |
 |---|---|---|
-| J140 | `IC-705/705J140V1-9-4.dat` | `DVRX123.BIN`, `ISNJG32.BIN`, `FTJ194.BIN`, `ACJ219.BIN` |
-| E140 | `IC-705/705E140V1-9-4.dat` | `DV123.BIN`, `ISNEG32.BIN`, `FTE194.BIN`, `ACE219.BIN` |
+| J140 | `IC-705/705J140V1-9-5.dat` | `DVRX123.BIN`, `ISNJG41.BIN`, `FTJ194.BIN`, `ACJ219.BIN` |
+| E140 | `IC-705/705E140V1-9-5.dat` | `DV123.BIN`, `ISNEG41.BIN`, `FTE194.BIN`, `ACE219.BIN` |
 
-网页将一个或多个 OSM PBF 合并为一份流畅矢量地图，提供中英文 Agent 提示词。解压后应有 `IC-705/MAPS/BJVEC.MAP`。已装地图可以继续使用。全屏地图可单指拖动，轻点定位回中，长按约半秒展开方向键。
+网页将一个或多个 OSM PBF 合并为一份流畅矢量地图，提供中英文 Agent 提示词。解压后应有 `IC-705/MAPS/BJVEC.MAP`。旧地图仍可用。新版灰度地名需要先升级至 v1.9.5 和配套 BIN，再用原 PBF 转图。全屏地图可单指拖动，轻点定位回中，长按约半秒展开方向键。
 
-The converter combines one or more OSM PBF files into a single smooth vector map at `IC-705/MAPS/BJVEC.MAP`. Agent prompts are available in Chinese and English. Existing maps still work. Drag the full-screen map with one finger, tap the location button to recenter or hold it for about half a second to show the arrow keys.
+The converter combines one or more OSM PBF files into a single smooth vector map at `IC-705/MAPS/BJVEC.MAP`. Agent prompts are available in Chinese and English. Existing maps still work. For grayscale labels, update to v1.9.5 with its BIN files, then reconvert the original PBF. Drag the full-screen map with one finger, tap the location button to recenter or hold it for about half a second to show the arrow keys.
 
-[历史发行 · Previous releases](https://github.com/BI1BIF/IC-705-Firmware/releases) · [本次源码 · Release source](docs/converter/IC-705-v1.9.4-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
+[历史发行 · Previous releases](https://github.com/BI1BIF/IC-705-Firmware/releases) · [本次源码 · Release source](docs/converter/IC-705-v1.9.5-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
 
 ## 补丁使用与分发 · Patch use and distribution
 
@@ -59,6 +59,24 @@ Operators have tested CW and SSTV on hardware with TX3. All 23 TX4 modes passed 
 补丁统一使用 **v主版本.功能版本.修订号**。重大升级递增第一位，新增功能递增第二位，修复递增第三位。日版 J140 和欧／美版 E140 的同一次更新共用一个版本号。
 
 Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixes increment the first, second and third numbers respectively. Regional builds of the same release share a version.
+
+**2026-12-13 · v1.9.5 · J140 / E140**
+
+优化｜APRS 地图平移时复用已绘区域，优先补画边缘。优化连续拖动、反向拖动和旋钮缩放时的读卡与重绘。
+
+新增｜全屏地图和位置弹窗的地名改用灰度细描边。转换页可选中文、英文或当地名称，支持搜索和下拉选择城市。修复部分 PBF 未写入范围信息时误报城市越界的问题。
+
+修复｜WLAN 启动时短暂中断后，已启用的 APRS-IS 可重新连接。手动位置变化后更新附近台站的订阅范围。修复 ACARS 飞机图标缺失和切换时 APRS／BCN 顶栏残影。
+
+安装｜将安装包中的 DAT 和四个 BIN 一起放入 IC-705，保留旧槽所需的 BIN。旧地图仍可用。要显示新版地名，请先升级固件和卡件，再用原 PBF 转图并备份替换 IC-705/MAPS/BJVEC.MAP。APRS 地图和 APRS-IS 联网为试验功能。
+
+Improved | APRS maps reuse the visible area and redraw exposed edges first. This reduces work during continuous panning, direction changes and zooming with the dial.
+
+Added | Full-screen maps and location popups now use outlined grayscale labels. Choose Chinese, English or local names and search or select a city from the dropdown. The converter now checks node coordinates when a PBF lacks bounds, avoiding false out-of-area errors.
+
+Fixed | APRS-IS can reconnect after a brief WLAN interruption at startup when enabled. Changing your manual position refreshes the nearby-station filter. The ACARS aircraft icon now appears correctly and switching modes clears stale APRS/BCN indicators.
+
+Install | Copy the DAT and all four BIN files from the installation ZIP into IC-705. Keep the other slot’s BIN files. Existing maps still work. For clearer labels, upgrade the firmware and BIN files first, reconvert the original PBF, then back up and replace IC-705/MAPS/BJVEC.MAP. APRS maps and APRS-IS connectivity are experimental.
 
 **2026-12-12 · v1.9.4 · J140 / E140**
 

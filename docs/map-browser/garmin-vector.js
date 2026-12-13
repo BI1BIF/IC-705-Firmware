@@ -1,7 +1,6 @@
-import {project, unproject, within} from './osm.js?v=193-pbf';
-import {bitmap} from './atlas.js?v=193-pbf';
+import {englishLabel, project, unproject, within} from './osm.js?v=195';
 import {garminSection, overlaps} from './garmin-img.js?v=1';
-import {mapPlaces, placeName} from './places.js?v=1';
+import {mapPlaces, placeName} from './places.js?v=195';
 
 const tile = 256;
 const strip = 32;
@@ -97,7 +96,23 @@ function clipPolygon(points, left, top, right, bottom) {
   return points;
 }
 
-function rasterLabels(labels, width, height, visit, append, overview) {
+const shade=Uint8Array.from({length:256},(_,a)=>1+Math.max(1,Math.round((a/255)**.84*14)));
+function labelMask(rgba,w,labelHeight) {
+    const mask = new Uint8Array(w*labelHeight);
+    for (let k=0;k<mask.length;k++) {
+      const alpha=rgba[4*k+3];
+      if (alpha>=40) mask[k]=shade[alpha];
+      if (alpha<88) continue;
+      const x0=k%w;
+      if (x0 && !mask[k-1]) mask[k-1]=1;
+      if (x0+1<w && !mask[k+1]) mask[k+1]=1;
+      if (k>=w && !mask[k-w]) mask[k-w]=1;
+      if (k+w<mask.length && !mask[k+w]) mask[k+w]=1;
+    }
+    return mask;
+}
+
+function rasterLabels(labels, width, height, visit, append, overview, fits, skip) {
   const labelWidth = 112;
   const labelHeight = 18;
   const ctx = new OffscreenCanvas(labelWidth, labelHeight).getContext('2d', {willReadFrequently:true});
@@ -110,7 +125,7 @@ function rasterLabels(labels, width, height, visit, append, overview) {
   for (const {name, point} of labels.sort((a,b) => b.rank - a.rank)) {
     let [x,y] = point.map(Math.round);
     if (x < 0 || y < 0 || x >= width || y >= height) continue;
-    if (names.get(name)?.some(p => Math.hypot(p[0]-x,p[1]-y) < 160)) continue;
+    if (names.get(name)?.some(p => Math.hypot(p[0]-x,p[1]-y) < 250)) continue;
     const characters = [...name];
     let text = name;
     while (ctx.measureText(text).width > labelWidth - 2) {
@@ -134,28 +149,34 @@ function rasterLabels(labels, width, height, visit, append, overview) {
     ctx.clearRect(0,0,labelWidth,labelHeight);
     ctx.fillText(text,1,labelHeight >> 1);
     const rgba = ctx.getImageData(0,0,w,labelHeight).data;
+    // Compose one 15px caption once, then cut it on tile/strip boundaries.
+    // 0 transparent, 1 dark outline, 2..15 pre-mixed ink with four bits per pixel.
+    const mask = labelMask(rgba,w,labelHeight);
+    const fragments=[];
     visit([x,y,x+w-1,y+labelHeight-1], (index,left,top) => {
-      const sx = Math.max(x,left), sy = Math.max(y,top);
-      const tw = Math.min(x+w,left+tile)-sx, th = Math.min(y+labelHeight,top+strip)-sy;
-      const stride = Math.ceil(tw / 8);
-      const record = new Uint8Array(5 + stride * th);
-      record.set([0x40,sx-left,sy-top,tw,th]);
-      let drawn = false;
-      for (let j=0;j<th;j++) for (let i=0;i<tw;i++) {
-        if (rgba[((sy+j-y)*w+sx+i-x)*4+3] < 128) continue;
-        record[5+j*stride+(i>>3)] |= 128 >> (i&7);
-        drawn = true;
+      const sx=Math.max(x,left), sy=Math.max(y,top);
+      const ex=Math.min(x+w,left+tile), ey=Math.min(y+labelHeight,top+strip);
+      let ax=ex,ay=ey,bx=sx,by=sy;
+      for(let j=sy;j<ey;j++)for(let i=sx;i<ex;i++) {
+        if(!mask[(j-y)*w+i-x]) continue;
+        ax=Math.min(ax,i);ay=Math.min(ay,j);bx=Math.max(bx,i+1);by=Math.max(by,j+1);
       }
-      if (!drawn) return;
-      if (!overview) {
-        append(index,11,record);
-        return;
+      if(ax>=bx || ay>=by)return;
+      const tw=bx-ax,th=by-ay,stride=(tw+1)>>1;
+      const record=new Uint8Array(5+stride*th);
+      record.set([0x42,ax-left,ay-top,tw,th]);
+      for(let j=0;j<th;++j){
+        const pos=(ay+j-y)*w+ax-x;
+        for(let i=0;i<tw;i+=2)
+          record[5+j*stride+(i>>1)]=(mask[pos+i]<<4)|(i+1<tw?mask[pos+i+1]:0);
       }
-      // Use the existing area opcode on the text layer to clear roads under the name.
-      const x0 = sx-left, y0 = sy-top, x1 = x0+tw, y1 = y0+th;
-      const backing = [0x80,4,x0,0,y0, x1&255,x1>>8,y0, x1&255,x1>>8,y1, x0,0,y1];
-      append(index,11,[...backing,...record]);
+      fragments.push([index,record]);
     });
+    // A name either fits all touched strips or is dropped in full.
+    if(fragments.every(([index,bytes])=>fits(index,bytes.length))){
+      for(const [index,bytes] of fragments)append(index,11,bytes);
+    } else skip();
+
   }
 }
 
@@ -266,8 +287,31 @@ function encodeLevel(level, sources, geoNames, osmNames, language, signal) {
   if (zoom >= 13) for (const {point,name,rank} of osmNames) {
     labels.push({point:local(point),name,rank});
   }
-  rasterLabels(labels,width*tile,height*tile,visit,append,overview);
+  if (language === 'en') for (const item of labels) item.name = englishLabel(item);
+  rasterLabels(language === 'en' ? labels.filter(item => item.name) : labels,width*tile,height*tile,visit,append,overview,(index,n)=>(commands.get(index)?.size??0)+n<=stripLimit,()=>omitted++);
   return {commands, roads, omitted, duplicates};
+}
+
+// MPN2 stores a ready-to-paint 80x18 caption. No font work on the radio.
+function popupGlyph(ctx,name) {
+  const chars=Array.from(name);
+  const face=' "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+  let text=name, size=15;
+  ctx.font='400 '+size+'px'+face;
+  while(size>13 && ctx.measureText(text).width>77) ctx.font='400 '+(--size)+'px'+face;
+  while(chars.length && ctx.measureText(text).width>77) {
+    chars.pop();
+    text=chars.join('')+'…';
+  }
+  const m=ctx.measureText(text);
+  const x=Math.round((80+m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2);
+  const y=Math.round((18+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  ctx.clearRect(0,0,80,18);
+  ctx.fillText(text,x,y,77);
+  const mask=labelMask(ctx.getImageData(0,0,80,18).data,80,18);
+  const bytes=new Uint8Array(720);
+  for(let i=0;i<720;i++) bytes[i]=(mask[2*i]<<4)|mask[2*i+1];
+  return bytes;
 }
 
 function captionBlock(extent, places, shift = 11) {
@@ -277,9 +321,8 @@ function captionBlock(extent, places, shift = 11) {
   const left = Math.floor(west*captionGrid), top = Math.floor(north*captionGrid);
   const width = Math.ceil(east*captionGrid)-left, height = Math.ceil(south*captionGrid)-top;
   if (width < 1 || height < 1 || width > 1024 || height > 1024) return null;
-  const ctx = new OffscreenCanvas(80,14).getContext('2d',{willReadFrequently:true});
-  Object.assign(ctx,{font:'600 12px sans-serif',textAlign:'center',textBaseline:'middle',
-    lineWidth:2,fillStyle:'#fff',strokeStyle:'#fff'});
+  const ctx = new OffscreenCanvas(80,18).getContext('2d',{willReadFrequently:true});
+  ctx.fillStyle='#fff';
   const grid = new DataView(new ArrayBuffer(width*height*2));
   const distances = new Uint8Array(width*height).fill(255);
   const glyphs = new Map();
@@ -292,14 +335,14 @@ function captionBlock(extent, places, shift = 11) {
         if (distance > radius*radius || distance >= distances[index]) continue;
         if (!glyphs.has(name)) {
           if (glyphs.size===65535) continue;
-          glyphs.set(name,{id:glyphs.size+1,mask:bitmap(ctx,name)});
+          glyphs.set(name,{id:glyphs.size+1,mask:popupGlyph(ctx,name)});
         }
         distances[index] = distance;
         grid.setUint16(index*2,glyphs.get(name).id,true);
       }
     }
   }
-  return new Blob([words([0x314e504d,shift,left,top,width,height,glyphs.size]),grid.buffer,...[...glyphs.values()].map(value=>value.mask)]);
+  return new Blob([words([0x324e504d,shift,left,top,width,height,glyphs.size]),grid.buffer,...[...glyphs.values()].map(value=>value.mask)]);
 }
 
 export async function buildGarminVector(source, center, language, osm, notify, signal) {
@@ -344,8 +387,10 @@ export async function buildGarminVector(source, center, language, osm, notify, s
       names.push({name:feature.name,point:feature.point,rank:150-feature.type});
     }
   }
+  const captions = language === 'en'
+    ? names.map(item => ({...item, name:englishLabel(item)})).filter(item => item.name) : names;
   const result = await packVector(levels,sources,geoNames,osmNames,language,notify,signal,
-    captionBlock(coverage,names.sort((a,b)=>b.rank-a.rank)));
+    captionBlock(coverage,captions.sort((a,b)=>b.rank-a.rank)));
   if (!result.details.slice(-3).some(level => level.roads)) throw new Error('No supported Garmin road or water lines were found near the selected area');
   return {...result,center:seed,coverage};
 }
@@ -384,7 +429,7 @@ export async function packVector(levels, sources, geoNames, osmNames, language, 
   }
   const end = offset+(captions?.size ?? 0);
   if (end > 0x7fffffff) throw new Error('A vector MAP exceeds the radio file size limit');
-  return {map:new Blob([words([0x3530374d,1,32+24*levels.length,end,256,2,levels.length,captions ? offset : 0,...descriptors],512),
+  return {map:new Blob([words([0x3530374d,1,32+24*levels.length,end,256,3,levels.length,captions ? offset : 0,...descriptors],512),
     ...blocks,...(captions ? [captions] : [])]), details};
 }
 

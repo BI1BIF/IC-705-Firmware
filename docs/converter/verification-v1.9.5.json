@@ -1,0 +1,65 @@
+{
+  "version": "v1.9.5",
+  "date": "2026-12-13",
+  "regions": {
+    "J140": {
+      "original_dat_sha256": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
+      "dat_name": "705J140V1-9-5.dat",
+      "dat_sha256": "25ff2e38989e48c12b7c81787b4a280889a3d408dd89ac5a0d8cac11d8d89fde",
+      "installer": "IC-705-J140-v1.9.5-Install.zip",
+      "installer_sha256": "035240a5934a654a4f7302013c183577bd4d06646819e2ccc96ad2c45e2f55ea",
+      "components_sha256": {
+        "DVRX123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNJG41.BIN": "3153e6547ad55e8b745afb76262fc13184b706ea09ed22b4a56798fea1b9d3f3",
+        "FTJ194.BIN": "03ac6200edb01dc0edfc72a428bbc69084a5499b6e96d236e0880ee0d0f05021",
+        "ACJ219.BIN": "c850ee6eb3c1f57ff1e0db8566856b6a4ed9d5f6d8b1035a2e2ab296b21a0f93"
+      },
+      "bootstrap_sha256": "d0be9c9c7b8d613122b65b14b3036e6f04e6fc77284c9bd2faf06e9a054935ef",
+      "font_sectors_preserved": 59,
+      "slot_checks": [
+        "A",
+        "B"
+      ],
+      "upgrade_from": "f1a5a4976965cfb50f79ca931d784ad954d0dda21208be43de7bbecba250fc0d",
+      "slots_screens": {
+        "A": "ab2bc7ce2651641719d4c266e456d03ce139a81e5dc9cd6878c0666f6712e605",
+        "B": "363403550de543ffdc734ca7690fe5dfa6d208129352737265c3969bee495e62"
+      }
+    },
+    "E140": {
+      "original_dat_sha256": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
+      "dat_name": "705E140V1-9-5.dat",
+      "dat_sha256": "86964e16169af589071148507f29770de4bfe97b58f64c6900078832966e2997",
+      "installer": "IC-705-E140-v1.9.5-Install.zip",
+      "installer_sha256": "16654f3307dc46525b8301c89e4649d32c9a52e37317b87a8fa71341bc41a6ab",
+      "components_sha256": {
+        "DV123.BIN": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746",
+        "ISNEG41.BIN": "0859ba5d7e9e6b4536ddf7766f834abeb2deb95fa82063410b8e7c997cbab350",
+        "FTE194.BIN": "354b975c341c44ac7a8f71070a61590a5031ec1af395a562ca34f0d8842f36ce",
+        "ACE219.BIN": "550f1d765e13dd652fcea1e57df77a75959565e4b90b1f25bc5f8f53153bc1be"
+      },
+      "bootstrap_sha256": "fe2e93aa95faa9a139d052460d13335041eef94ff48bf22da000d46b72236b6c",
+      "font_sectors_preserved": 59,
+      "slot_checks": [
+        "A",
+        "B"
+      ],
+      "upgrade_from": "9084801ea5a1da67d73f61a1286766902b9627d1117212167edfcd9af4ad18d2",
+      "slots_screens": {
+        "A": "ab2bc7ce2651641719d4c266e456d03ce139a81e5dc9cd6878c0666f6712e605",
+        "B": "363403550de543ffdc734ca7690fe5dfa6d208129352737265c3969bee495e62"
+      }
+    }
+  },
+  "map_conversion": {
+    "china": {
+      "map_sha256": "62619cd2a90e641ca8cd7d8d9378f58f0c6e2cb2f1a6fe06c013df0681680666",
+      "caption_count": 38365
+    },
+    "usa": {
+      "map_sha256": "59b9ad069abbee70518885b38f2d9b70e0ee647aec9e488d6a1478faaa70f2c7",
+      "caption_count": 1706
+    }
+  },
+  "verification": "Final J140 and E140 DAT bench replay and browser install ZIP comparison. Hardware timing and live RF require on-device testing."
+}
