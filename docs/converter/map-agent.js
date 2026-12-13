@@ -1,9 +1,10 @@
-import {setupPlacePicker} from '../map-browser/places.js?v=195';
+import {setupPlacePicker} from '../map-browser/places.js?v=195b';
 
 const byId = id => document.getElementById(id);
 const form = byId('map-agent-form');
 const area = setupPlacePicker(document.querySelector('[data-place-picker]'));
 const language = byId('map-browser-map-language') ?? byId('map-language');
+const zoomSelect = document.querySelector('select[name="levels"]');
 const prompt = byId('map-agent-prompt');
 const status = byId('map-agent-status');
 // Copied prompts are used by other agents and must resolve without the preview host.
@@ -35,13 +36,14 @@ const nameRuleZh = {
 
 
 function vectorPrompt(region, code, city, point) {
+  const count = Number(zoomSelect.value) || (point ? 8 : 7);
   const lead = isEnglish() ? `Map coverage: ${region}
 Map language: ${code === 'zh' ? 'Chinese (zh)' : code === 'en' ? 'English (en)' : 'Local names'}
 Detail city: ${city || 'automatic'}${point ? ` (${point[1]}, ${point[0]})` : ''}
 
 Create a smooth APRS vector-map ZIP for IC-705 J140 v1.9.5 or E140 v1.9.5 firmware. Resolve the coverage and download the smallest OpenStreetMap .osm.pbf extracts that cover it. For China use https://osm.asia/ or the public province directory ${sourceDirectory}. Elsewhere use https://download.geofabrik.de/. Check the actual download, source date and coverage. Implement and run the conversion locally using ordinary PBF and imaging libraries, such as osmium and Pillow. Return the actual verified ZIP.
 
-Keep one combined vector file. Use the union of the uploaded regions for full Z9 and Z10, up to 9,216 tiles at Z10. Use full coverage at Z11–Z15 if the level fits in at most 500,000 tiles. Otherwise use a window of up to 25×25 tiles at Z11–Z12, 21×21 at Z13–Z14 and 17×17 at Z15, centered on the detail city or a main city from the first extract. Keep regional roads and the finer local roads near the extract cities. An explicitly chosen detail city must be inside an uploaded area. With such a city add Z16 within a window of up to 11×11 tiles; otherwise stop at Z15. Ask for fewer or closer regions if the coverage exceeds the budgets or crosses the date line. Clip to the source extent, allowing one tile of padding at detail levels.
+Generate exactly ${count} consecutive levels Z9–Z${8+count} in one file. Require a non-wrapping source union spanning at most 180° and an in-bounds city. Z9 and Z10 cover the union. For popup labels first try full MPN2 at shift 11, then 12. If both exceed 1024 cells on either axis, use shift 12, center a window of up to 1024×1024 cells on the city, clamp it within the extent, and state its bounds in the README. Keep the overview intact. For Z11–Z15 use full levels up to 500,000 tiles per level, reduced to 131,072 if Z10 exceeds 9,216 tiles or popup coverage is windowed. Otherwise use a city window of 25×25 tiles at Z11–Z12, 21×21 at Z13–Z14 or 17×17 at Z15. Z16 always uses 11×11. Clip each window to source bounds plus one tile. If no city is specified, use a main city in the first input. Apply the following detail rules only to requested levels. ${count===5?'Use compact mode. Across the region retain primary or higher roads and rivers. Add finer roads near the center.':''}
 
 ${overviewEn} ${nameRuleEn[code]} At Z11–Z12 retain tertiary or higher roads, at Z13–Z14 add local streets, and at Z15–Z16 retain service roads and paths where supported. Add street labels from Z13. Deduplicate matching geometry where neighboring extracts overlap. Use the same 4-bit grayscale text with a thin outline for map labels and MPN2 popup captions. When HeaderBBox is absent, derive the extent from node coordinates before checking the detail city. Preserve vector geometry for roads and fills.
 
@@ -52,7 +54,7 @@ Include OSM attribution, source URLs and dates, coverage by zoom, and the detail
 
 为 IC-705 日版 J140 v1.9.5 或欧／美版 E140 v1.9.5 固件生成流畅 APRS 矢量地图 ZIP。确认覆盖范围，下载能覆盖它的最小 OpenStreetMap .osm.pbf。中国地区可用 https://osm.asia/ 或项目省级目录 ${sourceDirectory}，其他地区用 https://download.geofabrik.de/。检查下载链接、数据日期和覆盖范围。用 osmium、Pillow 等通用库自行编写并运行转换，最后交付已校验的成品 ZIP。
 
-输出一份合区矢量文件。Z9、Z10 覆盖所选地区的并集，Z10 上限 9,216 瓦片。Z11–Z15 若全区不超过 500,000 瓦片则覆盖全区，否则以指定细节城市或第一份源图自动选中的主要城市为中心，Z11–Z12 最多 25×25 瓦片，Z13–Z14 最多 21×21，Z15 最多 17×17。保留全区主要道路和各源图城市附近的细路。细节城市必须位于源图范围，明确选城市才补该市附近最多 11×11 瓦片的 Z16，留空最高 Z15。详情窗口裁到源图附近，可留一圈瓦片。范围跨日期变更线或超过上限时，请分为更小且相近的选区。
+生成一份合区矢量文件，连续 ${count} 档，Z9–Z${8+count}。选区不得跨日期变更线或宽于 180°，指定城市必须在源图内，未指定则选第一份源图主要城市。Z9、Z10 覆盖全区。弹窗 MPN2 索引依次尝试 shift 11、12，仍超范围时用 shift 12，以城市为中心截取最多 1024×1024 格，靠边时向内平移，README 写明范围，保留全区概览。Z11–Z15 单档全区不超过 500,000 瓦片时覆盖全区，Z10 超过 9,216 瓦片或弹窗索引截取时该阈值改为 131,072。超出后使用城市窗口，Z11–Z12 最多 25×25，Z13–Z14 最多 21×21，Z15 最多 17×17。Z16 固定最多 11×11。窗口裁到源图附近，可留一圈瓦片。下列细节规则仅应用到所选层级。${count===5?'精简路网，全区保留一级以上道路和主要河流，中心附近补充较细街道。':''}
 
 ${overviewZh} ${nameRuleZh[code]} Z11–Z12 保留三级及以上道路，Z13–Z14 加入普通街道，Z15–Z16 在数据可用处加入服务道路等细节。Z13 起可加路名。相邻 PBF 的重复几何只保留一份。全屏用 0x42 灰度文字，弹窗 MPN2 用 80×18 像素地名。均为 4 位灰度细描边，高半字节在左。PBF 缺少 HeaderBBox 时，先用节点坐标推算范围，再校验所选城市。道路和面保持矢量。
 
@@ -73,6 +75,7 @@ function update() {
   status.textContent = '';
 }
 
+zoomSelect.addEventListener('change', update);
 language.addEventListener('map-language-change', update);
 document.querySelector('.map-source-actions a[href="#china-map-downloads"]')?.addEventListener('click', () => {
   byId('china-map-downloads').open = true;

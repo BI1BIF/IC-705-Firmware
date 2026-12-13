@@ -1,4 +1,4 @@
-import {englishLabel, project, unproject, within} from './osm.js?v=195';
+import {englishLabel, project, unproject, within} from './osm.js?v=195b';
 import {garminSection, overlaps} from './garmin-img.js?v=1';
 import {mapPlaces, placeName} from './places.js?v=195';
 
@@ -314,12 +314,21 @@ function popupGlyph(ctx,name) {
   return bytes;
 }
 
-function captionBlock(extent, places, shift = 11) {
+function captionBlock(extent, places, shift = 11, focus = null) {
   const captionGrid = 2 ** (26-shift);
   const [west,north] = project(extent[0],extent[3]);
   const [east,south] = project(extent[2],extent[1]);
-  const left = Math.floor(west*captionGrid), top = Math.floor(north*captionGrid);
-  const width = Math.ceil(east*captionGrid)-left, height = Math.ceil(south*captionGrid)-top;
+  let left = Math.floor(west*captionGrid), top = Math.floor(north*captionGrid);
+  let width = Math.ceil(east*captionGrid)-left, height = Math.ceil(south*captionGrid)-top;
+  // G41 can read only one MPN2 rectangle, at most 1024 cells per axis.
+  // Clip only the caption lookup, never the Z9/Z10 geometry.
+  if (focus) {
+    const [x,y] = project(...focus).map(v => Math.floor(v*captionGrid));
+    if (width > 1024) left = Math.max(left, Math.min(left+width-1024,x-512));
+    if (height > 1024) top = Math.max(top, Math.min(top+height-1024,y-512));
+    width = Math.min(width,1024);
+    height = Math.min(height,1024);
+  }
   if (width < 1 || height < 1 || width > 1024 || height > 1024) return null;
   const ctx = new OffscreenCanvas(80,18).getContext('2d',{willReadFrequently:true});
   ctx.fillStyle='#fff';
@@ -428,7 +437,7 @@ export async function packVector(levels, sources, geoNames, osmNames, language, 
     await new Promise(resolve=>setTimeout(resolve,0));
   }
   const end = offset+(captions?.size ?? 0);
-  if (end > 0x7fffffff) throw new Error('A vector MAP exceeds the radio file size limit');
+  if (end > 0x7fffffff) throw Object.assign(new Error('A vector MAP exceeds the radio file size limit'),{code:'fileLimit'});
   return {map:new Blob([words([0x3530374d,1,32+24*levels.length,end,256,3,levels.length,captions ? offset : 0,...descriptors],512),
     ...blocks,...(captions ? [captions] : [])]), details};
 }

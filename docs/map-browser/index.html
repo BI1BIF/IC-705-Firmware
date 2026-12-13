@@ -7,8 +7,8 @@
   <title>IC-705 APRS 地图转换</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../converter/map-agent.css?v=195">
-  <script src="app.js?v=195" type="module"></script>
-  <script type="module" src="../converter/map-agent.js?v=195"></script>
+  <script src="app.js?v=195b" type="module"></script>
+  <script type="module" src="../converter/map-agent.js?v=195b"></script>
 </head>
 <body>
   <main class="tool">
@@ -46,9 +46,20 @@
       </div>
       <span class="muted" data-place-status role="status"></span>
     </div>
-        <p id="detail-city-help" class="resource-note" data-en="Select a city in your map area for Z16 nearby. Type to filter the list. Automatic selection goes up to Z15.">从下拉列表中选地图范围内的城市，附近可生成 Z16。也可以先搜索再选择。自动选择最高 Z15。</p>
+        <p id="detail-city-help" class="resource-note" data-en="Detail is highest near this city. Leave blank to choose a main city automatically.">细节优先覆盖所选城市周边。留空时自动选择主要城市。</p>
         <p class="resource-note"><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames · CC BY 4.0</a></p>
       </fieldset>
+        <div class="map-language">
+        <label class="label" for="levels" data-en="Zoom levels">地图层级</label>
+        <select id="levels" name="levels" aria-describedby="level-help">
+          <option value="0" data-en="Auto (recommended)">自动（推荐）</option>
+          <option value="5" data-en="5 levels · Z9–Z13 · Compact">5 档 · Z9–Z13 · 精简</option>
+          <option value="6" data-en="6 levels · Z9–Z14">6 档 · Z9–Z14</option>
+          <option value="7" data-en="7 levels · Z9–Z15">7 档 · Z9–Z15</option>
+          <option value="8" data-en="8 levels · Z9–Z16 · Local detail">8 档 · Z9–Z16 · 局部精细</option>
+        </select>
+      </div>
+      <p class="resource-note" id="level-help" data-en="Auto uses 7 levels, or 8 with a city. For large files, try 5 for major roads and local streets near the center. Very large maps keep the overview, with popup names limited to the center region.">自动生成 7 档，选城市后为 8 档。大文件可试 5 档，保留主干路和中心附近的街道。超大区域保留全区概览，弹窗地名仅覆盖中心周边。</p>
       </fieldset>
       <section class="result" id="result" hidden>
         <div class="progress-line"><span id="status" role="status"></span><span id="percentage" aria-hidden="true"></span></div>

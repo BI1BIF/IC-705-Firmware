@@ -51,7 +51,7 @@ export function setupPlacePicker(section) {
       clean(label(row)).includes(query)) : group();
     const visible = matches.slice(0, 120);
     if (selected && !visible.includes(selected)) visible.unshift(selected);
-    const initial = country.value ? (english() ? 'Automatic (up to Z15)' : '自动选择（最高 Z15）')
+    const initial = country.value ? (english() ? 'Automatic' : '自动选择')
       : (english() ? 'Choose a country or region first' : '请先选择国家或地区');
     const options = visible.map(row => new Option(label(row), row[0]));
     if (query && !matches.length) {

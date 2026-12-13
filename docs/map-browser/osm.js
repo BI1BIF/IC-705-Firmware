@@ -165,13 +165,19 @@ function tags(keys, values, strings) {
 }
 
 
-export async function readMap(file, center, language, notify, smallerRegions, countryOverview = false) {
+export async function readMap(file, center, language, notify, smallerRegions, countryOverview = false, maxZoom = 16) {
   if (countryOverview) return readFeatures(file, center, language, notify, smallerRegions, true, true);
-  try {
-    return await readFeatures(file, center, language, notify, smallerRegions, false);
-  } catch (error) {
-    if (!(error instanceof MapDensityError)) throw error;
-    return readFeatures(file, center, language, notify, smallerRegions, true);
+  // Catch asynchronous scan failures as well as synchronous validation errors.
+  // The lightest scan retains local nodes by location without keeping national
+  // reference lists for every service road or forest boundary.
+  for (let pass = maxZoom === 13 ? 2 : 0; pass <= 2; ++pass) {
+    try {
+      return await readFeatures(file, center, language, notify, smallerRegions,
+        pass > 0, false, false, pass === 2, maxZoom);
+    } catch (error) {
+      if (!(error instanceof MapDensityError) || pass === 2) throw error;
+      notify('retry', pass + 1);
+    }
   }
 }
 
@@ -180,10 +186,18 @@ export function inferBounds(file, notify) {
   return readFeatures(file, null, 'local', notify, [], false, false, true);
 }
 
-async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince, countryOverview = false, boundsOnly = false) {
+async function readFeatures(file, center, language, notify, smallerRegions, lighterProvince, countryOverview = false, boundsOnly = false, compact = false, maxZoom = 16) {
   const nodes = new Map();
   const regionalRefs = new Set();
-  const detailRefs = new NodeReferences();
+  // A collision retains an extra coordinate only. Way lookup still uses full OSM IDs.
+  // This bounds compact reference storage even for extracts with >16M references.
+  const detailRefs = compact ? {
+    bits:new Uint8Array(1<<23),
+    add(id) { this.bits[(id>>>3)&0x7fffff] |= 1<<(id&7); },
+    has(id) { return this.bits[(id>>>3)&0x7fffff] & (1<<(id&7)); },
+    finish() {},
+    clear() { this.bits = null; },
+  } : new NodeReferences();
   const localNames = [];
   const paths = [];
   const label = language === 'en' ? englishLabel : t => nameKeys[language].map(key => t[key]).find(Boolean) || '';
@@ -298,10 +312,11 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
             const water = ['river', 'canal', 'stream'].includes(t.waterway);
             const area = t.natural === 'water' ? '#355665' : t.leisure === 'park' || t.landuse === 'forest' ? '#304137' : '';
             if (!(refs && (rank || water || area))) return;
+            if (maxZoom < 15 && rank === 1) return;
             if (countryOverview && rank !== 6 && t.waterway !== 'river') return;
             let id = 0;
             if (phase === 'survey') {
-              if (rank >= 4 || t.waterway === 'river' ||
+              if (compact ? (rank >= 5 || t.waterway === 'river') : rank >= 4 || t.waterway === 'river' ||
                   t.waterway === 'canal' || (!lighterProvince && t.natural === 'water')) {
                 while (refs.more) regionalRefs.add(id += signed(refs.number()));
               } else {
@@ -350,7 +365,7 @@ async function readFeatures(file, center, language, notify, smallerRegions, ligh
     if (phase === 'nodes') {regionalRefs.clear(); detailRefs.clear();}
   }
   if (!headerSeen || !nodes.size) throw new Error('The selected area has no usable map data');
-  return {origin: unproject(detailCenter), bounds, paths, places: language === 'en' ? localNames.filter(p => p.name) : localNames, nodeCount: nodes.size, lighterProvince};
+  return {origin: unproject(detailCenter), bounds, paths, places: language === 'en' ? localNames.filter(p => p.name) : localNames, nodeCount: nodes.size, lighterProvince, compact};
 }
 
 export const within = ([x, y], [w, s, e, n]) => x >= w && x <= e && y >= s && y <= n;

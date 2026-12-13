@@ -1,10 +1,10 @@
 import {MapDensityError} from './node-references.js?v=1';
-import {readMap} from './osm.js?v=195';
+import {readMap} from './osm.js?v=195b';
 import {atlasEntry, atlasZip} from './zip.js?v=4';
 import {unpackGarmin} from './garmin-archive.js?v=1';
 import {openGarminImg} from './garmin-img.js?v=1';
-import {buildGarminVector} from './garmin-vector.js?v=195';
-import {buildPbfVector} from './pbf-vector.js?v=195';
+import {buildGarminVector} from './garmin-vector.js?v=195b';
+import {buildPbfVector} from './pbf-vector.js?v=195b';
 
 const tfPath = 'IC-705/MAPS/';
 
@@ -52,7 +52,7 @@ async function convertGarmin({files:[file], center, language, labelFile}) {
       outputBytes:zip.size, mapBytes:map.size,center:resolvedCenter,coverage,levels:details,seconds:(performance.now()-start)/1000}});
   } catch (error) {
     if (signal.aborted) self.postMessage({cancelled:true});
-    else self.postMessage({error:error.message,code:error instanceof MapDensityError ? 'density' : undefined});
+    else self.postMessage({error:error.message,code:error instanceof MapDensityError ? 'density' : error.code});
   } finally {
     activeGarmin = undefined;
   }
@@ -63,11 +63,15 @@ self.onmessage = ({data}) => {
   return data.format === 'garmin' ? convertGarmin(data) : convertVector(data);
 };
 
-async function convertVector({files,center,language}) {
+async function convertVector({files,center,language,levels}) {
   const start = performance.now();
   const signal = new AbortController().signal;
   let lastPercent = -1;
   const notify = (stage,fraction,index=0) => {
+    if (stage === 'retry') {
+      self.postMessage({stage,percent:Math.max(0,lastPercent),fileNumber:index+1});
+      return;
+    }
     const ranges = {survey:[0,20],nodes:[20,43],roads:[43,100],draw:[60,96],zip:[96,99]};
     const [min,max] = ranges[stage];
     const value = min+(max-min)*fraction;
@@ -77,19 +81,21 @@ async function convertVector({files,center,language}) {
     self.postMessage({stage,percent:percentage,fileNumber:index+1});
   };
   try {
-    const {map,details,extent,inputs,center:resolved} = await buildPbfVector(files,center,language,notify,signal);
+    const {map,details,extent,inputs,center:resolved,popup} = await buildPbfVector(files,center,language,notify,signal,levels);
     notify('zip',.3);
     const readme = new Blob([`IC-705 APRS PBF vector map\nLanguage: ${language}\nSource files: ${files.map(file=>file.name).join(', ')}\n` +
       `Detail center (longitude, latitude): ${resolved.join(', ')}\n` +
+      'Popup names '+(popup.limited?'(regional window)':'(full index)')+' W,S,E,N: '+popup.bounds.map(v=>v.toFixed(5)).join(', ')+'\n' +
+      (inputs.some(i=>i.compact)?'Compact mode: primary roads and rivers across the region, finer streets near the center.\n':'') +
       details.map(({zoom,bounds})=>`Z${zoom}: ${bounds.map(v=>v.toFixed(5)).join(', ')}`).join('\n') +
       '\n\nZ9–Z10 cover the selected extracts. The finest local roads are clustered near the source cities and selected detail center.\n' +
       'Extract to the TF card root. Use IC-705 J140 or E140 v1.9.5 with its matching BIN files for this map (M705 variant 3, MPN2). Back up and replace any existing BJVEC.MAP.\n' +
       'Map data © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright\n']);
     const entries = await Promise.all([atlasEntry(tfPath+'BJVEC.MAP',map),atlasEntry('README.txt',readme)]);
     const zip = atlasZip(entries);
-    self.postMessage({zip,percent:100,evidence:{language,format:'vector',inputs,extent,center:resolved,levels:details,
+    self.postMessage({zip,percent:100,evidence:{language,format:'vector',inputs,popup,extent,center:resolved,levels:details,
       mapBytes:map.size,outputBytes:zip.size,seconds:(performance.now()-start)/1000}});
   } catch (error) {
-    self.postMessage({error:error.message,code:error instanceof MapDensityError ? 'density' : undefined});
+    self.postMessage({error:error.message,code:error instanceof MapDensityError ? 'density' : error.code});
   }
 }

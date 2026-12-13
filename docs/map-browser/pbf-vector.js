@@ -1,6 +1,6 @@
-import {project, unproject, readBounds, inferBounds, readMap, within} from './osm.js?v=195';
+import {project, unproject, readBounds, inferBounds, readMap, within} from './osm.js?v=195b';
 import {preparePaths} from './atlas.js?v=193-pbf';
-import {captionBlock, levelBox, packVector} from './garmin-vector.js?v=195';
+import {captionBlock, levelBox, packVector} from './garmin-vector.js?v=195b';
 import {MapDensityError} from './node-references.js?v=1';
 import {overviewRoad, overviewArea, overviewPriority} from './overview-policy.js?v=1';
 
@@ -58,7 +58,9 @@ function fullLevel(zoom, [west,south,east,north]) {
 
 const density = () => new MapDensityError('The selected PBF area is too large for one vector map.');
 
-export async function buildPbfVector(files, center, language, notify, signal) {
+export async function buildPbfVector(files, center, language, notify, signal, requested = 0) {
+  if (![0,5,6,7,8].includes(requested)) throw new Error('Invalid number of levels');
+  const maxZoom = 8 + (requested || (center ? 8 : 7));
   const headers = await Promise.all(files.map(readBounds));
   // Resolve missing extents sequentially before choosing the smallest matching file.
   if (center) {
@@ -74,7 +76,7 @@ export async function buildPbfVector(files, center, language, notify, signal) {
   for (const [index,file] of files.entries()) {
     const smaller = headers[index] ? headers.filter(bounds=>bounds && area(bounds)<area(headers[index])) : [];
     const focus = index === focusIndex ? center : null;
-    const source = await readMap(file,focus,language,(phase,fraction)=>notify(phase,fraction,index),smaller);
+    const source = await readMap(file,focus,language,(phase,fraction)=>notify(phase,fraction,index),smaller,false,maxZoom);
     preparePaths(source);
     points += source.nodeCount;
     paths += source.paths.length;
@@ -83,22 +85,35 @@ export async function buildPbfVector(files, center, language, notify, signal) {
     const labels = pbfVectorLabels(source);
     for (const label of labels.namedPlaces) geoNames.push(label);
     for (const label of labels.roadNames) roadNames.push(label);
-    inputs.push({source:file.name, bounds:source.bounds, center:source.origin});
+    inputs.push({source:file.name, bounds:source.bounds, center:source.origin, compact:source.compact});
   }
   const extent = [Math.min(...inputs.map(input=>input.bounds[0])), Math.min(...inputs.map(input=>input.bounds[1])),
     Math.max(...inputs.map(input=>input.bounds[2])), Math.max(...inputs.map(input=>input.bounds[3]))];
-  if (extent[0]<-180 || extent[2]>180 || extent[2]-extent[0]>180) throw density();
+  if (extent[0]<-180 || extent[2]>180 || extent[2]-extent[0]>180) throw Object.assign(new Error('Split maps at the date line.'),{code:'span'});
   const levels = [fullLevel(9,extent), fullLevel(10,extent)];
-  if (levels[1].width*levels[1].height > 9216) throw density();
+  const wide = levels[1].width * levels[1].height > 9216;
   const seed = center ?? inputs[0].center;
-  for (let z=11; z<=(center ? 16 : 15); z++) {
+  let limited = false;
+  let captions = captionBlock(extent,geoNames,11) ?? captionBlock(extent,geoNames,12);
+  if (!captions) {
+    limited = true;
+    captions = captionBlock(extent,geoNames,12,seed);
+  }
+  if (!captions) throw new Error('Invalid map bounds');
+  // For wide regions keep detail close to the actual city, instead of
+  // building hundreds of thousands of mostly empty high-zoom cells.
+  const tileLimit = wide || limited ? 131072 : 500000;
+  for (let z=11; z<=maxZoom; z++) {
     const whole = fullLevel(z,extent);
-    levels.push(z < 16 && whole.width*whole.height <= 500000
+    levels.push(z < 16 && whole.width*whole.height <= tileLimit
       ? whole : levelBox(z,extent,project(...seed)));
   }
-  const captions = captionBlock(extent,geoNames,11) ?? captionBlock(extent,geoNames,12);
-  if (!captions) throw density();
+  notify("draw",0);
   const data = await packVector(levels,sources,geoNames,roadNames,language,notify,signal,captions);
   if (!data.details.some(level=>level.roads)) throw new Error('No supported roads or waterways were found in the uploaded PBF areas');
-  return {...data, extent, inputs, center:seed};
+  const [shift,left,top,width,height] = new Uint32Array(await captions.slice(4,24).arrayBuffer());
+  const n = 2**(26-shift);
+  const [west,north] = unproject([left/n,top/n]);
+  const [east,south] = unproject([(left+width)/n,(top+height)/n]);
+  return {...data, extent, inputs, center:seed, popup:{limited,bounds:[west,south,east,north]}};
 }

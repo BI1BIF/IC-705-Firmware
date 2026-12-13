@@ -1,5 +1,5 @@
 import {conversionPaused, pausedMessage} from '../converter/maintenance.js?v=191';
-import {setupPlacePicker} from './places.js?v=195';
+import {setupPlacePicker} from './places.js?v=195b';
 import {setupReadyMaps} from './ready-maps.js?v=1';
 const embedded = Boolean(document.getElementById('map-browser-form'));
 const byId = id => document.getElementById(embedded ? `map-browser-${id}` : id);
@@ -13,7 +13,10 @@ const ui = {
   nodes: ['正在读取地图节点', 'Reading map nodes'], roads: ['正在读取道路和水系', 'Reading roads and waterways'],
   draw: ['正在生成地图和地名', 'Building map tiles and place names'],
   zip: ['正在打包地图 ZIP', 'Packing map ZIP'], done: ['地图已生成', 'Map is ready'],
-  density: ['地图数据量超出网页转换器的处理上限，请缩小区域或分批转换。', 'The map data exceeds this converter’s processing limit. Convert smaller areas or fewer files.'],
+  retry: ['数据密集，正在精简道路重新读取', 'Dense map, retrying with fewer features'],
+  fileLimit: ['单个地图文件须小于 2 GiB。请减少层级或缩小区域。','Each MAP must be under 2 GiB. Reduce zoom levels or area.'],
+  span: ['请将跨日期变更线或横跨超过 180° 的地区分开转换。','Split areas crossing the date line or spanning more than 180°.'],
+  density: ['地图节点或道路过多。可选 5 档精简，仍超限时请改用更小区域的 PBF。', 'Too many road or node records. Try 5 levels, or choose a smaller PBF if already using 5.'],
   error: ['转换未完成', 'Conversion failed'], cancelled: ['转换已取消', 'Conversion cancelled'],
   paused: [pausedMessage(false), pausedMessage(true)],
 };
@@ -28,6 +31,8 @@ const form = byId('form');
 const input = byId('pbf');
 const placeControls = document.querySelector('[data-place-picker]');
 const city = setupPlacePicker(placeControls);
+const levelPicker = form.elements.levels;
+let outcome;
 const mapLanguage = form.elements.language;
 mapLanguage.value = (embedded ? document.documentElement.lang === 'en' : english) ? 'en' : 'zh';
 mapLanguage.dispatchEvent(new Event('map-language-change'));
@@ -61,7 +66,16 @@ function render() {
   byId('result').dataset.state = fault ? 'error' : stage;
   const batch = running && count > 1 && stage !== 'zip' && stage !== 'draw'
     ? ` · ${fileNumber}/${count}` : '';
-  byId('status').textContent = stage ? ui[stage][Number(english)] + batch + (fault ? ` · ${fault === 'density' ? ui.density[Number(english)] : fault}` : '') : '';
+  byId('status').textContent = stage ? ui[stage][Number(english)] + batch + (fault ? ` · ${Object.hasOwn(ui,fault) ? ui[fault][Number(english)] : fault}` : '') : '';
+  if (stage === 'done' && outcome?.levels) {
+    const n = outcome.levels.length, size = (outcome.mapBytes/1048576).toFixed(1);
+    const clipped = outcome.popup?.limited;
+    const compact = outcome.inputs?.some(item=>item.compact);
+    byId('status').textContent += (english ? ' · '+n+' levels' : ' · '+n+' 档') +
+      ' (Z9–Z'+outcome.levels.at(-1).zoom+') · '+size+' MiB' +
+      (compact ? (english ? ' · Compact roads' : ' · 精简路网') : '') +
+      (clipped ? (english ? ' · Popup names near the center only. See README for bounds.' : ' · 弹窗地名仅覆盖中心周边，范围见 README。') : '');
+  }
   byId('percentage').textContent = running ? `${percent}%` : '';
   byId('progress').value = percent;
   byId('progress').hidden = !running;
@@ -85,11 +99,12 @@ byId('cancel').onclick = () => {
 };
 function resetResult() {
   if (url) URL.revokeObjectURL(url);
-  url = undefined;
+  url = outcome = undefined;
   stage = fault = '';
   render();
 }
 input.addEventListener('change', resetResult);
+levelPicker.addEventListener('change', resetResult);
 mapLanguage.addEventListener('change', () => {
   resetResult();
   mapLanguage.dispatchEvent(new Event('map-language-change'));
@@ -114,9 +129,10 @@ form.onsubmit = (event) => {
   percent = 0;
   fileNumber = 1;
   stage = 'survey';
-  worker = new Worker(new URL('./worker.js?v=195', import.meta.url), {type: 'module'});
+  worker = new Worker(new URL('./worker.js?v=195b', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
     if (data.zip) {
+      outcome = data.evidence;
       url = URL.createObjectURL(data.zip);
       byId('download').href = url;
       stage = 'done';
@@ -131,7 +147,7 @@ form.onsubmit = (event) => {
         'Map center is outside the source file':'所选城市不在上传的地图范围内。',
         'No supported roads or waterways were found in the uploaded PBF areas':'上传的地图范围内没有可用道路或水系。',
       };
-      fault = data.code === 'density' ? 'density' : (!english && errors[data.error]) || data.error;
+      fault = ['fileLimit','density','span'].includes(data.code) ? data.code : (!english && errors[data.error]) || data.error;
       finish();
     } else {
       ({stage, percent, fileNumber} = data);
@@ -139,7 +155,7 @@ form.onsubmit = (event) => {
     }
   };
   worker.onerror = ({message}) => { stage = 'error'; fault = message; finish(); };
-  worker.postMessage({files, format: 'vector', center: city.selection?.point ?? null, language: mapLanguage.value});
+  worker.postMessage({files, levels:Number(levelPicker.value), format: 'vector', center: city.selection?.point ?? null, language: mapLanguage.value});
   render();
 };
 
