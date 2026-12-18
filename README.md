@@ -69,33 +69,21 @@ Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixe
 
 **2026-12-18 · v1.10.0 · J140 / E140**
 
-新增｜FUNCTION 第 2 页增加天气与短波传播入口。连接 WLAN 后可查看天气预报、昼夜分布和波段传播信息，支持中英文。
+新增｜天气预报与短波传播功能，支持中英文显示。
 
-改进｜APRS 全屏地图显示频率、模式和航向。无定位时也能打开地图，有上次有效位置时优先使用。恢复定位后可跟随本机，手动平移后点定位键回中。
+改进｜APRS 全屏地图增加频率、模式和航向显示，支持上次位置恢复、定位跟随和平移后回中。优化 APRS、数字语音、FT 和 SSTV 连续切换时的资源释放。
 
-修复｜地图缩放时主旋钮误调频率、退出地图后 APRS 回频及 FUNCTION 刷新异常。修复 FT8／FT4 返回模式、偏好保存和 APRS 回复键盘问题。
+修复｜地图缩放误调频率、退出地图后 APRS 回频及 FUNCTION 刷新异常；FT8／FT4 返回模式异常及英文设置无法保存；加载 FT 后 APRS 新建消息按 ENT 直接返回；开启 APRS-IS 后 ACARS 无法启用；SSTV 接收时打开 TX 图片可能死机。
 
-修复｜隔离 SSTV 接收队列与功能切换代码，修复接收时打开 TX 图片可能导致的死机。改善 APRS、数字语音、FT 和 SSTV 连续切换时的内存释放与等待处理。
+安装｜日版和欧／美版均提供完整安装包，包含 DAT、配套 BIN、APP 和 LANG 文件。原有地图可继续使用。
 
-安装｜用对应地区原厂 1.40 DAT 转换，将 ZIP 内整个 IC-705 文件夹合并到卡根目录，包括 BIN、APP 和 LANG。保留旧槽文件及原有地图，无需重转。APRS 地图和 APRS-IS 联网为试验功能。
+Added | Weather forecasts and HF propagation, with Chinese and English displays.
 
-GitHub 反馈｜#59 修复加载 FT 后，APRS 新建消息按 ENT 直接返回的问题，恢复编辑、确认和 Send 流程。#15 修复 FT8／FT4 英文设置无法保存的问题，重启后保留语言及已有偏好。#62 修复 APRS-IS 开启后 ACARS 无法启用的资源切换问题，两区双槽的连续开关、延迟读卡、退出和返回 FM 已通过台架。
+Improved | The full-screen APRS map displays frequency, mode and course, restores the last position, follows the radio and recenters after panning. Improved resource release when switching between APRS, digital voice, FT and SSTV.
 
-仍待核实｜#38 SSTV 在 SSB 下无法接收，合成音频的 USB 双槽接收回放通过，实际射频及音频门控仍待故障录音和真机确认。#53 欧／美版 DMR 接收无声尚未定位，本次不标记为已修复。
+Fixed | Map zoom retuning the radio; APRS frequency recovery and FUNCTION refresh after leaving the map; FT8/FT4 mode restoration and English preferences failing to save; APRS New Message returning immediately after ENT once FT was loaded; ACARS failing to start while APRS-IS was enabled; a possible freeze when opening TX pictures during SSTV reception.
 
-Added | Open weather and HF propagation from FUNCTION page 2. Connect to WLAN for forecasts, day and night coverage and band conditions. Chinese and English are available.
-
-Improved | The full-screen APRS map shows frequency, mode and course. Open it without a GPS fix and use the last valid position when available. Tap the location button after panning to resume tracking.
-
-Fixed | Using the dial to zoom no longer retunes the radio. Fixed APRS frequency recovery and FUNCTION refresh after leaving the map, FT8/FT4 mode restoration and preference saving, and the APRS reply keyboard.
-
-Fixed | Separated the SSTV receive queue from the switching code to address a freeze when opening TX pictures during reception. Improved memory release and waiting when switching between APRS, digital voice, FT and SSTV.
-
-Install | Convert the original regional Icom 1.40 DAT. Merge the entire IC-705 folder into the card root, including BIN files and the APP and LANG folders. Keep old slot files and maps. No map conversion is needed for this update. APRS maps and APRS-IS connectivity are experimental.
-
-GitHub feedback | #59 fixes APRS New Message returning immediately after ENT once FT has been loaded, restoring editing, review and Send. #15 fixes FT8/FT4 English preferences failing to save, retaining language and existing preferences after restart. #62 fixes resource switching that prevented ACARS from starting while APRS-IS was enabled. Both regional slots passed repeated on/off, delayed card reads, cancellation and return-to-FM bench replays.
-
-Still under investigation | #38 SSTV reception in SSB passed synthetic-audio USB replays in both slots. RF and hardware audio gating still need a failure recording and on-radio confirmation. #53 DMR reception with no sound on E140 remains unresolved and is not listed as fixed.
+Installation | Complete installers for J140 and E140 include the DAT, matching BIN files, APP and LANG files. Existing maps remain usable.
 
 **2026-12-13 · v1.9.5 · J140 / E140**
 
