@@ -21,3 +21,6 @@ docs/map-browser/overview-zh.map.gz -text
 docs/map-browser/style.css -text
 docs/map-browser/worker.js -text
 docs/map-browser/zip.js -text
+# Checksummed card assets retain the upstream license bytes.
+docs/converter/1c05c68c34f97084-SC16OFL.TXT -text -whitespace
+docs/converter/771bf18c8633ea69-BEARSSL.TXT -text -whitespace

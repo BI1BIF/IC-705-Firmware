@@ -7,8 +7,8 @@
   <title>IC-705 APRS 地图转换</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../converter/map-agent.css?v=195">
-  <script src="app.js?v=195b" type="module"></script>
-  <script type="module" src="../converter/map-agent.js?v=195b"></script>
+  <script src="app.js?v=1100" type="module"></script>
+  <script type="module" src="../converter/map-agent.js?v=1100"></script>
 </head>
 <body>
   <main class="tool">
@@ -28,7 +28,7 @@
           <button id="pick" class="secondary" type="button" aria-describedby="file-summary file-limit" data-en="Choose PBF files">选择 PBF 文件</button>
           <span id="file-summary" aria-live="polite"></span>
         </div>
-        <p id="file-limit" class="muted" data-en="Merge one or more PBF files into one vector map. New maps require v1.9.5 and the matching BIN files. Older maps still work. Reconvert for clearer labels on the full map and in popups.">可将一个或多个 PBF 合并为一份流畅矢量地图。新图需先升级到 v1.9.5 并复制配套 BIN。旧图仍可用，重新转换后全屏和弹窗地名会更清晰。</p>
+        <p id="file-limit" class="muted" data-en="Merge one or more PBF files into one vector map. New maps require v1.9.5 or later and the matching BIN files. Older maps still work. Reconvert for clearer labels on the full map and in popups.">可将一个或多个 PBF 合并为一份流畅矢量地图。新图需先升级到 v1.9.5 或更高版本并复制配套 BIN。旧图仍可用，重新转换后全屏和弹窗地名会更清晰。</p>
       <div class="map-language">
         <label class="label" for="map-language" data-en="Map and popup language">地图与弹窗地名语言</label>
         <select id="map-language" name="language"><option value="local" data-en="Local names">当地名称</option>

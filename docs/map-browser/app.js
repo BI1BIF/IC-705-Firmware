@@ -129,7 +129,7 @@ form.onsubmit = (event) => {
   percent = 0;
   fileNumber = 1;
   stage = 'survey';
-  worker = new Worker(new URL('./worker.js?v=195b', import.meta.url), {type: 'module'});
+  worker = new Worker(new URL('./worker.js?v=1100', import.meta.url), {type: 'module'});
   worker.onmessage = ({data}) => {
     if (data.zip) {
       outcome = data.evidence;

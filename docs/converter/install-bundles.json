@@ -1,13 +1,13 @@
 [
   {
     "region": "J140",
-    "version": "v1.9.5",
+    "version": "v1.10.0",
     "size": 12259086,
     "stock": "2522f62211ad5fdb313e793f94bb0574a22327660bdbde47ba9124f424114e45",
-    "target": "25ff2e38989e48c12b7c81787b4a280889a3d408dd89ac5a0d8cac11d8d89fde",
-    "patch": "a2390c47c8fd240340c483648f738a6c24ea35a6f5597f9e1d6aad304ff69165.xor.bin",
-    "patchHash": "a2390c47c8fd240340c483648f738a6c24ea35a6f5597f9e1d6aad304ff69165",
-    "filename": "705J140V1-9-5.dat",
+    "target": "d3852e9a8b9fcb6a2aa4ba682e54f8af5f14ee4d2392cf2d2f55684902b0ef96",
+    "patch": "299965a49c8233d37bc3f8e6492d8eca1e214643bce3af632c32f966f4053f9c.xor.bin",
+    "patchHash": "299965a49c8233d37bc3f8e6492d8eca1e214643bce3af632c32f966f4053f9c",
+    "filename": "705J140V1-10-0.dat",
     "bins": [
       {
         "name": "DVRX123.BIN",
@@ -15,32 +15,67 @@
         "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
       },
       {
-        "name": "ISNJG41.BIN",
-        "asset": "3153e6547ad55e8b-ISNJG41.BIN",
-        "sha256": "3153e6547ad55e8b745afb76262fc13184b706ea09ed22b4a56798fea1b9d3f3"
+        "name": "ISNJG45.BIN",
+        "asset": "02b76dd12fc26468-ISNJG45.BIN",
+        "sha256": "02b76dd12fc264681f3194b5c1d2c4f6cb45982a9c934b270fc00ec64f4b5b91"
       },
       {
-        "name": "FTJ194.BIN",
-        "asset": "03ac6200edb01dc0-FTJ194.BIN",
-        "sha256": "03ac6200edb01dc0edfc72a428bbc69084a5499b6e96d236e0880ee0d0f05021"
+        "name": "FTJK01.BIN",
+        "asset": "16269a99fa4fe9eb-FTJK01.BIN",
+        "sha256": "16269a99fa4fe9eb2b32c0608608e247b8bf29a7360602ded3287e373c0bcce2"
       },
       {
         "name": "ACJ219.BIN",
         "asset": "c850ee6eb3c1f57f-ACJ219.BIN",
         "sha256": "c850ee6eb3c1f57ff1e0db8566856b6a4ed9d5f6d8b1035a2e2ab296b21a0f93"
+      },
+      {
+        "name": "APP/WXJ10.APP",
+        "asset": "4f95272f5199f296-WXJ10.APP",
+        "sha256": "4f95272f5199f296615873a7c5260d975364538294c30e188cfc51a91e83baee"
+      },
+      {
+        "name": "APP/HFJ04.APP",
+        "asset": "f8e1fb728c6e24e3-HFJ04.APP",
+        "sha256": "f8e1fb728c6e24e3ade882418ceced2bb8abfd5b7ddfc9aec64e715ccc3d4b9b"
+      },
+      {
+        "name": "APP/WXSCN1.BIN",
+        "asset": "43b8ad8565da6479-WXSCN1.BIN",
+        "sha256": "43b8ad8565da64797777a8d4c52cea48d49dcae108dce0f69db00e431003df01"
+      },
+      {
+        "name": "APP/HFROOT1.DER",
+        "asset": "2ce1cb0bf9d2f9e1-HFROOT1.DER",
+        "sha256": "2ce1cb0bf9d2f9e102993fbe215152c3b2dd0cabde1c68e5319b839154dbb7f5"
+      },
+      {
+        "name": "APP/BEARSSL.TXT",
+        "asset": "771bf18c8633ea69-BEARSSL.TXT",
+        "sha256": "771bf18c8633ea69ec9b07d2e604c4b99b7bef41b0f5ce6385d24df4448f61ca"
+      },
+      {
+        "name": "LANG/SC16V1.FNT",
+        "asset": "4bbf90c7c6f85678-SC16V1.FNT",
+        "sha256": "4bbf90c7c6f856782e7304417caa73b5c924f289cf4536baf845fedcc5bc008e"
+      },
+      {
+        "name": "LANG/SC16OFL.TXT",
+        "asset": "1c05c68c34f97084-SC16OFL.TXT",
+        "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
       }
     ],
-    "archive": "IC-705-J140-v1.9.5-Install.zip"
+    "archive": "IC-705-J140-v1.10.0-Install.zip"
   },
   {
     "region": "E140",
-    "version": "v1.9.5",
+    "version": "v1.10.0",
     "size": 12279020,
     "stock": "132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b",
-    "target": "86964e16169af589071148507f29770de4bfe97b58f64c6900078832966e2997",
-    "patch": "00c3ffd0bd46b8bdafbe519e4b6d9904104bf28ccec5dd74ec9c372a38abda72.xor.bin",
-    "patchHash": "00c3ffd0bd46b8bdafbe519e4b6d9904104bf28ccec5dd74ec9c372a38abda72",
-    "filename": "705E140V1-9-5.dat",
+    "target": "c6713921af5f5f54be1f90463fab8a0fe7e715e9fb9f7f3086eb595cc56f2a9c",
+    "patch": "1ee1c35947469e16f84c08e62cabb5c59f375354043222f483a0aace477c33d5.xor.bin",
+    "patchHash": "1ee1c35947469e16f84c08e62cabb5c59f375354043222f483a0aace477c33d5",
+    "filename": "705E140V1-10-0.dat",
     "bins": [
       {
         "name": "DV123.BIN",
@@ -48,21 +83,56 @@
         "sha256": "606fbb31fe216afbd6db3192db19b55b06a7e651b53adcaa59ec8794fa380746"
       },
       {
-        "name": "ISNEG41.BIN",
-        "asset": "0859ba5d7e9e6b45-ISNEG41.BIN",
-        "sha256": "0859ba5d7e9e6b4536ddf7766f834abeb2deb95fa82063410b8e7c997cbab350"
+        "name": "ISNEG45.BIN",
+        "asset": "0dbb1b9e2a512b23-ISNEG45.BIN",
+        "sha256": "0dbb1b9e2a512b23900385a132530180f3710bace374159ec55b82dc9ef648d1"
       },
       {
-        "name": "FTE194.BIN",
-        "asset": "354b975c341c44ac-FTE194.BIN",
-        "sha256": "354b975c341c44ac7a8f71070a61590a5031ec1af395a562ca34f0d8842f36ce"
+        "name": "FTEK02.BIN",
+        "asset": "9165934f60ca4b17-FTEK02.BIN",
+        "sha256": "9165934f60ca4b175dbe37110df70b301e175df61fbaed2e1af472ce8c19a8b0"
       },
       {
         "name": "ACE219.BIN",
         "asset": "550f1d765e13dd65-ACE219.BIN",
         "sha256": "550f1d765e13dd652fcea1e57df77a75959565e4b90b1f25bc5f8f53153bc1be"
+      },
+      {
+        "name": "APP/WXE10.APP",
+        "asset": "84c4619f8f6f0026-WXE10.APP",
+        "sha256": "84c4619f8f6f0026ece30648ee385c904c23d10fb620f4621c80c1dd502e50b1"
+      },
+      {
+        "name": "APP/HFE04.APP",
+        "asset": "c90800bd5073a239-HFE04.APP",
+        "sha256": "c90800bd5073a239472eda57741b655bd8691cf7f3b0564cf0dd061452f4ad30"
+      },
+      {
+        "name": "APP/WXSCN1.BIN",
+        "asset": "43b8ad8565da6479-WXSCN1.BIN",
+        "sha256": "43b8ad8565da64797777a8d4c52cea48d49dcae108dce0f69db00e431003df01"
+      },
+      {
+        "name": "APP/HFROOT1.DER",
+        "asset": "2ce1cb0bf9d2f9e1-HFROOT1.DER",
+        "sha256": "2ce1cb0bf9d2f9e102993fbe215152c3b2dd0cabde1c68e5319b839154dbb7f5"
+      },
+      {
+        "name": "APP/BEARSSL.TXT",
+        "asset": "771bf18c8633ea69-BEARSSL.TXT",
+        "sha256": "771bf18c8633ea69ec9b07d2e604c4b99b7bef41b0f5ce6385d24df4448f61ca"
+      },
+      {
+        "name": "LANG/SC16V1.FNT",
+        "asset": "4bbf90c7c6f85678-SC16V1.FNT",
+        "sha256": "4bbf90c7c6f856782e7304417caa73b5c924f289cf4536baf845fedcc5bc008e"
+      },
+      {
+        "name": "LANG/SC16OFL.TXT",
+        "asset": "1c05c68c34f97084-SC16OFL.TXT",
+        "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
       }
     ],
-    "archive": "IC-705-E140-v1.9.5-Install.zip"
+    "archive": "IC-705-E140-v1.10.0-Install.zip"
   }
 ]

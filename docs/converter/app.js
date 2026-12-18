@@ -1,6 +1,6 @@
 import { installZip } from "./install-zip.js";
 import { conversionPaused, pausedMessage } from "./maintenance.js?v=191";
-import { initNativeDemos } from "./native-demos.js?v=195";
+import { initNativeDemos } from "./native-demos.js?v=1100";
 const el = id => document.getElementById(id);
 let lang = "zh", release, downloadUrl, state = "", failed = false;
 try { if (localStorage.getItem("ic705-language") === "en") lang = "en"; } catch {}
@@ -13,7 +13,7 @@ const messages = {
   loadError:["无法加载版本信息，请刷新页面。","Could not load the release. Refresh to retry."],
   wrongBase:["底包不匹配。请选择 IC-705 原厂 1.40 的 705J140.dat 或 705E140.dat。","Choose the original IC-705 1.40 file, 705J140.dat or 705E140.dat."],
   badOutput:["补丁或输出校验失败，请刷新重试。","Verification failed. Refresh and retry."],
-  packaging:["正在校验配套 BIN 并生成安装 ZIP…","Verifying the BIN files and building the installer ZIP…"],
+  packaging:["正在校验卡件 并生成安装 ZIP…","Verifying card files and building the installer ZIP…"],
   checking:["正在校验原厂文件…","Checking the original firmware…"],
   readError:["无法读取文件，请重新选择原厂 DAT。","Could not read the file. Select the original DAT again."],
   building:["正在生成并校验固件…","Building and verifying firmware…"],
@@ -50,8 +50,19 @@ function render() {
   const pack = releases.find(item => item.region === el("sd-region").value);
   if (pack) {
     const files = [pack.filename, ...pack.bins.map(file => file.name)];
-    el("sd-tree").textContent = ["IC-705/", ...files.map((name, i) =>
-      (i === files.length - 1 ? "└── " : "├── ") + name)].join("\n");
+    const tree = ["IC-705/"];
+    const folders = [...new Set(files.filter(name => name.includes("/")).map(name => name.split("/")[0]))];
+    const top = [...files.filter(name => !name.includes("/")), ...folders.map(folder => folder + "/")];
+    top.forEach((name, index) => {
+      const last = index === top.length - 1;
+      tree.push((last ? "└── " : "├── ") + name);
+      if (name.endsWith("/")) {
+        const children = files.filter(path => path.startsWith(name));
+        children.forEach((path, i) => tree.push((last ? "    " : "│   ") +
+          (i === children.length - 1 ? "└── " : "├── ") + path.slice(name.length)));
+      }
+    });
+    el("sd-tree").textContent = tree.join("\n");
   }
   el("version").textContent = failed ? (lang === "en" ? "Unavailable" : "不可用") :
     target || (lang === "en" ? "Select a file" : "请选择底包");
@@ -251,10 +262,10 @@ try {
         item.filename !== "705" + item.region + "V" + item.version.slice(1).replaceAll(".", "-") + ".dat" ||
         item.filename.length > 27 ||
         item.archive !== "IC-705-" + item.region + "-" + item.version + "-Install.zip" ||
-        !Array.isArray(item.bins) || item.bins.length !== 4 ||
+        !Array.isArray(item.bins) || item.bins.length !== (item.version === "v1.10.0" ? 11 : 4) ||
         new Set(item.bins.map(file => file.name)).size !== item.bins.length ||
-        !item.bins.every(file => /^[A-Z0-9]{1,8}\.BIN$/.test(file.name) && hash.test(file.sha256) &&
-          file.asset === file.sha256.slice(0, 16) + "-" + file.name)) throw new Error("loadError");
+        !item.bins.every(file => /^(?:[A-Z0-9]{1,8}\.BIN|APP\/[A-Z0-9]{1,8}\.(?:APP|DER|BIN|TXT)|LANG\/[A-Z0-9]{1,8}\.(?:FNT|TXT))$/.test(file.name) && hash.test(file.sha256) &&
+          file.asset === file.sha256.slice(0, 16) + "-" + file.name.split("/").pop())) throw new Error("loadError");
     releases.push(item);
   }
   notes = await (await get("converter/release-notes.json")).json();

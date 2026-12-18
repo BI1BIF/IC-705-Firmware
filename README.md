@@ -1,30 +1,36 @@
 # IC-705 固件 · IC-705 Firmware
 
 
-**v1.9.5 · 日版 J140 / 欧／美版 E140 · 2026-12-13**
+**v1.10.0 · 日版 J140 / 欧／美版 E140 · 2026-12-18**
 
 **APRS 地图和 APRS-IS 联网为试验功能。APRS maps and APRS-IS connectivity are experimental.**
 
-BI1BIF 的非官方 IC-705 固件补丁。两区均支持 FT8／FT4、APRS 离线地图与 APRS-IS 联网、SSTV 收发历史、CW、ACARS 和数字语音接收，保留长按 POWER 的 A/B 切槽。
+BI1BIF 的非官方 IC-705 固件补丁。两区均支持天气和短波传播、 FT8／FT4、APRS 离线地图与 APRS-IS 联网、SSTV 收发历史、CW、ACARS 和数字语音接收，保留长按 POWER 的 A/B 切槽。
 
-Unofficial IC-705 firmware patches for Japan J140 and Europe/US E140. Both regions support FT8/FT4, offline APRS maps and APRS-IS connectivity, SSTV RX/TX history, CW, ACARS, digital-voice reception and long-POWER A/B slot switching.
+Unofficial IC-705 firmware patches for Japan J140 and Europe/US E140. Both regions support weather and HF propagation, FT8/FT4, offline APRS maps and APRS-IS connectivity, SSTV RX/TX history, CW, ACARS, digital-voice reception and long-POWER A/B slot switching.
 
-**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_9_5.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
+**[打开正式转换页 · Open converter](https://bi1bif.github.io/IC-705-Firmware/)** · [发布与验证 · Release and validation](docs/RELEASE_V1_10_0.md) · [地图使用 · Map guide](docs/IC705_MAPS.md)
 
-使用对应地区的 Icom **1.40 原厂 DAT** 转换，不能把旧补丁 DAT 当作输入。电台已安装原厂 1.41 或旧版补丁，网页输入仍为原厂 1.40。转换后下载包含 DAT 和四个配套 BIN 的安装 ZIP，解压到 TF 卡根目录，将 `IC-705` 与原目录合并；不要只替换 DAT。保留旧槽所需的原有 BIN、图片及日志。
+请选择本机地区的 Icom **1.40 原厂 DAT**。即使电台已安装 1.41 或旧补丁，转换也要使用原厂 1.40。解压安装 ZIP，将整个 `IC-705` 文件夹合并到 TF 卡根目录。保留原有文件，特别是旧槽的 BIN、应用、地图和日志。然后在电台上打开 **MENU → SET → SD Card → Firmware Update**，选择下表中的 DAT。
 
-Use the matching original Icom **1.40 DAT**, not a previously patched DAT, including when the radio runs Icom 1.41 or an earlier project patch. The converter produces one installer ZIP with the DAT and four matching regional BIN files. Extract it to the card root and merge `IC-705/`; update the complete package. Keep resources used by the old slot.
+Select the original Icom **1.40 DAT** for your region, even if the radio runs 1.41 or an earlier patch. Extract the installation ZIP and merge the whole `IC-705` folder into the card root. Keep the old slot’s files, maps and logs. Open **MENU → SET → SD Card → Firmware Update** on the radio and select the DAT below.
 
-| 地区 / Radio region | 固件 / DAT | 配套 BIN / Matching BIN files |
+| 地区 / Region | IC-705/ | IC-705/APP/ |
 |---|---|---|
-| J140 | `IC-705/705J140V1-9-5.dat` | `DVRX123.BIN`, `ISNJG41.BIN`, `FTJ194.BIN`, `ACJ219.BIN` |
-| E140 | `IC-705/705E140V1-9-5.dat` | `DV123.BIN`, `ISNEG41.BIN`, `FTE194.BIN`, `ACE219.BIN` |
+| J140 | `705J140V1-10-0.dat`, `DVRX123.BIN`, `ISNJG45.BIN`, `FTJK01.BIN`, `ACJ219.BIN` | `WXJ10.APP`, `HFJ04.APP` |
+| E140 | `705E140V1-10-0.dat`, `DV123.BIN`, `ISNEG45.BIN`, `FTEK02.BIN`, `ACE219.BIN` | `WXE10.APP`, `HFE04.APP` |
 
-网页将一个或多个 OSM PBF 合并为一份流畅矢量地图，提供中英文 Agent 提示词。解压后应有 `IC-705/MAPS/BJVEC.MAP`。旧地图仍可用。新版灰度地名需要先升级至 v1.9.5 和配套 BIN，再用原 PBF 转图。全屏地图可单指拖动，轻点定位回中，长按约半秒展开方向键。
+两区还需保留以下文件，安装 ZIP 已包含全部 12 个文件。
+Both regional installers include all 12 files. Keep these shared files in their original folders.
 
-The converter combines one or more OSM PBF files into a single smooth vector map at `IC-705/MAPS/BJVEC.MAP`. Agent prompts are available in Chinese and English. Existing maps still work. For grayscale labels, update to v1.9.5 with its BIN files, then reconvert the original PBF. Drag the full-screen map with one finger, tap the location button to recenter or hold it for about half a second to show the arrow keys.
+- `IC-705/APP/` → `WXSCN1.BIN`, `HFROOT1.DER`, `BEARSSL.TXT`
+- `IC-705/LANG/` → `SC16V1.FNT`, `SC16OFL.TXT`
 
-[历史发行 · Previous releases](https://github.com/BI1BIF/IC-705-Firmware/releases) · [本次源码 · Release source](docs/converter/IC-705-v1.9.5-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
+网页将一个或多个 OSM PBF 合并为一份流畅矢量地图，提供中英文 Agent 提示词。解压后应有 `IC-705/MAPS/BJVEC.MAP`。旧地图仍可用。从 v1.9.5 升级无需重转地图。全屏地图可单指拖动，轻点定位回中，长按约半秒展开方向键。
+
+The converter combines one or more OSM PBF files into a single smooth vector map at `IC-705/MAPS/BJVEC.MAP`. Agent prompts are available in Chinese and English. Existing maps still work. No map reconversion is needed when upgrading from v1.9.5. Drag the full-screen map with one finger, tap the location button to recenter or hold it for about half a second to show the arrow keys.
+
+[历史发行 · Previous releases](https://github.com/BI1BIF/IC-705-Firmware/releases) · [本次源码 · Release source](docs/converter/IC-705-v1.10.0-Source.zip) · [支持项目 · Support](https://ko-fi.com/bi1bif)
 
 ## 补丁使用与分发 · Patch use and distribution
 
@@ -36,6 +42,7 @@ This project’s IC-705 patches are available free of charge on the project webs
 
 | 功能 / Feature | 中文 | English |
 | --- | --- | --- |
+| WX / PROP | 连接 WLAN，在 FUNCTION 第 2 页查看天气和短波传播。 | Connect to WLAN and open FUNCTION page 2 for weather and HF propagation. |
 | ACARS · J140 / E140 | 航空波段 AM 下，从 FUNCTION 第 2 页开启接收，再从 QUICK → ACARS RX List 查看航班和报文。 | In airband AM, enable reception on FUNCTION page 2 and open QUICK → ACARS RX List to browse flights and messages. |
 | CW DECODE | 在 CW 模式下查看译文、速度和波形；点 HOLD/CLR 可冻结译文，长按清屏。 | Read decoded Morse text, speed and waveform in CW mode. Tap HOLD/CLR to freeze the text, or hold it to clear. |
 | SSTV RX | 在 PICTURE → SSTV 自动识别模式，使用 SAVE/HIST 保存、回看图片。Robot 36 收到帧头后可在短暂衰落中保留行号。 | Open PICTURE → SSTV for automatic mode detection. SAVE/HIST saves and recalls images. After a valid header, Robot 36 retains the scan position through short fades. |
@@ -59,6 +66,28 @@ Operators have tested CW and SSTV on hardware with TX3. All 23 TX4 modes passed 
 补丁统一使用 **v主版本.功能版本.修订号**。重大升级递增第一位，新增功能递增第二位，修复递增第三位。日版 J140 和欧／美版 E140 的同一次更新共用一个版本号。
 
 Patch releases use **vMAJOR.MINOR.PATCH**. Major upgrades, new features and fixes increment the first, second and third numbers respectively. Regional builds of the same release share a version.
+
+**2026-12-18 · v1.10.0 · J140 / E140**
+
+新增｜FUNCTION 第 2 页增加天气与短波传播入口。连接 WLAN 后可查看天气预报、昼夜分布和波段传播信息，支持中英文。
+
+改进｜APRS 全屏地图显示频率、模式和航向。无定位时也能打开地图，有上次有效位置时优先使用。恢复定位后可跟随本机，手动平移后点定位键回中。
+
+修复｜地图缩放时主旋钮误调频率、退出地图后 APRS 回频及 FUNCTION 刷新异常。修复 FT8／FT4 返回模式、偏好保存和 APRS 回复键盘问题。
+
+修复｜隔离 SSTV 接收队列与功能切换代码，修复接收时打开 TX 图片可能导致的死机。改善 APRS、数字语音、FT 和 SSTV 连续切换时的内存释放与等待处理。
+
+安装｜用对应地区原厂 1.40 DAT 转换，将 ZIP 内整个 IC-705 文件夹合并到卡根目录，包括 BIN、APP 和 LANG。保留旧槽文件及原有地图，无需重转。APRS 地图和 APRS-IS 联网为试验功能。
+
+Added | Open weather and HF propagation from FUNCTION page 2. Connect to WLAN for forecasts, day and night coverage and band conditions. Chinese and English are available.
+
+Improved | The full-screen APRS map shows frequency, mode and course. Open it without a GPS fix and use the last valid position when available. Tap the location button after panning to resume tracking.
+
+Fixed | Using the dial to zoom no longer retunes the radio. Fixed APRS frequency recovery and FUNCTION refresh after leaving the map, FT8/FT4 mode restoration and preference saving, and the APRS reply keyboard.
+
+Fixed | Separated the SSTV receive queue from the switching code to address a freeze when opening TX pictures during reception. Improved memory release and waiting when switching between APRS, digital voice, FT and SSTV.
+
+Install | Convert the original regional Icom 1.40 DAT. Merge the entire IC-705 folder into the card root, including BIN files and the APP and LANG folders. Keep old slot files and maps. No map conversion is needed for this update. APRS maps and APRS-IS connectivity are experimental.
 
 **2026-12-13 · v1.9.5 · J140 / E140**
 

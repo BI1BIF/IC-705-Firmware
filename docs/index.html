@@ -9,12 +9,12 @@
   <title>IC-705 固件转换器 · BI1BIF</title>
   <link rel="stylesheet" href="converter/home.css?v=190">
   <script src="converter/theme.js"></script>
-  <script type="module" src="converter/app.js?v=195"></script>
+  <script type="module" src="converter/app.js?v=1100"></script>
   <script type="module" src="converter/support.js?v=3"></script>
   <link rel="stylesheet" href="converter/support-dialog.css?v=2">
   <link rel="stylesheet" href="converter/map-agent.css?v=195">
-  <script type="module" src="converter/map-agent.js?v=195b"></script>
-  <script type="module" src="map-browser/app.js?v=195b"></script>
+  <script type="module" src="converter/map-agent.js?v=1100"></script>
+  <script type="module" src="map-browser/app.js?v=1100"></script>
 
 
 
@@ -66,7 +66,7 @@
       <a id="save" class="primary" hidden download>手动保存</a>
       <p class="hint" id="sd-path" hidden><span data-en="Extract the installer ZIP to the TF card root and merge its folder">将安装 ZIP 解压到 TF 卡根目录，并合并包内目录</span> <code id="output-path"></code></p>
       <p class="local-note" data-en="Your original file is processed locally in this browser.">原厂文件只在当前浏览器内处理。</p>
-      <p class="resource-note" data-en="The installation ZIP includes the firmware DAT and all four BIN files for your radio.">安装 ZIP 包含刷机 DAT 和该地区所需的四个 BIN。</p>
+      <p class="resource-note" data-en="Merge the full IC-705 folder, including the DAT, four BIN files, APP and LANG. Keep old slot files.">请整包解压并合并 IC-705 文件夹，包括 DAT、四个 BIN、APP 和 LANG 目录。保留旧槽文件。</p>
       <p class="converter-foot"><a href="#sd-files" data-en="TF card folder preview">TF 卡目录预览</a><a href="#firmware-risk" data-en="Read before flashing">刷写须知</a></p>
     </div>
     <figure class="radio-demo" aria-labelledby="demo-heading">
@@ -168,7 +168,7 @@
           <button id="map-browser-pick" class="secondary" type="button" aria-describedby="map-browser-file-summary map-browser-file-limit" data-en="Choose PBF files">选择 PBF 文件</button>
           <span id="map-browser-file-summary" aria-live="polite"></span>
         </div>
-        <p id="map-browser-file-limit" class="muted" data-en="Merge one or more PBF files into one vector map. New maps require v1.9.5 and the matching BIN files. Older maps still work. Reconvert for clearer labels on the full map and in popups.">可将一个或多个 PBF 合并为一份流畅矢量地图。新图需先升级到 v1.9.5 并复制配套 BIN。旧图仍可用，重新转换后全屏和弹窗地名会更清晰。</p>
+        <p id="map-browser-file-limit" class="muted" data-en="Merge one or more PBF files into one vector map. New maps require v1.9.5 or later and the matching BIN files. Older maps still work. Reconvert for clearer labels on the full map and in popups.">可将一个或多个 PBF 合并为一份流畅矢量地图。新图需先升级到 v1.9.5 或更高版本并复制配套 BIN。旧图仍可用，重新转换后全屏和弹窗地名会更清晰。</p>
       <div class="map-language">
         <label class="label" for="map-browser-map-language" data-en="Map and popup language">地图与弹窗地名语言</label>
         <select id="map-browser-map-language" name="language"><option value="local" data-en="Local names">当地名称</option>

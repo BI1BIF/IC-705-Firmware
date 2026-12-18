@@ -89,7 +89,7 @@ async function convertVector({files,center,language,levels}) {
       (inputs.some(i=>i.compact)?'Compact mode: primary roads and rivers across the region, finer streets near the center.\n':'') +
       details.map(({zoom,bounds})=>`Z${zoom}: ${bounds.map(v=>v.toFixed(5)).join(', ')}`).join('\n') +
       '\n\nZ9–Z10 cover the selected extracts. The finest local roads are clustered near the source cities and selected detail center.\n' +
-      'Extract to the TF card root. Use IC-705 J140 or E140 v1.9.5 with its matching BIN files for this map (M705 variant 3, MPN2). Back up and replace any existing BJVEC.MAP.\n' +
+      'Extract to the TF card root. Use IC-705 J140 or E140 v1.9.5 or later with its matching BIN files for this map (M705 variant 3, MPN2). Back up and replace any existing BJVEC.MAP.\n' +
       'Map data © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright\n']);
     const entries = await Promise.all([atlasEntry(tfPath+'BJVEC.MAP',map),atlasEntry('README.txt',readme)]);
     const zip = atlasZip(entries);

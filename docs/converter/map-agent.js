@@ -41,7 +41,7 @@ function vectorPrompt(region, code, city, point) {
 Map language: ${code === 'zh' ? 'Chinese (zh)' : code === 'en' ? 'English (en)' : 'Local names'}
 Detail city: ${city || 'automatic'}${point ? ` (${point[1]}, ${point[0]})` : ''}
 
-Create a smooth APRS vector-map ZIP for IC-705 J140 v1.9.5 or E140 v1.9.5 firmware. Resolve the coverage and download the smallest OpenStreetMap .osm.pbf extracts that cover it. For China use https://osm.asia/ or the public province directory ${sourceDirectory}. Elsewhere use https://download.geofabrik.de/. Check the actual download, source date and coverage. Implement and run the conversion locally using ordinary PBF and imaging libraries, such as osmium and Pillow. Return the actual verified ZIP.
+Create a smooth APRS vector-map ZIP for IC-705 J140 v1.10.0 or E140 v1.10.0 firmware. Resolve the coverage and download the smallest OpenStreetMap .osm.pbf extracts that cover it. For China use https://osm.asia/ or the public province directory ${sourceDirectory}. Elsewhere use https://download.geofabrik.de/. Check the actual download, source date and coverage. Implement and run the conversion locally using ordinary PBF and imaging libraries, such as osmium and Pillow. Return the actual verified ZIP.
 
 Generate exactly ${count} consecutive levels Z9–Z${8+count} in one file. Require a non-wrapping source union spanning at most 180° and an in-bounds city. Z9 and Z10 cover the union. For popup labels first try full MPN2 at shift 11, then 12. If both exceed 1024 cells on either axis, use shift 12, center a window of up to 1024×1024 cells on the city, clamp it within the extent, and state its bounds in the README. Keep the overview intact. For Z11–Z15 use full levels up to 500,000 tiles per level, reduced to 131,072 if Z10 exceeds 9,216 tiles or popup coverage is windowed. Otherwise use a city window of 25×25 tiles at Z11–Z12, 21×21 at Z13–Z14 or 17×17 at Z15. Z16 always uses 11×11. Clip each window to source bounds plus one tile. If no city is specified, use a main city in the first input. Apply the following detail rules only to requested levels. ${count===5?'Use compact mode. Across the region retain primary or higher roads and rivers. Add finer roads near the center.':''}
 
@@ -52,7 +52,7 @@ Include OSM attribution, source URLs and dates, coverage by zoom, and the detail
 地图语言：${code === 'zh' ? '中文（zh）' : code === 'en' ? 'English（en）' : '当地名称'}
 细节优先城市：${city || '自动选择'}${point ? `（纬度 ${point[1]}，经度 ${point[0]}）` : ''}
 
-为 IC-705 日版 J140 v1.9.5 或欧／美版 E140 v1.9.5 固件生成流畅 APRS 矢量地图 ZIP。确认覆盖范围，下载能覆盖它的最小 OpenStreetMap .osm.pbf。中国地区可用 https://osm.asia/ 或项目省级目录 ${sourceDirectory}，其他地区用 https://download.geofabrik.de/。检查下载链接、数据日期和覆盖范围。用 osmium、Pillow 等通用库自行编写并运行转换，最后交付已校验的成品 ZIP。
+为 IC-705 日版 J140 v1.10.0 或欧／美版 E140 v1.10.0 固件生成流畅 APRS 矢量地图 ZIP。确认覆盖范围，下载能覆盖它的最小 OpenStreetMap .osm.pbf。中国地区可用 https://osm.asia/ 或项目省级目录 ${sourceDirectory}，其他地区用 https://download.geofabrik.de/。检查下载链接、数据日期和覆盖范围。用 osmium、Pillow 等通用库自行编写并运行转换，最后交付已校验的成品 ZIP。
 
 生成一份合区矢量文件，连续 ${count} 档，Z9–Z${8+count}。选区不得跨日期变更线或宽于 180°，指定城市必须在源图内，未指定则选第一份源图主要城市。Z9、Z10 覆盖全区。弹窗 MPN2 索引依次尝试 shift 11、12，仍超范围时用 shift 12，以城市为中心截取最多 1024×1024 格，靠边时向内平移，README 写明范围，保留全区概览。Z11–Z15 单档全区不超过 500,000 瓦片时覆盖全区，Z10 超过 9,216 瓦片或弹窗索引截取时该阈值改为 131,072。超出后使用城市窗口，Z11–Z12 最多 25×25，Z13–Z14 最多 21×21，Z15 最多 17×17。Z16 固定最多 11×11。窗口裁到源图附近，可留一圈瓦片。下列细节规则仅应用到所选层级。${count===5?'精简路网，全区保留一级以上道路和主要河流，中心附近补充较细街道。':''}
 
