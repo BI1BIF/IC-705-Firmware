@@ -14,6 +14,10 @@
 
 安装｜用对应地区原厂 1.40 DAT 转换，将 ZIP 内整个 IC-705 文件夹合并到卡根目录，包括 BIN、APP 和 LANG。保留旧槽文件及原有地图，无需重转。APRS 地图和 APRS-IS 联网为试验功能。
 
+GitHub 反馈｜#59 修复加载 FT 后，APRS 新建消息按 ENT 直接返回的问题，恢复编辑、确认和 Send 流程。#15 修复 FT8／FT4 英文设置无法保存的问题，重启后保留语言及已有偏好。#62 修复 APRS-IS 开启后 ACARS 无法启用的资源切换问题，两区双槽的连续开关、延迟读卡、退出和返回 FM 已通过台架。
+
+仍待核实｜#38 SSTV 在 SSB 下无法接收，合成音频的 USB 双槽接收回放通过，实际射频及音频门控仍待故障录音和真机确认。#53 欧／美版 DMR 接收无声尚未定位，本次不标记为已修复。
+
 Added | Open weather and HF propagation from FUNCTION page 2. Connect to WLAN for forecasts, day and night coverage and band conditions. Chinese and English are available.
 
 Improved | The full-screen APRS map shows frequency, mode and course. Open it without a GPS fix and use the last valid position when available. Tap the location button after panning to resume tracking.
@@ -23,6 +27,10 @@ Fixed | Using the dial to zoom no longer retunes the radio. Fixed APRS frequency
 Fixed | Separated the SSTV receive queue from the switching code to address a freeze when opening TX pictures during reception. Improved memory release and waiting when switching between APRS, digital voice, FT and SSTV.
 
 Install | Convert the original regional Icom 1.40 DAT. Merge the entire IC-705 folder into the card root, including BIN files and the APP and LANG folders. Keep old slot files and maps. No map conversion is needed for this update. APRS maps and APRS-IS connectivity are experimental.
+
+GitHub feedback | #59 fixes APRS New Message returning immediately after ENT once FT has been loaded, restoring editing, review and Send. #15 fixes FT8/FT4 English preferences failing to save, retaining language and existing preferences after restart. #62 fixes resource switching that prevented ACARS from starting while APRS-IS was enabled. Both regional slots passed repeated on/off, delayed card reads, cancellation and return-to-FM bench replays.
+
+Still under investigation | #38 SSTV reception in SSB passed synthetic-audio USB replays in both slots. RF and hardware audio gating still need a failure recording and on-radio confirmation. #53 DMR reception with no sound on E140 remains unresolved and is not listed as fixed.
 
 ## 安装 / Installation
 

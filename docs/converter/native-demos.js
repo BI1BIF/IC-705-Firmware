@@ -1,4 +1,4 @@
-const names = {ftx:"FT8",ft4:"FT4",aprs:"APRS",aprsmap:"APRS Map / APRS-IS",sstv:"SSTV",radio:"CW",digital:"DMR / YSF / P25"};
+const names = {weather:"Weather / 天气",propagation:"HF propagation / 短波传播",ftx:"FT8",ft4:"FT4",aprs:"APRS",aprsmap:"APRS Map / APRS-IS",sstv:"SSTV",radio:"CW",digital:"DMR / YSF / P25"};
 
 export async function initNativeDemos() {
   const screen = document.getElementById("demo-screen");
@@ -21,10 +21,11 @@ export async function initNativeDemos() {
     return cache.get(src);
   }
   function controls() {
+    const source=manifest?.capture_sources?.[current.key];
     const badge=document.getElementById("demo-version-note");
     if(badge) badge.textContent=document.documentElement.lang==="en"
-      ?"Native-screen replay"+(current.key==="aprsmap"?" · APRS maps and APRS-IS connectivity are experimental":"")
-      :"原生界面演示"+(current.key==="aprsmap"?" · APRS 地图和 APRS-IS 联网为试验功能":"");
+      ?"Native-screen replay"+(source?" · "+source.version:"")+(current.key==="aprsmap"?" · APRS maps and APRS-IS connectivity are experimental":"")
+      :"原生界面演示"+(source?" · "+source.version:"")+(current.key==="aprsmap"?" · APRS 地图和 APRS-IS 联网为试验功能":"");
     toggle.dataset.playing = String(playing);
     toggle.ariaLabel = playing ? "暂停演示 / Pause demo" : "播放演示 / Play demo";
     document.getElementById("demo-play").hidden = playing;
@@ -46,10 +47,14 @@ export async function initNativeDemos() {
     }
     controls();schedule();
   }
+  function framesFor(key) {
+    const lang=document.documentElement.lang==="en"?"en":"zh";
+    return manifest.locales?.[lang]?.[key] || manifest.features[key];
+  }
   function schedule() {
     clearTimeout(timer);
     if (!manifest || !active()) return;
-    const frames = manifest.features[current.key];
+    const frames = framesFor(current.key);
     const nextIndex = current.index + 1;
     timer = setTimeout(() => {
       if (nextIndex < frames.length) show(current.key,nextIndex,true);
@@ -62,7 +67,7 @@ export async function initNativeDemos() {
   async function show(key,index,automatic=false) {
     clearTimeout(timer);
     const ticket = ++revision;
-    const frame = manifest.features[key][index];
+    const frame = framesFor(key)[index];
     try {
       const incoming = await load(frame.src);
       if (ticket !== revision || automatic && !active()) return;
@@ -94,8 +99,11 @@ export async function initNativeDemos() {
     if (event.detail.version) releaseVersion=event.detail.version;
     checkVersion();
   });
+  new MutationObserver(() => {
+    if (manifest && !unavailable && compatible) show(current.key,0);
+  }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   try {
-    const response=await fetch(new URL("native-demos.json?v=1100",import.meta.url));
+    const response=await fetch(new URL("native-demos.json?v=1100d",import.meta.url));
     if (!response.ok) throw Error("demo manifest");
     manifest=await response.json();
     checkVersion();

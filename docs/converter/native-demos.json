@@ -598,64 +598,133 @@
     ],
     "aprsmap": [
       {
-        "src": "images/aprs-v195/entry.png",
-        "duration": 1600,
+        "src": "images/native-v1100/map-open.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/progress-2.png",
-        "duration": 180,
+        "src": "images/native-v1100/map-moving.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/progress-4.png",
-        "duration": 180,
+        "src": "images/native-v1100/map-recenter.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/progress-6.png",
-        "duration": 180,
+        "src": "images/native-v1100/map-zoom-in.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/progress-8.png",
-        "duration": 180,
+        "src": "images/native-v1100/map-manual.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/progress-10.png",
-        "duration": 180,
+        "src": "images/native-v1100/map-manual-moving.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/progress-12.png",
-        "duration": 180,
+        "src": "images/native-v1100/map-manual-return.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/end.png",
-        "duration": 1100,
+        "src": "images/native-v1100/map-expanded-pan.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/pad.png",
-        "duration": 1650,
+        "src": "images/native-v1100/map-expanded-return.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/fold.png",
-        "duration": 700,
+        "src": "images/native-v1100/map-resume.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/in.png",
-        "duration": 1600,
+        "src": "images/native-v1100/map-north.png",
+        "duration": 1250,
         "tx": false
       },
       {
-        "src": "images/aprs-v195/back.png",
-        "duration": 2100,
-        "tx": true
+        "src": "images/native-v1100/map-northeast.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/map-east.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/map-south.png",
+        "duration": 1250,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/map-west.png",
+        "duration": 1250,
+        "tx": false
+      }
+    ],
+    "weather": [
+      {
+        "src": "images/native-v1100/weather-zh-0.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/weather-zh-1.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/weather-zh-2.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/weather-zh-3.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/weather-zh-4.png",
+        "duration": 1350,
+        "tx": false
+      }
+    ],
+    "propagation": [
+      {
+        "src": "images/native-v1100/propagation-zh-0.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/propagation-zh-1.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/propagation-zh-2.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/propagation-zh-3.png",
+        "duration": 1350,
+        "tx": false
+      },
+      {
+        "src": "images/native-v1100/propagation-zh-4.png",
+        "duration": 1350,
+        "tx": false
       }
     ]
   },
@@ -666,5 +735,139 @@
     "v1.9.5",
     "v1.10.0"
   ],
-  "aprsmap_capture_dat_sha256": "25ff2e38989e48c12b7c81787b4a280889a3d408dd89ac5a0d8cac11d8d89fde"
+  "aprsmap_capture_dat_sha256": "25ff2e38989e48c12b7c81787b4a280889a3d408dd89ac5a0d8cac11d8d89fde",
+  "locales": {
+    "zh": {
+      "weather": [
+        {
+          "src": "images/native-v1100/weather-zh-0.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-zh-1.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-zh-2.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-zh-3.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-zh-4.png",
+          "duration": 1350,
+          "tx": false
+        }
+      ],
+      "propagation": [
+        {
+          "src": "images/native-v1100/propagation-zh-0.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-zh-1.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-zh-2.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-zh-3.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-zh-4.png",
+          "duration": 1350,
+          "tx": false
+        }
+      ]
+    },
+    "en": {
+      "weather": [
+        {
+          "src": "images/native-v1100/weather-en-0.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-en-1.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-en-2.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-en-3.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/weather-en-4.png",
+          "duration": 1350,
+          "tx": false
+        }
+      ],
+      "propagation": [
+        {
+          "src": "images/native-v1100/propagation-en-0.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-en-1.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-en-2.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-en-3.png",
+          "duration": 1350,
+          "tx": false
+        },
+        {
+          "src": "images/native-v1100/propagation-en-4.png",
+          "duration": 1350,
+          "tx": false
+        }
+      ]
+    }
+  },
+  "capture_sources": {
+    "weather": {
+      "version": "v1.10.0",
+      "region": "J140",
+      "dat_sha256": "d3852e9a8b9fcb6a2aa4ba682e54f8af5f14ee4d2392cf2d2f55684902b0ef96",
+      "simulated_inputs": true
+    },
+    "propagation": {
+      "version": "v1.10.0",
+      "region": "J140",
+      "dat_sha256": "d3852e9a8b9fcb6a2aa4ba682e54f8af5f14ee4d2392cf2d2f55684902b0ef96",
+      "simulated_inputs": true
+    },
+    "aprsmap": {
+      "version": "v1.10.0",
+      "region": "J140",
+      "dat_sha256": "d3852e9a8b9fcb6a2aa4ba682e54f8af5f14ee4d2392cf2d2f55684902b0ef96",
+      "simulated_inputs": true
+    }
+  }
 }
