@@ -8,7 +8,21 @@
 
 ## 待发布清单
 
-当前尚无已登记的待发布项。功能会话就绪后在此登记。
+**2026-12-19 · APRS editor prompts (#68), ready for integration — J140 / E140.**
+Baseline public v1.10.0 (`630090a0850b1193262a3745decac639363c4b6d`, Icom 1.40).
+Adds field-specific keyboard captions and restores the stock Comment caption on
+exit/cleanup; retains ownership during the resident busy poll. Branch
+`fix/aprs-editor-prompts-68`; patch `.analysis/issue68-delivery/issue-68.patch`.
+Implementation: `samples/aprs-slot-ui.c`; reproducible native keyboard replay:
+`tools/replay_705_aprs_prompts.py`. [Scope, checks and limitations](APRS_EDITOR_PROMPTS.md).
+Standalone ARM build / native UI replay passes for both regions (19 screens each),
+including ENT transitions, cancel/reopen, both language settings, busy polling and
+caption restoration. Evidence: `.analysis/aprs-prompts-final/{J140,E140}/verification.json`
+and accompanying PNGs. Current checkpoint: source fix and offline checks complete;
+next acceptance: integrate with each region's current four-mode release, then
+verify captions, reply paths and SD Quick Text saves on a physical radio. No DAT,
+public release or version bump prepared. Direct dash key / invalid-callsign
+feedback are separate follow-ups.
 
 ## 发布记录
 
