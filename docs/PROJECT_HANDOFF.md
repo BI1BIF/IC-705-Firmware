@@ -12,7 +12,8 @@
 Baseline public v1.10.0 (`630090a0850b1193262a3745decac639363c4b6d`, Icom 1.40).
 Adds field-specific keyboard captions and restores the stock Comment caption on
 exit/cleanup; retains ownership during the resident busy poll. Branch
-`fix/aprs-editor-prompts-68`; patch `.analysis/issue68-delivery/issue-68.patch`.
+`fix/aprs-editor-prompts-68` ([draft PR #79](https://github.com/BI1BIF/IC-705-Firmware/pull/79));
+patch `.analysis/issue68-delivery/issue-68.patch`.
 Implementation: `samples/aprs-slot-ui.c`; reproducible native keyboard replay:
 `tools/replay_705_aprs_prompts.py`. [Scope, checks and limitations](APRS_EDITOR_PROMPTS.md).
 Standalone ARM build / native UI replay passes for both regions (19 screens each),
