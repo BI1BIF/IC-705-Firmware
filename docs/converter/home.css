@@ -48,6 +48,31 @@ code { font-size: .88em; overflow-wrap: anywhere; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; color: var(--muted); }
 .icon-button:hover { background: var(--surface-2); color: var(--text); }
 #theme-toggle { font-size: 1.4rem; }
+.open705cn {
+  display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 10px 22px;
+  border: 1px solid var(--border); border-radius: 9px; color: var(--text); text-decoration: none;
+  background: linear-gradient(105deg, #25bd971c, #3498db0a), var(--surface);
+}
+.open705cn strong { font-size: 1.38rem; letter-spacing: -.035em; line-height: 1.25; }
+.open705cn strong span, .open705cn-cta { color: var(--accent); }
+.open705cn-intro { font-size: .94rem; font-weight: 550; }
+.open705cn-detail { color: var(--muted); font-size: .85rem; }
+.open705cn svg { flex: 1; min-width: 0; color: var(--accent); opacity: .7; mask-image: linear-gradient(90deg, transparent, black 35% 65%, transparent); }
+.open705cn-cta { font-size: .9rem; font-weight: 650; white-space: nowrap; }
+.open705cn:hover, .open705cn:focus-visible { border-color: var(--accent); }
+.open705cn:hover .open705cn-cta { text-decoration: underline; }
+.open705cn + .hero { padding-top: 34px; }
+@media (max-width: 990px) {
+  .open705cn-detail { display: none; }
+}
+@media (max-width: 780px) {
+  .open705cn { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 12px clamp(10px, 4vw, 16px); margin-top: 16px; }
+  .open705cn svg { display: none; }
+  .open705cn-intro { grid-column: 1 / -1; font-size: .82rem; color: var(--muted); }
+  .open705cn-cta { grid-area: 1 / 2; font-size: .8rem; }
+  .open705cn strong { font-size: 1.18rem; }
+  .open705cn + .hero { padding-top: 24px; }
+}
 .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr); align-items: center; gap: 56px; padding: 66px 0 60px; min-height: 650px; }
 .converter { min-width: 0; scroll-margin-top: 20px; }
 .lead { max-width: 40ch; color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 21px; }
