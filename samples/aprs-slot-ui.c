@@ -26,6 +26,13 @@ static const char *const ssids[]={"0","1","2","3","4","5","6","7","8","9","10","
 static char root_labels[4][32], out_labels[4][32];
 static unsigned group,base_icon,out_index,compose_new,notice_parent;
 enum editor { BODY=1, CALL, COMMENT, PHRASE_EDIT, ANSWER_TEXT, ANSWER_CALL };
+/* Caption 327 belongs to the stock Comment keyboard (window 349).
+ * Borrow just its English/Japanese text pointers while an APRS editor is open. */
+static const char *volatile *const editor_titles=(const char *volatile *)0x202ed268;
+static const char *saved_editor_titles[2];
+static unsigned editor_title_leased;
+static const char *const editor_prompts[]={"Message Text","To Callsign-SSID","Beacon Comment",
+                                          "Quick Text","Reply Text","Reply To"};
 static unsigned phrase_group,phrase_slot,phrase_use,review_send,editing_review;
 static const char *const delays[]={"0 s","10 s","20 s","30 s","60 s"};
 static char phrase_labels[10][6];
@@ -47,8 +54,18 @@ static void copy_text(char *dest,const char *source,unsigned size)
     *dest=0;
 }
 
+static void restore_editor_title(void)
+{
+    if (!editor_title_leased)
+        return;
+    editor_titles[0]=saved_editor_titles[0];
+    editor_titles[2]=saved_editor_titles[1];
+    editor_title_leased=0;
+}
+
 void aprs_ui_restore(void)
 {
+    restore_editor_title();
     if (!leased)
         return;
     for (unsigned i=FIRST;i<=LAST;++i)
@@ -478,6 +495,12 @@ unsigned aprs_ui_keyboard(void)
 {
     if (!editing)
         return 0;
+    if (!editor_title_leased) {
+        saved_editor_titles[0]=editor_titles[0];
+        saved_editor_titles[1]=editor_titles[2];
+        editor_title_leased=1;
+    }
+    editor_titles[0]=editor_titles[2]=editor_prompts[editing-BODY];
     char text[67];
     unsigned length=editing==CALL || editing==ANSWER_CALL ? 9 : editing==COMMENT ? APRS_BEACON_COMMENT_MAX :
                     editing==ANSWER_TEXT ? 64 : editing==PHRASE_EDIT ? 32 : 67;
@@ -525,6 +548,7 @@ unsigned aprs_ui_navigation(void)
     unsigned result=((unsigned (*)(void))0x200ebdf4)();
     if (editing && U16(0x203e84c9)!=349) {
         unsigned field=editing;
+        restore_editor_title();
         editing=0;
         if (field==COMMENT) show(ROOT);
         else if (field==PHRASE_EDIT) {
@@ -629,7 +653,7 @@ unsigned aprs_preview_open(void)
 
 unsigned aprs_ui_busy(void)
 {
-    if (leased && !U16(0x203e1a28) && !pending)
+    if (leased && !editing && !U16(0x203e1a28) && !pending)
         aprs_ui_restore();
     return leased || editing || pending || aprs_return_hz;
 }
